@@ -10,6 +10,7 @@ import { FeaturesBento } from "@/components/marketing/FeaturesBento";
 import { HeroCloud, SectionCloud } from "@/components/marketing/CloudDecor";
 import { FaqList } from "@/components/marketing/FaqList";
 import { ShieldArt } from "@/components/illustrations/Illustrations";
+import { SamplePlaybooksSection } from "@/components/marketing/SamplePlaybooksSection";
 import { TOOL_PRICING } from "@/lib/pricing";
 import { PLAYBOOKS } from "@/lib/playbooks";
 import seed from "@/data/leads-seed.json";
@@ -293,62 +294,7 @@ export default function HomePage() {
       </section>
       </div>
 
-      {sample && (
-        <section className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
-          <div className="rounded-[24px] border border-[var(--line)] bg-white p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-ink)]">Sample result · demo data</p>
-            <h2 className="mt-2 font-display text-3xl text-[var(--ink)]">{sample.name}</h2>
-            <p className="mt-2 text-sm text-[var(--body)]">
-              {sample.rating}★ · {sample.reviewsCount} reviews · {sample.address}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--body)]">{sample.audit.biggestGap}</p>
-            <p className="mt-2 text-sm font-semibold text-[var(--ink)]">
-              Estimated ₹{sample.audit.estLostRevenuePerMonth.toLocaleString("en-IN")} / month
-              <span className="ml-2 font-normal text-[var(--muted-ink)]">Sales estimate, not measured revenue.</span>
-            </p>
-            <div className="mt-4 rounded-2xl bg-[var(--cream)] p-4 text-sm">
-              Demo preview: {sample.name} · Book on WhatsApp · {sample.reviewsCount} reviews
-            </div>
-            <pre className="mt-3 whitespace-pre-wrap rounded-2xl bg-[var(--pale)] p-4 text-xs leading-relaxed">
-{`Hi there
-
-Bandra, Mumbai mein dentist options dekh raha tha aur aapki ${sample.name} sabse top ratings mein aayi — ${sample.rating}★ aur ${sample.reviewsCount}+ reviews
-
-Ek baat noticed ki: ${sample.audit.biggestGap}`}
-            </pre>
-          </div>
-        </section>
-      )}
-
-      <section className="mx-auto max-w-[1160px] px-4 py-12 sm:px-6">
-        <h2 className="font-display text-3xl text-[var(--ink)]">Built for</h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          {[
-            ["Freelance web designer", "One person finding the next local client between projects."],
-            ["Small studio", "A short list, ranked, so the team builds for the strongest gap first."],
-            ["First website offer", "A demo and a draft, before any price is discussed on WhatsApp."],
-          ].map(([t, d]) => (
-            <div key={t} className="rounded-[20px] border border-[var(--line)] bg-white p-4">
-              <div className="font-semibold text-[var(--ink)]">{t}</div>
-              <p className="mt-2 text-sm text-[var(--body)]">{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="playbooks" className="scroll-mt-24 bg-[#f7f7f7]">
-        <div className="mx-auto max-w-[1160px] px-4 py-12 sm:px-6">
-        <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">Playbooks</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {PLAYBOOKS.map((p) => (
-            <Link key={p.slug} href={`/playbooks/${p.slug}`} className="rounded-[20px] border border-[var(--line)] bg-white p-5">
-              <div className="font-display text-xl text-[var(--ink)]">{p.title}</div>
-              <p className="mt-2 text-sm text-[var(--body)]">{p.description}</p>
-            </Link>
-          ))}
-        </div>
-        </div>
-      </section>
+      {sample && <SamplePlaybooksSection sample={sample} playbooks={PLAYBOOKS} />}
 
       <section id="pricing" className="pricing-section relative scroll-mt-24 overflow-hidden">
         <img

@@ -1,0 +1,215 @@
+.sample-playbooks {
+  padding: 28px 0 48px;
+}
+
+.sample-playbooks-inner {
+  margin: 0 auto;
+  max-width: 1160px;
+  padding: 0 16px;
+}
+
+.sample-stage {
+  width: 100%;
+}
+
+.sample-stage .ss-stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.sample-window {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: min(68%, 740px);
+  height: auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.sample-window .ss-window__body {
+  display: block;
+}
+
+.sample-window-body {
+  padding: 18px 88px 16px 20px;
+}
+
+.sample-window.is-compact .sample-window-body {
+  padding: 16px 16px 14px;
+}
+
+.sample-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.sample-name {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.sample-meta {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #4b5563;
+}
+
+.sample-gap {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 19px;
+  color: #374151;
+}
+
+.sample-estimate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.sample-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.sample-preview {
+  margin-top: 14px;
+  border-radius: 12px;
+  background: #f3f4f6;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #111827;
+}
+
+.sample-rows {
+  margin-top: 12px;
+}
+
+.sample-row {
+  height: 36px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.sample-draft {
+  position: absolute;
+  top: 118px;
+  right: 0;
+  width: min(38%, 360px);
+  padding: 16px 16px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--ss-shadow-satellite);
+}
+
+.sample-draft-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.sample-draft-text {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 17px;
+  color: #374151;
+}
+
+.sample-window.is-compact {
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.sample-window.is-compact .sample-name {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.sample-draft.is-compact {
+  left: 0;
+  right: 0;
+  width: auto;
+}
+
+.sample-audience,
+.sample-books {
+  margin-top: 28px;
+}
+
+.sample-audience h2,
+.sample-books h2 {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+  color: #111827;
+}
+
+.sample-audience-grid,
+.sample-books-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.sample-audience-item,
+.sample-book {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  padding: 16px 18px;
+}
+
+.sample-audience-title,
+.sample-book-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 21px;
+  color: #111827;
+}
+
+.sample-book-title {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.sample-audience-item p,
+.sample-book p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 19px;
+  color: #4b5563;
+}
+
+@media (min-width: 640px) {
+  .sample-playbooks-inner {
+    padding: 0 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sample-audience-grid,
+  .sample-books-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
