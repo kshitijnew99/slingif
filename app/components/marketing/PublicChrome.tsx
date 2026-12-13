@@ -67,14 +67,17 @@ export function PublicHeader() {
 
 export function PublicFooter() {
   return (
-    <footer className="relative mt-16 overflow-hidden bg-white text-[var(--ink)]">
+    <footer className="relative grid overflow-hidden bg-white text-[var(--ink)]">
       <img
         src={brand.footerHills}
         alt="City hills with local shops and map pins"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom"
+        width={2736}
+        height={912}
+        className="pointer-events-none col-start-1 row-start-1 h-full min-h-full w-full self-stretch object-cover object-bottom aspect-[2736/912]"
       />
-      <section className="relative bg-transparent">
-        <div className="mx-auto grid max-w-[1160px] gap-6 px-4 pb-[120vw] pt-10 sm:grid-cols-2 sm:gap-8 sm:px-6 sm:pb-[42vw] lg:grid-cols-4 lg:pb-[16vw] lg:pt-12">
+      <div className="relative z-10 col-start-1 row-start-1 flex min-h-full flex-col">
+      <section className="bg-transparent">
+        <div className="mx-auto grid max-w-[1160px] gap-6 px-4 pt-10 sm:grid-cols-2 sm:gap-8 sm:px-6 lg:grid-cols-4 lg:pt-12">
           <div>
             <div className="font-display text-xl">
               <BrandLockup />
@@ -112,8 +115,9 @@ export function PublicFooter() {
           </div>
         </div>
       </section>
-      <div className="relative px-4 py-4 text-center text-xs text-white/90">
+      <div className="mt-auto px-4 pb-4 pt-6 text-center text-xs text-white/90">
         © {new Date().getFullYear()} {brand.name}. Built for freelancers selling websites to local businesses.
+      </div>
       </div>
     </footer>
   );

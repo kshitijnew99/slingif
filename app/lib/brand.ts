@@ -13,6 +13,7 @@ export const brand = {
   footerHills: "/brand/footer-city-hills-wide.webp",
   workspaceNichesBg: "/brand/workspace-niches-bg-waves.webp",
   compareModulesBg: "/brand/compare-modules-bg-wide.webp",
+  compareArt: "/brand/compare-manual-pipeline-v2.webp",
 } as const;
 
 export const HOME_TITLE = `${brand.name} — ${brand.tagline}`;
