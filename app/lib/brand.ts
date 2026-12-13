@@ -1,0 +1,15 @@
+export const brand = {
+  name: "Slingif",
+  domain: "slingif.com",
+  url: "https://slingif.com",
+  tagline: "Find Businesses Without Websites Near You",
+  description:
+    "Find businesses without websites near you, review local business leads, and draft a demo-first pitch for dentists, salons, clinics, and other local niches.",
+  logo: "/brand/slingif-mark-black.svg",
+  heroImage: "/brand/hero-solo-clay.png",
+  heroSky: "/brand/hero-cloud-sky.webp",
+  cloudBand: "/brand/section-cloud-band.png",
+  footerHills: "/brand/footer-city-hills.webp",
+} as const;
+
+export const HOME_TITLE = `${brand.name} — ${brand.tagline}`;
