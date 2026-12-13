@@ -15,8 +15,20 @@ import { PLAYBOOKS } from "@/lib/playbooks";
 import seed from "@/data/leads-seed.json";
 import { scoreLead } from "@/lib/scoring";
 import type { AuditResult, Lead } from "@/lib/types";
+import { Coffee, Dumbbell, GraduationCap, Hospital, Scale, Scissors, Smile, Sparkles, Stethoscope, Utensils } from "lucide-react";
 
-const NICHES = ["Dentist", "Salon", "Clinic", "Spa", "Gym", "Restaurant", "Cafe", "Lawyer", "Doctor", "Coaching"];
+const NICHES = [
+  { name: "Dentist", icon: Smile, color: "#0B6BFF" },
+  { name: "Salon", icon: Scissors, color: "#C2410C" },
+  { name: "Clinic", icon: Hospital, color: "#0F766E" },
+  { name: "Spa", icon: Sparkles, color: "#7C3AED" },
+  { name: "Gym", icon: Dumbbell, color: "#B45309" },
+  { name: "Restaurant", icon: Utensils, color: "#BE123C" },
+  { name: "Cafe", icon: Coffee, color: "#92400E" },
+  { name: "Lawyer", icon: Scale, color: "#1D4ED8" },
+  { name: "Doctor", icon: Stethoscope, color: "#047857" },
+  { name: "Coaching", icon: GraduationCap, color: "#4338CA" },
+];
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -178,13 +190,17 @@ export default function HomePage() {
           </section>
 
           <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-ink)]">Niches this pipeline is built for</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {NICHES.map((n) => (
-                <span key={n} className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--ink)] ring-1 ring-[var(--line)]">
-                  {n}
-                </span>
-              ))}
+            <p className="text-center text-sm font-medium text-[#111827]">Niches this pipeline is built for</p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              {NICHES.map((n) => {
+                const Icon = n.icon;
+                return (
+                  <span key={n.name} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] ring-1 ring-[#E5E7EB]">
+                    <Icon className="h-3.5 w-3.5" style={{ color: n.color }} aria-hidden="true" />
+                    {n.name}
+                  </span>
+                );
+              })}
             </div>
           </section>
         </div>
@@ -334,63 +350,52 @@ Ek baat noticed ki: ${sample.audit.biggestGap}`}
         </div>
       </section>
 
-      <section id="pricing" className="relative scroll-mt-24 overflow-hidden">
-        <SectionCloud />
-        <div className="relative z-10 mx-auto max-w-[980px] px-4 py-16 sm:px-6 lg:py-20">
-          <h2 className="text-center font-display text-[clamp(1.8rem,3.4vw,2.5rem)] text-[var(--ink)]">Start with the free demo run.</h2>
-          <p className="mx-auto mt-2 max-w-xl text-center text-sm leading-relaxed text-[var(--muted-ink)]">{TOOL_PRICING.note}</p>
-          <div className="mt-10 overflow-x-auto rounded-[24px] border border-white/80 bg-white/90 shadow-soft">
-            <table className="w-full min-w-[680px] border-collapse text-sm">
-              <thead>
-                <tr>
-                  <th className="w-[34%] px-5 pb-4 pt-8 text-left align-bottom text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-ink)]">
-                    Features
-                  </th>
+      <section id="pricing" className="pricing-section relative scroll-mt-24 overflow-hidden">
+        <img
+          src={brand.cloudBand}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pricing-section-bg"
+        />
+        <div className="pricing-section-fade" aria-hidden="true" />
+        <div className="pricing-section-inner relative z-10 mx-auto max-w-[1150px] px-4 py-16 sm:px-6 lg:py-20">
+          <h2 className="pricing-heading">Start with the free demo run.</h2>
+          <p className="pricing-sub">{TOOL_PRICING.note}</p>
+          <div className="pricing-card">
+            <div className="pricing-scroll">
+              <div className="pricing-board">
+                <span className="pricing-badge">Most Popular</span>
+                <div className="pricing-grid">
+                  <div className="pricing-features-label">Features</div>
                   {TOOL_PRICING.columns.map((c) => {
                     const popular = "popular" in c && c.popular;
                     return (
-                      <th key={c.id} className="px-4 pb-4 pt-8 text-center align-bottom font-normal">
-                        {popular ? (
-                          <span className="mb-2 inline-block rounded-full bg-[var(--blue)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                            Most Popular
-                          </span>
-                        ) : (
-                          <span className="mb-2 inline-block h-[18px]" aria-hidden="true" />
-                        )}
-                        <div className="text-sm font-semibold text-[var(--ink)]">{c.name}</div>
-                        <div className="mt-1 font-display text-[1.75rem] leading-none text-[var(--ink)]">{c.price}</div>
-                        <div className="mt-1.5 text-xs text-[var(--muted-ink)]">{c.blurb}</div>
-                      </th>
+                      <div key={c.id} className={`pricing-plan${popular ? " pricing-plan-pro" : ""}`}>
+                        <div className="pricing-plan-name">{c.name}</div>
+                        <div className="pricing-plan-price">{c.price}</div>
+                        <div className="pricing-plan-blurb">{c.blurb}</div>
+                      </div>
                     );
                   })}
-                </tr>
-              </thead>
-              <tbody>
-                {TOOL_PRICING.groups.map((g) => (
-                  <FragmentGroup key={g.name} name={g.name} rows={g.rows} />
-                ))}
-                <tr className="border-t border-[var(--line)]">
-                  <td className="px-5 py-5" />
+                  {TOOL_PRICING.groups.map((g) => (
+                    <PricingGroup key={g.name} name={g.name} rows={g.rows} />
+                  ))}
+                  <div className="pricing-choose-cell" />
                   {TOOL_PRICING.columns.map((c) => {
                     const popular = "popular" in c && c.popular;
                     return (
-                      <td key={c.id} className="px-4 py-5 text-center">
-                        <Link
-                          href={c.id === "free" ? "/demo" : "/signup"}
-                          className={`inline-flex min-w-[132px] items-center justify-center rounded-full px-4 py-2 text-sm font-semibold ${
-                            popular
-                              ? "bg-[var(--blue)] text-white hover:opacity-90"
-                              : "border border-[var(--line-cool)] bg-white text-[var(--ink)] hover:border-[var(--blue)]"
-                          }`}
-                        >
+                      <div key={c.id} className={`pricing-choose-cell${popular ? " pricing-plan-pro" : ""}`}>
+                        <Link href={c.id === "free" ? "/demo" : "/signup"} className={popular ? "pricing-choose pricing-choose-pro" : "pricing-choose"}>
                           Choose →
                         </Link>
-                      </td>
+                      </div>
                     );
                   })}
-                </tr>
-              </tbody>
-            </table>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -433,22 +438,22 @@ Ek baat noticed ki: ${sample.audit.biggestGap}`}
 function PlanMark({ included }: { included: boolean }) {
   if (!included) {
     return (
-      <span className="text-sm text-[var(--muted-ink)]" aria-label="Not included">
+      <span className="pricing-cross" aria-label="Not included">
         ×
       </span>
     );
   }
   return (
-    <span
-      className="inline-flex h-4 w-4 items-center justify-center rounded-[4px] bg-[var(--blue)] text-[10px] font-bold text-white"
-      aria-label="Included"
-    >
-      ✓
+    <span className="pricing-check-wrap">
+      <span className="pricing-check" aria-hidden="true">
+        ✓
+      </span>
+      <span>Included</span>
     </span>
   );
 }
 
-function FragmentGroup({
+function PricingGroup({
   name,
   rows,
 }: {
@@ -457,24 +462,23 @@ function FragmentGroup({
 }) {
   return (
     <>
-      <tr className="border-t border-[var(--line)]">
-        <td colSpan={4} className="px-5 pb-2 pt-4 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-ink)]">
-          {name}
-        </td>
-      </tr>
+      <div className="pricing-group">{name}</div>
+      <div className="pricing-group pricing-group-plan" />
+      <div className="pricing-group pricing-group-plan pricing-plan-pro" />
+      <div className="pricing-group pricing-group-plan" />
       {rows.map((r) => (
-        <tr key={r.label} className="border-t border-[var(--line)]">
-          <td className="px-5 py-3 text-left text-[var(--body)]">{r.label}</td>
-          <td className="px-4 py-3 text-center">
+        <div key={r.label} className="pricing-feature-row">
+          <div className="pricing-feature-name">{r.label}</div>
+          <div className="pricing-feature-value">
             <PlanMark included={r.free} />
-          </td>
-          <td className="px-4 py-3 text-center">
+          </div>
+          <div className="pricing-feature-value pricing-plan-pro">
             <PlanMark included={r.pro} />
-          </td>
-          <td className="px-4 py-3 text-center">
+          </div>
+          <div className="pricing-feature-value">
             <PlanMark included={r.studio} />
-          </td>
-        </tr>
+          </div>
+        </div>
       ))}
     </>
   );

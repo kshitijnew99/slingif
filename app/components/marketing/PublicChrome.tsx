@@ -67,7 +67,7 @@ export function PublicHeader() {
 
 export function PublicFooter() {
   return (
-    <footer className="relative grid overflow-hidden bg-white text-[var(--ink)]">
+    <footer className="slingif-footer relative grid overflow-hidden bg-white text-[var(--ink)]">
       <img
         src={brand.footerHills}
         alt="City hills with local shops and map pins"
@@ -75,47 +75,47 @@ export function PublicFooter() {
         height={912}
         className="pointer-events-none col-start-1 row-start-1 h-full min-h-full w-full self-stretch object-cover object-bottom aspect-[2736/912]"
       />
-      <div className="relative z-10 col-start-1 row-start-1 flex min-h-full flex-col">
+      <div className="relative z-10 col-start-1 row-start-1 flex h-full min-h-full flex-col">
       <section className="bg-transparent">
-        <div className="mx-auto grid max-w-[1160px] gap-6 px-4 pt-10 sm:grid-cols-2 sm:gap-8 sm:px-6 lg:grid-cols-4 lg:pt-12">
+        <div className="slingif-footer-grid">
           <div>
-            <div className="font-display text-xl">
+            <div className="slingif-footer-logo">
               <BrandLockup />
             </div>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--body)]">
+            <p className="slingif-footer-tagline">
               Find local businesses that already have reviews, show the website gap, and pitch a free demo.
             </p>
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-ink)]">Product</div>
-            <div className="mt-3 flex flex-col gap-2 text-sm">
-              <Link href="/login" className="hover:text-[var(--blue)]">Home Hub</Link>
-              <Link href="/login" className="hover:text-[var(--blue)]">Find Leads</Link>
-              <Link href="/login" className="hover:text-[var(--blue)]">Audit & Rank</Link>
-              <Link href="/login" className="hover:text-[var(--blue)]">Build Demo</Link>
-              <Link href="/login" className="hover:text-[var(--blue)]">Outreach</Link>
+            <div className="slingif-footer-heading">Product</div>
+            <div className="slingif-footer-links">
+              <Link href="/login">Home Hub</Link>
+              <Link href="/login">Find Leads</Link>
+              <Link href="/login">Audit & Rank</Link>
+              <Link href="/login">Build Demo</Link>
+              <Link href="/login">Outreach</Link>
             </div>
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-ink)]">Resources</div>
-            <div className="mt-3 flex flex-col gap-2 text-sm">
-              <Link href="/tools" className="hover:text-[var(--blue)]">Free Tools</Link>
-              <Link href="/#playbooks" className="hover:text-[var(--blue)]">Playbooks</Link>
-              <Link href="/demo" className="hover:text-[var(--blue)]">Demo run</Link>
-              <Link href="/privacy" className="hover:text-[var(--blue)]">Privacy</Link>
-              <Link href="/terms" className="hover:text-[var(--blue)]">Terms</Link>
+            <div className="slingif-footer-heading">Resources</div>
+            <div className="slingif-footer-links">
+              <Link href="/tools">Free Tools</Link>
+              <Link href="/#playbooks">Playbooks</Link>
+              <Link href="/demo">Demo run</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
             </div>
           </div>
           <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-ink)]">Account</div>
-            <div className="mt-3 flex flex-col gap-2 text-sm">
-              <Link href="/signup" className="hover:text-[var(--blue)]">Get Started</Link>
-              <Link href="/login" className="hover:text-[var(--blue)]">Sign In</Link>
+            <div className="slingif-footer-heading">Account</div>
+            <div className="slingif-footer-links">
+              <Link href="/signup">Get Started</Link>
+              <Link href="/login">Sign In</Link>
             </div>
           </div>
         </div>
       </section>
-      <div className="mt-auto px-4 pb-4 pt-6 text-center text-xs text-white/90">
+      <div className="slingif-footer-copy">
         © {new Date().getFullYear()} {brand.name}. Built for freelancers selling websites to local businesses.
       </div>
       </div>

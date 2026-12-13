@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { brand } from "@/lib/brand";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import localFont from "next/font/local";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Bricolage_Grotesque } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono, Bricolage_Grotesque, Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -37,6 +37,13 @@ const jakarta = Plus_Jakarta_Sans({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
   display: "swap",
 });
 
@@ -113,7 +120,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en-IN"
-      className={`${jakartaLocal.variable} ${monoLocal.variable} ${bricolageLocal.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${jakartaLocal.variable} ${monoLocal.variable} ${bricolageLocal.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${bricolage.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body
