@@ -8,7 +8,7 @@ export default function TermsPage() {
   // TODO(legal-review): replace this draft with reviewed legal copy before a public launch.
   return (
     <PublicShell>
-      <article className="mx-auto max-w-3xl px-4 py-16 text-[15px] leading-relaxed text-[var(--body)] sm:px-6">
+      <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">Terms</h1>
         <p className="mt-2 text-sm text-[var(--muted-ink)]">Last updated 12 December 2026</p>
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">1. The tool</h2>

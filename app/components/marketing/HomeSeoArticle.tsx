@@ -45,12 +45,12 @@ const NICHES = [
 
 export function HomeSeoArticle() {
   return (
-    <section id="guide" className="mx-auto max-w-[760px] px-4 py-16 sm:px-6">
+    <section id="guide" className="mx-auto max-w-[68ch] px-4 py-16 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-ink)]">Guide</p>
       <h2 className="mt-2 font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">
         How to find businesses without websites
       </h2>
-      <div className="mt-5 space-y-4 text-[15px] leading-7 text-[var(--body)]">
+      <div className="mt-5 space-y-4 text-base leading-[1.6] text-[var(--body)]">
         <p>
           {brand.name} helps freelancers find businesses without websites, then turn those listings into a demo and a message they can send. The work starts with a niche and a city. A live run searches public Google Maps listings and brings back the name, category, address, phone, rating, review count, and whether a website is listed. Those details are the starting point for no website leads.
         </p>
@@ -77,14 +77,14 @@ export function HomeSeoArticle() {
       <h2 className="mt-12 font-display text-[clamp(1.75rem,3vw,2.25rem)] text-[var(--ink)]">
         Finding leads in each niche
       </h2>
-      <p className="mt-4 text-[15px] leading-7 text-[var(--body)]">
+      <p className="mt-4 text-base leading-[1.6] text-[var(--body)]">
         The same pipeline works across the niches this product is built for. The difference is the search term and the way the first message names the business. Each niche below is a starting point for local businesses without websites in one city.
       </p>
       <div className="mt-8 space-y-8">
         {NICHES.map((niche) => (
           <article key={niche.name}>
             <h3 className="font-display text-2xl text-[var(--ink)]">{niche.name}</h3>
-            <p className="mt-2 text-[15px] leading-7 text-[var(--body)]">{niche.body}</p>
+            <p className="mt-2 text-base leading-[1.6] text-[var(--body)]">{niche.body}</p>
           </article>
         ))}
       </div>
@@ -92,7 +92,7 @@ export function HomeSeoArticle() {
       <h2 className="mt-12 font-display text-[clamp(1.75rem,3vw,2.25rem)] text-[var(--ink)]">
         From a local search to a note you can send
       </h2>
-      <div className="mt-4 space-y-4 text-[15px] leading-7 text-[var(--body)]">
+      <div className="mt-4 space-y-4 text-base leading-[1.6] text-[var(--body)]">
         <p>
           A useful search stays specific. Choose one niche, one locality, and a count you can review. Start with businesses that already have reviews, write the first message around the name, city, rating, and website gap, and offer the demo before any price. That is how to find businesses without websites.
         </p>

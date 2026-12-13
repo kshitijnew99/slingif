@@ -30,7 +30,7 @@ export default async function PlaybookPage({ params }: { params: Promise<{ slug:
         {book.sections.map((s) => (
           <section key={s.h} className="mt-8">
             <h2 className="font-display text-2xl text-[var(--ink)]">{s.h}</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-[var(--body)]">{s.p}</p>
+            <p className="mt-2 text-base leading-relaxed text-[var(--body)]">{s.p}</p>
           </section>
         ))}
       </article>

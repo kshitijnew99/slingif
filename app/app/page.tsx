@@ -143,10 +143,10 @@ export default function HomePage() {
             <div className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-[var(--ink)]">
               For freelancers selling websites to local businesses in India
             </div>
-            <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] text-[var(--ink)]">
+            <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4rem)] leading-[1.1] text-[var(--ink)]">
               Find businesses without websites, then pitch a free demo.
             </h1>
-            <p className="mt-5 max-w-xl rounded-2xl border border-white/70 bg-white/70 px-4 py-3 text-[15px] leading-relaxed text-[var(--body)] backdrop-blur">
+            <p className="mt-5 max-w-xl rounded-2xl border border-white/70 bg-white/70 px-4 py-3 text-base leading-relaxed text-[var(--body)] backdrop-blur">
               {brand.tagline}. Scrape a niche and a city, audit the gap, rank who is worth the work, build a demo prompt, and draft the WhatsApp note.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
