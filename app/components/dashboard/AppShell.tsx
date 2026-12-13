@@ -167,8 +167,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="app-workspace flex h-dvh overflow-hidden bg-[var(--canvas)] bg-cover bg-center"
-      style={{ backgroundImage: "linear-gradient(rgba(247,247,247,0.86), rgba(247,247,247,0.86)), url(/brand/section-cloud-band.png)" }}
+      className="app-workspace flex h-dvh overflow-hidden bg-[var(--canvas)]"
     >
       <aside className="hidden h-dvh w-[248px] shrink-0 flex-col overflow-hidden border-r border-[var(--line)] bg-white px-4 py-5 md:flex">
         {brand}

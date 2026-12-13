@@ -6,7 +6,6 @@ import Link from "next/link";
 import { DEFAULT_PREFS, readPrefs, readSession, writePrefs, type Prefs } from "@/lib/session";
 import { ScrapeArt } from "@/components/illustrations/Illustrations";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
-import { brand } from "@/lib/brand";
 
 const NICHES = ["Dentist", "Salon", "Clinic", "Spa", "Gym", "Restaurant", "Cafe", "Lawyer", "Doctor", "Coaching"];
 const CITIES = ["Bandra, Mumbai", "Andheri, Mumbai", "Indiranagar, Bengaluru", "Koramangala, Bengaluru"];
@@ -43,8 +42,7 @@ export function OnboardingFlow() {
 
   return (
     <div
-      className="min-h-screen bg-[var(--canvas)] bg-cover bg-center px-4 py-6"
-      style={{ backgroundImage: `linear-gradient(rgba(247,247,247,0.78), rgba(247,247,247,0.78)), url(${brand.cloudBand})` }}
+      className="min-h-screen bg-[var(--canvas)] px-4 py-6"
     >
       <div className="mx-auto flex max-w-[640px] items-center justify-between">
         <Link href="/" className="font-display text-lg text-[var(--ink)]"><BrandLockup /></Link>

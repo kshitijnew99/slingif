@@ -16,7 +16,7 @@ const LINKS = [
 export function PublicHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-40 bg-transparent px-3 pt-3 sm:px-6">
       <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-3 rounded-full border border-[var(--line-cool)] bg-white/85 px-4 py-2 shadow-soft backdrop-blur">
         <Link href="/" className="font-display text-lg text-[var(--ink)]">
           <BrandLockup />
@@ -121,14 +121,9 @@ export function PublicFooter() {
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className="flex min-h-full flex-col overflow-x-hidden bg-[var(--canvas)] bg-cover bg-center"
-      style={{
-        backgroundImage: `linear-gradient(rgba(247,247,247,0.78), rgba(247,247,247,0.78)), url(${brand.cloudBand})`,
-      }}
-    >
+    <div className="flex min-h-full flex-col overflow-x-clip bg-[var(--canvas)]">
       <PublicHeader />
-      <div className="flex-1">{children}</div>
+      <div className="flex-1 pt-[4.5rem]">{children}</div>
       <PublicFooter />
     </div>
   );

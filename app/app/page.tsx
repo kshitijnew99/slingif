@@ -7,6 +7,7 @@ import { HOME_FAQ } from "@/lib/faq";
 import { PublicShell } from "@/components/marketing/PublicChrome";
 import { DashboardPreview } from "@/components/marketing/DashboardPreview";
 import { FeaturesBento } from "@/components/marketing/FeaturesBento";
+import { HeroCloud, SectionCloud } from "@/components/marketing/CloudDecor";
 import { FaqList } from "@/components/marketing/FaqList";
 import { AuditArt, BuildArt, HomeArt, OutreachArt, RankArt, ScrapeArt, ShieldArt } from "@/components/illustrations/Illustrations";
 import { TOOL_PRICING } from "@/lib/pricing";
@@ -55,6 +56,7 @@ export default function HomePage() {
 
   return (
     <PublicShell>
+      <link rel="preload" as="image" href={brand.heroSky} type="image/webp" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -86,11 +88,9 @@ export default function HomePage() {
           }),
         }}
       />
-      <section
-        className="bg-cover bg-center"
-        style={{ backgroundImage: `url(${brand.heroSky})` }}
-      >
-        <div className="mx-auto grid max-w-[1160px] items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
+      <section className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
+        <HeroCloud />
+        <div className="relative z-10 mx-auto grid max-w-[1160px] items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
           <div>
             <div className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-[var(--ink)]">
               For freelancers selling websites to local businesses in India
@@ -110,41 +110,74 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <div className="rounded-[28px] border border-white/70 bg-white/80 p-4 shadow-soft backdrop-blur">
-            <img src={brand.heroImage} alt={`${brand.name} clay mark`} className="mx-auto h-auto w-full max-w-[420px] object-contain" />
+          <div className="bg-transparent">
+            <img
+              src={brand.heroImage}
+              alt={`${brand.name} clay illustration of a slingshot aimed at a local shop`}
+              width={761}
+              height={522}
+              className="block h-full w-full object-cover mix-blend-multiply [mask-image:radial-gradient(ellipse_82%_78%_at_50%_50%,#000_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_82%_78%_at_50%_50%,#000_62%,transparent_100%)]"
+            />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
-        <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">The workspace, on sample data</h2>
-        <p className="mt-3 max-w-2xl text-[var(--body)]">Tabs switch the same five jobs the dashboard runs. The businesses are the seeded Bandra dentists.</p>
-        <div className="mt-8">
-          <DashboardPreview />
-        </div>
-      </section>
+      <div className="grid overflow-hidden">
+        <img
+          src={brand.workspaceNichesBg}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          width={2208}
+          height={1056}
+          className="pointer-events-none col-start-1 row-start-1 h-auto w-full self-end"
+        />
+        <div className="relative z-10 col-start-1 row-start-1">
+          <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
+            <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">The workspace, on sample data</h2>
+            <p className="mt-3 max-w-2xl text-[var(--body)]">Tabs switch the same five jobs the dashboard runs. The businesses are the seeded Bandra dentists.</p>
+            <div className="mt-8">
+              <DashboardPreview />
+            </div>
+          </section>
 
-      <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-ink)]">Niches this pipeline is built for</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {NICHES.map((n) => (
-            <span key={n} className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--ink)] ring-1 ring-[var(--line)]">
-              {n}
-            </span>
-          ))}
+          <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-ink)]">Niches this pipeline is built for</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {NICHES.map((n) => (
+                <span key={n} className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--ink)] ring-1 ring-[var(--line)]">
+                  {n}
+                </span>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
 
-      <section id="features" className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
+      <section id="features" className="scroll-mt-24 bg-white">
+        <div className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-ink)]">Features</p>
         <h2 className="mt-2 font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">From a city search to a note you can send.</h2>
         <p className="mt-3 max-w-2xl text-[var(--body)]">Find the businesses, see the gap, and leave with a draft. The pictures below use the seeded Bandra demo.</p>
         <div className="mt-8">
           <FeaturesBento />
         </div>
+        </div>
       </section>
 
-      <section id="compare" className="mx-auto grid max-w-[1160px] gap-4 px-4 py-16 sm:px-6 md:grid-cols-2 lg:py-24">
+      <div className="relative overflow-hidden">
+        <img
+          src={brand.compareModulesBg}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          width={2480}
+          height={2480}
+          className="pointer-events-none absolute inset-0 h-full w-full object-fill"
+        />
+      <section id="compare" className="relative z-10 mx-auto grid max-w-[1160px] gap-4 px-4 py-16 sm:px-6 md:grid-cols-2 lg:py-24">
         <article className="rounded-[24px] border border-[var(--line)] bg-white p-6">
           <ScrapeArt className="h-28 w-40" />
           <h2 className="mt-4 font-display text-2xl text-[var(--ink)]">Manual hunting</h2>
@@ -165,7 +198,7 @@ export default function HomePage() {
         </article>
       </section>
 
-      <section className="mx-auto max-w-[1160px] space-y-10 px-4 py-8 sm:px-6">
+      <section className="relative z-10 mx-auto max-w-[1160px] space-y-10 px-4 py-8 sm:px-6">
         {tools.map((tool, i) => (
           <article key={tool.title} className={`grid items-center gap-6 md:grid-cols-2 ${i % 2 ? "md:[&>div:first-child]:order-2" : ""}`}>
             <div>{tool.art}</div>
@@ -183,16 +216,20 @@ export default function HomePage() {
           </article>
         ))}
       </section>
+      </div>
 
-      <section id="how-it-works" className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
-        <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">How it works</h2>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {["Scrape", "Audit", "Rank", "Build", "Outreach"].map((step, i) => (
-            <div key={step} className="rounded-[20px] border border-[var(--line)] bg-white p-4">
-              <div className="font-mono text-xs text-[var(--blue)]">0{i + 1}</div>
-              <div className="mt-2 font-display text-xl text-[var(--ink)]">{step}</div>
-            </div>
-          ))}
+      <section id="how-it-works" className="relative scroll-mt-24 overflow-hidden">
+        <SectionCloud strong />
+        <div className="relative z-10 mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
+          <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">How it works</h2>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {["Scrape", "Audit", "Rank", "Build", "Outreach"].map((step, i) => (
+              <div key={step} className="rounded-[20px] border border-[var(--line)] bg-white p-4">
+                <div className="font-mono text-xs text-[var(--blue)]">0{i + 1}</div>
+                <div className="mt-2 font-display text-xl text-[var(--ink)]">{step}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -239,7 +276,8 @@ Ek baat noticed ki: ${sample.audit.biggestGap}`}
         </div>
       </section>
 
-      <section id="pricing" className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6">
+      <section id="pricing" className="scroll-mt-24 bg-white">
+        <div className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6">
         <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">Pricing</h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--muted-ink)]">{TOOL_PRICING.note}</p>
         <div className="mt-6 overflow-x-auto rounded-[20px] border border-[var(--line)] bg-white">
@@ -265,9 +303,11 @@ Ek baat noticed ki: ${sample.audit.biggestGap}`}
             </tbody>
           </table>
         </div>
+        </div>
       </section>
 
-      <section id="playbooks" className="mx-auto max-w-[1160px] px-4 py-12 sm:px-6">
+      <section id="playbooks" className="scroll-mt-24 bg-[#f7f7f7]">
+        <div className="mx-auto max-w-[1160px] px-4 py-12 sm:px-6">
         <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">Playbooks</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {PLAYBOOKS.map((p) => (
@@ -277,30 +317,37 @@ Ek baat noticed ki: ${sample.audit.biggestGap}`}
             </Link>
           ))}
         </div>
+        </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1160px] items-start gap-6 px-4 py-12 sm:px-6 md:grid-cols-[220px_1fr]">
-        <ShieldArt className="w-full" />
-        <div>
-          <h2 className="font-display text-3xl text-[var(--ink)]">Questions</h2>
-          <div className="mt-4">
-            <FaqList />
+      <section className="relative overflow-hidden">
+        <SectionCloud />
+        <div className="relative z-10 mx-auto grid max-w-[1160px] items-start gap-6 px-4 py-12 sm:px-6 md:grid-cols-[220px_1fr]">
+          <ShieldArt className="w-full" />
+          <div>
+            <h2 className="font-display text-3xl text-[var(--ink)]">Questions</h2>
+            <div className="mt-4">
+              <FaqList />
+            </div>
           </div>
         </div>
       </section>
 
       <HomeSeoArticle />
 
-      <section className="mx-auto max-w-[1160px] px-4 pb-8 sm:px-6">
-        <div className="rounded-[24px] bg-[var(--ink)] px-6 py-10 text-white">
-          <h2 className="font-display text-3xl">Run the Bandra demo, then your own niche.</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/signup" className="rounded-full bg-[var(--blue)] px-5 py-3 text-sm font-semibold">
-              Start Free →
-            </Link>
-            <Link href="/demo" className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)]">
-              Open the demo
-            </Link>
+      <section className="relative overflow-hidden">
+        <SectionCloud />
+        <div className="relative z-10 mx-auto max-w-[1160px] px-4 pb-8 sm:px-6">
+          <div className="rounded-[24px] bg-[var(--ink)] px-6 py-10 text-white">
+            <h2 className="font-display text-3xl">Run the Bandra demo, then your own niche.</h2>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/signup" className="rounded-full bg-[var(--blue)] px-5 py-3 text-sm font-semibold">
+                Start Free →
+              </Link>
+              <Link href="/demo" className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)]">
+                Open the demo
+              </Link>
+            </div>
           </div>
         </div>
       </section>

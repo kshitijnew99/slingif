@@ -1,0 +1,27 @@
+import { brand } from "@/lib/brand";
+
+export function HeroCloud() {
+  return (
+    <img
+      src={brand.heroSky}
+      alt=""
+      aria-hidden="true"
+      fetchPriority="high"
+      decoding="async"
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-75 max-md:object-top"
+    />
+  );
+}
+
+export function SectionCloud({ strong = false }: { strong?: boolean }) {
+  return (
+    <img
+      src={strong ? brand.cloudBandStrong : brand.cloudBand}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center max-md:object-top ${strong ? "opacity-[0.35]" : ""}`}
+    />
+  );
+}

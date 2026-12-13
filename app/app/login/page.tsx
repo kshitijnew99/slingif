@@ -7,8 +7,7 @@ export const metadata = pageMeta("Sign in", `Demo sign in for ${brand.name}.`, "
 export default function LoginPage() {
   return (
     <div
-      className="flex min-h-screen items-center bg-[var(--canvas)] bg-cover bg-center px-4 py-12"
-      style={{ backgroundImage: `linear-gradient(rgba(247,247,247,0.78), rgba(247,247,247,0.78)), url(${brand.cloudBand})` }}
+      className="flex min-h-screen items-center bg-[var(--canvas)] px-4 py-12"
     >
       <AuthForm mode="login" />
     </div>

@@ -8,7 +8,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const bytes = await readFile(join(process.cwd(), "public", "brand", "hero-solo-clay.png"));
+  const bytes = await readFile(join(process.cwd(), "public", "brand", "hero-sling-shop.png"));
   const src = `data:image/png;base64,${bytes.toString("base64")}`;
   return new ImageResponse(
     (
