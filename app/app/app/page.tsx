@@ -69,7 +69,7 @@ export default function HomeHubPage() {
               ))}
             </ul>
           )}
-          <Link href="/app/leads" className="mt-3 inline-block text-sm font-semibold text-[var(--blue)]">Open leads</Link>
+          <Link href="/app/rank" className="mt-3 inline-block text-sm font-semibold text-[var(--blue)]">Open ranked prospects</Link>
         </section>
         <section className="rounded-[16px] border border-[var(--line)] bg-white p-4">
           <h2 className="text-sm font-semibold text-[var(--ink)]">Sequence</h2>

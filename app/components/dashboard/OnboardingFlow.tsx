@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { DEFAULT_PREFS, readPrefs, readSession, writePrefs, type Prefs } from "@/lib/session";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
+import { PageArt } from "@/components/marketing/PageArt";
 
 const STEP_ART = [
   { src: "/brand/onboarding-reach.jpg", alt: "A clay figure marking local shops on a map" },
@@ -39,6 +40,8 @@ export function OnboardingFlow() {
   const [countText, setCountText] = useState("");
   const [offerText, setOfferText] = useState("");
   const [languageChoice, setLanguageChoice] = useState<"" | Prefs["language"]>("");
+  const [nicheChoice, setNicheChoice] = useState("");
+  const [customNiche, setCustomNiche] = useState("");
   const [formError, setFormError] = useState("");
   const [countWarning, setCountWarning] = useState("");
   const [whatsappWarning, setWhatsappWarning] = useState("");
@@ -69,6 +72,8 @@ export function OnboardingFlow() {
     setCountText("");
     setOfferText("");
     setLanguageChoice("");
+    setNicheChoice("");
+    setCustomNiche("");
     setCountWarning("");
     setWhatsappWarning("");
     setOfferWarning("");
@@ -76,7 +81,8 @@ export function OnboardingFlow() {
   }, [router]);
 
   function stepOneReady() {
-    return cityText.trim() !== "" && Number(countText) >= 1 && Boolean(prefs.niches[0]);
+    const niche = nicheChoice === "Other" ? customNiche.trim() : (prefs.niches[0] ?? "");
+    return cityText.trim() !== "" && Number(countText) >= 1 && niche !== "";
   }
 
   function stepTwoReady() {
@@ -88,7 +94,7 @@ export function OnboardingFlow() {
       setFormError("Fill the required fields before launching.");
       return;
     }
-    writePrefs({ ...prefs, city: cityText.trim(), name: prefs.name.trim(), language: languageChoice || prefs.language, onboardingDone: true });
+    writePrefs({ ...prefs, niches: [nicheChoice === "Other" ? customNiche.trim() : (prefs.niches[0] ?? "")], city: cityText.trim(), name: prefs.name.trim(), language: languageChoice || prefs.language, onboardingDone: true });
     router.push("/app/scrape");
   }
 
@@ -102,7 +108,9 @@ export function OnboardingFlow() {
       return;
     }
     setFormError("");
-    writePrefs({ ...prefs, city: cityText.trim(), name: prefs.name.trim(), language: languageChoice || prefs.language });
+    const niches = nicheChoice === "Other" ? [customNiche.trim()] : prefs.niches;
+    if (nicheChoice === "Other") setPrefs((current) => ({ ...current, niches }));
+    writePrefs({ ...prefs, niches, city: cityText.trim(), name: prefs.name.trim(), language: languageChoice || prefs.language });
     setStep((s) => s + 1);
   }
 
@@ -122,6 +130,9 @@ export function OnboardingFlow() {
         {[1, 2, 3].map((n) => (
           <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? "bg-[var(--blue)]" : "bg-[var(--pale)]"}`} />
         ))}
+      </div>
+      <div className="mx-auto mt-4 max-w-[760px]">
+        <PageArt src="/brand/page-onboarding.webp" alt="A map, message bubbles, and local shops along a path" className="mt-0" />
       </div>
       <div className="mx-auto mt-6 max-w-[760px] rounded-[24px] border border-[var(--line)] bg-white p-6">
         <div className="mb-4 overflow-hidden rounded-[20px] bg-[linear-gradient(180deg,var(--sky-from),var(--pale))]">
@@ -183,22 +194,45 @@ export function OnboardingFlow() {
             </div>
             <div className="onboarding-row">
               <label className="onboarding-label" htmlFor="onboarding-niche">Niche <span className="onboarding-required" aria-hidden="true">*</span></label>
-              <select
-                id="onboarding-niche"
-                className="onboarding-input onboarding-select w-full rounded-xl border border-[var(--line-cool)] bg-white px-3 py-2"
-                required
-                value={prefs.niches[0] ?? ""}
-                onChange={(e) => setPrefs({ ...prefs, niches: e.target.value ? [e.target.value] : [] })}
-              >
-                <option value="">Select a niche</option>
-                {NICHES.map((n) => (
-                  <option key={n} value={n}>{n}</option>
-                ))}
-              </select>
+              <div>
+                <select
+                  id="onboarding-niche"
+                  className="onboarding-input onboarding-select w-full rounded-xl border border-[var(--line-cool)] bg-white px-3 py-2"
+                  required
+                  value={nicheChoice}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setNicheChoice(next);
+                    if (next === "Other") setPrefs({ ...prefs, niches: customNiche.trim() ? [customNiche.trim()] : [] });
+                    else setPrefs({ ...prefs, niches: next ? [next] : [] });
+                  }}
+                >
+                  <option value="">Select a niche</option>
+                  {NICHES.map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                  <option value="Other">Other</option>
+                </select>
+                {nicheChoice === "Other" ? (
+                  <input
+                    id="onboarding-niche-other"
+                    className="onboarding-input mt-2 w-full rounded-xl border border-[var(--line-cool)] px-3 py-2"
+                    name="onboarding-niche-other"
+                    autoComplete="off"
+                    placeholder="Write your niche"
+                    required
+                    value={customNiche}
+                    onChange={(e) => {
+                      setCustomNiche(e.target.value);
+                      setPrefs({ ...prefs, niches: e.target.value.trim() ? [e.target.value] : [] });
+                    }}
+                  />
+                ) : null}
+              </div>
             </div>
             <p className="onboarding-copy mt-3">
               {countText
-                ? `You will review about ${countText} ${prefs.niches[0] ?? "local"} prospects in ${cityText || "your city"}.`
+                ? `You will review about ${countText} ${(nicheChoice === "Other" ? customNiche.trim() : prefs.niches[0]) || "local"} prospects in ${cityText || "your city"}.`
                 : "Enter how many prospects you want to review."}
             </p>
           </div>
@@ -277,7 +311,7 @@ export function OnboardingFlow() {
           <div>
             <h1>Review your launch loop</h1>
             <ul className="onboarding-copy mt-4 space-y-2">
-              <li>Target: {prefs.niches.join(", ") || "Any"} in {cityText || "your city"}</li>
+              <li>Target: {(nicheChoice === "Other" ? customNiche.trim() : prefs.niches[0]) || "Any"} in {cityText || "your city"}</li>
               <li>Lead count: {countText || "Not set"}</li>
               <li>Offer: {offerText ? `$${offerText}` : "Not set"}</li>
               <li>Language: {languageChoice === "hinglish" ? "Hinglish" : languageChoice === "english" ? "English" : "Not set"}</li>

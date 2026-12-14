@@ -1,6 +1,7 @@
 import { PublicShell } from "@/components/marketing/PublicChrome";
 import { pageMeta } from "@/lib/page-meta";
 import { brand } from "@/lib/brand";
+import { PageArt } from "@/components/marketing/PageArt";
 
 export const metadata = pageMeta("Terms", `Terms for using the ${brand.name} demo.`, "/terms");
 
@@ -11,6 +12,7 @@ export default function TermsPage() {
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">Terms</h1>
         <p className="mt-2 text-sm text-[var(--muted-ink)]">Last updated 12 December 2026</p>
+        <PageArt src="/brand/page-terms.webp" alt="A checked scroll beside a local shop and a pen" />
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">1. The tool</h2>
         <p className="mt-2">{brand.name} helps a freelancer find public local-business listings, audit websites, rank prospects, draft a site prompt, and draft outreach.</p>
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">2. Public listings</h2>

@@ -35,7 +35,7 @@ export default function RunsPage() {
                 <div className="font-semibold text-[var(--ink)]">{r.niche} · {r.city}</div>
                 <div className="text-xs text-[var(--muted-ink)]">{new Date(r.date).toLocaleString("en-IN")} · {r.leadCount} leads</div>
               </div>
-              <button type="button" className="rounded-full border border-[var(--line-cool)] px-3 py-1 text-xs font-semibold" onClick={() => { p.resumeRun(r.id); router.push("/app/leads"); }}>
+              <button type="button" className="rounded-full border border-[var(--line-cool)] px-3 py-1 text-xs font-semibold" onClick={() => { p.resumeRun(r.id); router.push("/app/audit"); }}>
                 Resume
               </button>
             </li>

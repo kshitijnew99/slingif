@@ -24,7 +24,7 @@ export default function LeadDetailPage() {
       <div className="rounded-[20px] border border-[var(--line)] bg-white p-8">
         <h1 className="font-display text-2xl">Lead not found</h1>
         <p className="mt-2 text-sm text-[var(--body)]">This id is not in the current run.</p>
-        <Link href="/app/leads" className="mt-4 inline-block text-sm font-semibold text-[var(--blue)]">Back to leads</Link>
+        <Link href="/app/rank" className="mt-4 inline-block text-sm font-semibold text-[var(--blue)]">Back to rank</Link>
       </div>
     );
   }
@@ -33,6 +33,7 @@ export default function LeadDetailPage() {
 
   return (
     <div>
+      <Link href="/app/rank" className="mb-3 inline-block text-sm font-semibold text-[var(--blue)]">Back to rank</Link>
       <PageHead title={lead.name} subtitle={`${lead.category} · ${lead.address}`} />
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-[16px] border border-[var(--line)] bg-white p-4 text-sm">

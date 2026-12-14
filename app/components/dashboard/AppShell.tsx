@@ -5,15 +5,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
+  ClipboardCheck,
   Hammer,
   History,
   Home,
+  ListOrdered,
   LogOut,
   Menu,
   Search,
   Send,
   Settings,
-  Users,
   X,
 } from "lucide-react";
 import { PipelineProvider, usePipeline } from "./pipeline-context";
@@ -24,7 +25,8 @@ import "./app-shell.css";
 const NAV = [
   { href: "/app", label: "Home", icon: Home },
   { href: "/app/scrape", label: "Scrape", icon: Search },
-  { href: "/app/leads", label: "Leads", icon: Users },
+  { href: "/app/audit", label: "Audit", icon: ClipboardCheck },
+  { href: "/app/rank", label: "Rank", icon: ListOrdered },
   { href: "/app/build", label: "Build", icon: Hammer },
   { href: "/app/outreach", label: "Outreach", icon: Send },
   { href: "/app/runs", label: "Runs", icon: History },
@@ -102,7 +104,11 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   const nav = (
     <nav className="flex flex-col gap-1" aria-label="Workspace">
       {NAV.map((item) => {
-        const active = item.href === "/app" ? pathname === "/app" : pathname.startsWith(item.href);
+        const active = item.href === "/app"
+          ? pathname === "/app"
+          : item.href === "/app/rank"
+            ? pathname.startsWith("/app/rank") || pathname.startsWith("/app/leads/")
+            : pathname === item.href || pathname.startsWith(`${item.href}/`);
         const Icon = item.icon;
         return (
           <Link
