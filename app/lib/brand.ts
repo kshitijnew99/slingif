@@ -6,8 +6,8 @@ export const brand = {
   description:
     "Find businesses without websites near you, review local business leads, and draft a demo-first pitch for dentists, salons, clinics, and other local niches.",
   logo: "/brand/slingif-mark-black.svg",
-  heroImage: "/brand/hero-sling-shop.png",
-  heroSky: "/brand/home-hero-cloud.webp",
+  heroImage: "/brand/hero-sling-arc-open-clear.png",
+  heroSky: "/brand/hero-cloud-bg.webp",
   cloudBand: "/brand/home-section-cloud-faded.webp",
   cloudBandStrong: "/brand/home-section-cloud.webp",
   footerHills: "/brand/footer-city-hills-wide.webp",

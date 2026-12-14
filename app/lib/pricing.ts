@@ -10,27 +10,22 @@ export const TOOL_PRICING = {
   ],
   groups: [
     {
-      name: "Pipeline",
+      name: "Features",
       rows: [
-        { label: "Seeded demo run", free: true, pro: true, studio: true },
-        { label: "Live scrape of your niche and city", free: false, pro: true, studio: true },
-        { label: "Audit, rank, build prompt, outreach drafts", free: true, pro: true, studio: true },
+        { label: "Scraping", free: true, pro: true, studio: true },
+        { label: "Auditing", free: true, pro: true, studio: true },
+        { label: "Ranking", free: true, pro: true, studio: true },
+        { label: "Building", free: true, pro: true, studio: true },
+        { label: "Outreach", free: true, pro: true, studio: true },
       ],
     },
     {
-      name: "Outreach",
+      name: "Platform",
       rows: [
-        { label: "Hinglish and English drafts", free: true, pro: true, studio: true },
-        { label: "Saved runs", free: false, pro: true, studio: true },
-        { label: "Team seats", free: false, pro: false, studio: true },
-      ],
-    },
-    {
-      name: "Support",
-      rows: [
-        { label: "Demo mode without API keys", free: true, pro: true, studio: true },
-        { label: "Email support", free: false, pro: true, studio: true },
-        { label: "Studio onboarding", free: false, pro: false, studio: true },
+        { label: "AEO", free: false, pro: true, studio: true },
+        { label: "GEO", free: false, pro: true, studio: true },
+        { label: "SEO", free: false, pro: true, studio: true },
+        { label: "Launch video", free: false, pro: true, studio: true },
       ],
     },
   ],

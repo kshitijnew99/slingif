@@ -16,21 +16,6 @@ import { PLAYBOOKS } from "@/lib/playbooks";
 import seed from "@/data/leads-seed.json";
 import { scoreLead } from "@/lib/scoring";
 import type { AuditResult, Lead } from "@/lib/types";
-import { Coffee, Dumbbell, GraduationCap, Hospital, Scale, Scissors, Smile, Sparkles, Stethoscope, Utensils } from "lucide-react";
-
-const NICHES = [
-  { name: "Dentist", icon: Smile, color: "#0B6BFF" },
-  { name: "Salon", icon: Scissors, color: "#C2410C" },
-  { name: "Clinic", icon: Hospital, color: "#0F766E" },
-  { name: "Spa", icon: Sparkles, color: "#7C3AED" },
-  { name: "Gym", icon: Dumbbell, color: "#B45309" },
-  { name: "Restaurant", icon: Utensils, color: "#BE123C" },
-  { name: "Cafe", icon: Coffee, color: "#92400E" },
-  { name: "Lawyer", icon: Scale, color: "#1D4ED8" },
-  { name: "Doctor", icon: Stethoscope, color: "#047857" },
-  { name: "Coaching", icon: GraduationCap, color: "#4338CA" },
-];
-
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
@@ -138,74 +123,51 @@ export default function HomePage() {
       />
       <section className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
         <HeroCloud />
-        <div className="relative z-10 mx-auto grid max-w-[1160px] items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
-          <div>
-            <div className="inline-flex rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-[var(--ink)]">
-              For freelancers selling websites to local businesses in India
-            </div>
-            <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4rem)] leading-[1.1] text-[var(--ink)]">
-              Find businesses without websites, then pitch a free demo.
-            </h1>
-            <p className="mt-5 max-w-xl rounded-2xl border border-white/70 bg-white/70 px-4 py-3 text-base leading-relaxed text-[var(--body)] backdrop-blur">
-              {brand.tagline}. Scrape a niche and a city, audit the gap, rank who is worth the work, build a demo prompt, and draft the WhatsApp note.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/signup" className="rounded-full bg-[var(--blue)] px-5 py-3 text-sm font-semibold text-white">
-                Start Free →
-              </Link>
-              <a href="#how-it-works" className="rounded-full border border-[var(--line-cool)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink)]">
-                See How It Works
-              </a>
-            </div>
-          </div>
-          <div className="bg-transparent">
+        <div className="relative z-10 mx-auto max-w-[1160px] px-4 py-6 sm:px-6 lg:py-8">
+          <div className="hero-stage">
             <img
               src={brand.heroImage}
               alt={`${brand.name} clay illustration of a slingshot aimed at a local shop`}
-              width={761}
-              height={522}
-              className="block h-full w-full object-cover mix-blend-multiply [mask-image:radial-gradient(ellipse_82%_78%_at_50%_50%,#000_62%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_82%_78%_at_50%_50%,#000_62%,transparent_100%)]"
+              width={2080}
+              height={1136}
+              className="hero-stage-art"
             />
+            <div className="hero-stage-copy">
+              <div className="inline-flex rounded-full bg-white/85 px-3.5 py-1.5 text-sm font-semibold text-[var(--ink)]">
+                For freelancers selling websites in India
+              </div>
+              <h1 className="mt-4 font-display">
+                Find businesses without websites. Pitch a free demo.
+              </h1>
+              <p className="hero-stage-sub mx-auto mt-4 max-w-[34ch]">
+                Search a niche and city, audit the gap, and draft the WhatsApp note.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <Link href="/signup" className="hero-stage-btn rounded-full bg-[var(--blue)] text-white">
+                  Start Free →
+                </Link>
+                <a href="#how-it-works" className="hero-stage-btn rounded-full border border-[var(--line-cool)] bg-white text-[#171717]">
+                  See How It Works
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="grid overflow-hidden">
+      <section className="relative -mt-20 overflow-hidden bg-transparent pt-20">
         <img
-          src={brand.workspaceNichesBg}
+          src="/brand/workspace-hills-bg-v2.png"
           alt=""
           aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          width={2208}
-          height={1056}
-          className="pointer-events-none col-start-1 row-start-1 h-auto w-full self-end"
+          width={2640}
+          height={864}
+          className="workspace-hills-bg pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom"
         />
-        <div className="relative z-10 col-start-1 row-start-1">
-          <section className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
-            <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] text-[var(--ink)]">The workspace, on sample data</h2>
-            <p className="mt-3 max-w-2xl text-[var(--body)]">Tabs switch the same five jobs the dashboard runs. The businesses are the seeded Bandra dentists.</p>
-            <div className="mt-8">
-              <DashboardPreview />
-            </div>
-          </section>
-
-          <section className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
-            <p className="text-center text-sm font-medium text-[#111827]">Niches this pipeline is built for</p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              {NICHES.map((n) => {
-                const Icon = n.icon;
-                return (
-                  <span key={n.name} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] ring-1 ring-[#E5E7EB]">
-                    <Icon className="h-3.5 w-3.5" style={{ color: n.color }} aria-hidden="true" />
-                    {n.name}
-                  </span>
-                );
-              })}
-            </div>
-          </section>
+        <div className="relative z-10 mx-auto max-w-[1160px] px-4 pb-8 pt-6 sm:px-6">
+          <DashboardPreview />
         </div>
-      </div>
+      </section>
 
       <section id="features" className="scroll-mt-24 bg-white">
         <div className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
@@ -310,15 +272,16 @@ export default function HomePage() {
           <h2 className="pricing-heading">Start with the free demo run.</h2>
           <p className="pricing-sub">{TOOL_PRICING.note}</p>
           <div className="pricing-card">
+            <p className="pricing-scroll-hint">Scroll sideways to see every plan.</p>
             <div className="pricing-scroll">
               <div className="pricing-board">
-                <span className="pricing-badge">Most Popular</span>
                 <div className="pricing-grid">
                   <div className="pricing-features-label">Features</div>
                   {TOOL_PRICING.columns.map((c) => {
                     const popular = "popular" in c && c.popular;
                     return (
                       <div key={c.id} className={`pricing-plan${popular ? " pricing-plan-pro" : ""}`}>
+                        {popular ? <span className="pricing-badge">Most Popular</span> : null}
                         <div className="pricing-plan-name">{c.name}</div>
                         <div className="pricing-plan-price">{c.price}</div>
                         <div className="pricing-plan-blurb">{c.blurb}</div>
@@ -390,11 +353,8 @@ function PlanMark({ included }: { included: boolean }) {
     );
   }
   return (
-    <span className="pricing-check-wrap">
-      <span className="pricing-check" aria-hidden="true">
-        ✓
-      </span>
-      <span>Included</span>
+    <span className="pricing-check" aria-label="Included">
+      ✓
     </span>
   );
 }
