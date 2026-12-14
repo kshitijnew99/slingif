@@ -117,8 +117,15 @@ export function PublicFooter() {
               <Link href="/tools">Free Tools</Link>
               <Link href="/#playbooks">Playbooks</Link>
               <Link href="/demo">Demo run</Link>
-              <Link href="/privacy">Privacy</Link>
-              <Link href="/terms">Terms</Link>
+            </div>
+          </div>
+          <div>
+            <div className="slingif-footer-heading">Company</div>
+            <div className="slingif-footer-links">
+              <Link href="/about">About us</Link>
+              <Link href="/contact">Contact us</Link>
+              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/terms">Terms & conditions</Link>
             </div>
           </div>
           <div>
@@ -140,7 +147,7 @@ export function PublicFooter() {
 
 export function PublicShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-full flex-col overflow-x-clip bg-[var(--canvas)]">
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-[var(--canvas)]">
       <PublicHeader />
       <div className="flex-1 pt-[4.5rem]">{children}</div>
       <PublicFooter />

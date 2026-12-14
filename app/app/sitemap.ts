@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/lost-revenue-calculator",
     "/tools/pitch-generator",
     "/demo",
+    "/about",
+    "/contact",
     "/privacy",
     "/terms",
     ...PLAYBOOKS.map((p) => `/playbooks/${p.slug}`),

@@ -337,7 +337,7 @@
     margin-right: auto;
     padding: 64px 24px 0;
     gap: 48px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.25fr) repeat(4, minmax(0, 1fr));
   }
 
   .slingif-footer-logo {
