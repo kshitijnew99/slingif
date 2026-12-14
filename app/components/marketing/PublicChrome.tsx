@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Show, UserButton } from "@clerk/nextjs";
 import { brand } from "@/lib/brand";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
 
@@ -29,12 +30,20 @@ export function PublicHeader() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
-          <Link href="/login" className="text-sm font-semibold text-[var(--ink)]">
-            Sign in
-          </Link>
-          <Link href="/signup" className="rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
-            Start Free →
-          </Link>
+          <Show when="signed-out">
+            <Link href="/login" className="text-sm font-semibold text-[var(--ink)]">
+              Sign in
+            </Link>
+            <Link href="/signup" className="rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+              Start Free →
+            </Link>
+          </Show>
+          <Show when="signed-in">
+            <Link href="/app" className="text-sm font-semibold text-[var(--ink)]">
+              Workspace
+            </Link>
+            <UserButton />
+          </Show>
         </div>
         <button
           type="button"
@@ -54,10 +63,16 @@ export function PublicHeader() {
                 {l.label}
               </Link>
             ))}
-            <Link href="/login">Sign in</Link>
-            <Link href="/signup" className="rounded-full bg-[var(--blue)] px-4 py-2 text-center font-semibold text-white">
-              Start Free →
-            </Link>
+            <Show when="signed-out">
+              <Link href="/login">Sign in</Link>
+              <Link href="/signup" className="rounded-full bg-[var(--blue)] px-4 py-2 text-center font-semibold text-white">
+                Start Free →
+              </Link>
+            </Show>
+            <Show when="signed-in">
+              <Link href="/app">Workspace</Link>
+              <UserButton />
+            </Show>
           </div>
         </div>
       )}

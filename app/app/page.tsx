@@ -192,7 +192,13 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 h-full w-full object-fill"
         />
       <section id="compare" className="relative z-10 mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
-        <div className="mx-auto w-full max-w-[880px]">
+        <div className="mx-auto text-center">
+          <h2 className="font-display whitespace-nowrap text-[clamp(1.2rem,5.4vw,2.6rem)] text-[var(--ink)] sm:text-[clamp(1.8rem,3.4vw,2.6rem)]">Manual hunting vs the one pipeline.</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted-ink)] sm:text-base">
+            A hand-copied search leaves every listing equal. The pipeline scores the gap, ranks who is worth the work, and drafts the pitch.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 w-full max-w-[880px]">
           <img
             src={brand.compareArt}
             alt="Manual hunting shown as a tangled search, beside one pipeline that launches a website demo"
@@ -202,7 +208,7 @@ export default function HomePage() {
           />
           <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-10">
             <div className="md:px-2">
-              <h2 className="font-display text-[1.75rem] leading-tight text-[var(--ink)] sm:text-[2rem]">Manual hunting</h2>
+              <h3 className="font-display text-[1.75rem] leading-tight text-[var(--ink)] sm:text-[2rem]">Manual hunting</h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--body)]">
                 <li>Google Maps tabs, copied by hand into a sheet.</li>
                 <li>No audit, so every listing looks equally worth a message.</li>
@@ -210,7 +216,7 @@ export default function HomePage() {
               </ul>
             </div>
             <div className="md:px-2">
-              <h2 className="font-display text-[1.75rem] leading-tight text-[var(--ink)] sm:text-[2rem]">One pipeline</h2>
+              <h3 className="font-display text-[1.75rem] leading-tight text-[var(--ink)] sm:text-[2rem]">One pipeline</h3>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--body)]">
                 <li>Ranked leads, with the weak or missing site scored first.</li>
                 <li>A rupee estimate labelled as a pitch figure.</li>

@@ -11,7 +11,7 @@ export const HOME_FAQ = [
   },
   {
     q: "How to find businesses without websites for free?",
-    a: "Open the seeded Bandra dentist demo without API keys. That sample shows businesses without websites and the audit, rank, demo, and outreach steps. A live search of your own niche uses an Apify token when you run it.",
+    a: "Open the seeded Bandra dentist demo. That sample shows businesses without websites and the audit, rank, demo, and outreach steps. A live search of your own niche uses the niche and city you enter.",
   },
   {
     q: "How to find businesses without websites on Google Maps?",

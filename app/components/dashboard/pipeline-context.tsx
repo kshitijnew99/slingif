@@ -1,8 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useAuth } from "@clerk/nextjs";
 import seed from "@/data/leads-seed.json";
-import { RUN_KEY, migrateStorage, readPrefs } from "@/lib/session";
+import { bindAccountStorage, migrateStorage, readPrefs, runStorageKey, writePrefs } from "@/lib/session";
 import type { AuditResult, Lead } from "@/lib/types";
 
 export type LeadStatus = "New" | "Contacted" | "Replied" | "Won" | "Lost";
@@ -85,34 +86,55 @@ function seedState(): RunState {
 }
 
 export function PipelineProvider({ children }: { children: React.ReactNode }) {
+  const { isLoaded, userId } = useAuth();
   const [state, setState] = useState<RunState>(EMPTY);
   const [hydrated, setHydrated] = useState(false);
+  const [hydratedFor, setHydratedFor] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!isLoaded || !userId) return;
     try {
+      bindAccountStorage(userId);
       migrateStorage();
-      const raw = localStorage.getItem(RUN_KEY);
+      const key = runStorageKey();
+      const raw = key ? localStorage.getItem(key) : null;
       // eslint-disable-next-line react-hooks/set-state-in-effect -- run state hydrates from localStorage after mount
-      if (raw) setState({ ...EMPTY, ...(JSON.parse(raw) as RunState) });
-      else {
-        const prefs = readPrefs();
-        setState((s) => ({
-          ...s,
-          niche: prefs.niches[0] || s.niche,
-          city: prefs.city || s.city,
-          count: prefs.count || s.count,
-          platform: prefs.platform || s.platform,
-        }));
+      const prefs = readPrefs();
+      const saved = raw ? { ...EMPTY, ...(JSON.parse(raw) as RunState) } : null;
+      const base = saved ?? {
+        ...EMPTY,
+        niche: prefs.niches[0] || EMPTY.niche,
+        city: prefs.city || EMPTY.city,
+        count: prefs.count || EMPTY.count,
+        platform: prefs.platform || EMPTY.platform,
+      };
+      if (prefs.applyOnboardingTarget) {
+        setState({
+          ...base,
+          niche: prefs.niches[0] || base.niche,
+          city: prefs.city || base.city,
+          count: prefs.count || base.count,
+        });
+      } else if (saved) {
+        setState(saved);
+      } else {
+        setState(base);
       }
     } catch {
       setState(EMPTY);
     }
+    setHydratedFor(userId);
     setHydrated(true);
-  }, []);
+  }, [isLoaded, userId]);
 
   useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(RUN_KEY, JSON.stringify(state));
+    if (!hydrated || !userId || hydratedFor !== userId) return;
+    bindAccountStorage(userId);
+    const key = runStorageKey();
+    if (!key) return;
+    localStorage.setItem(key, JSON.stringify(state));
+    const prefs = readPrefs();
+    if (prefs.applyOnboardingTarget) writePrefs({ ...prefs, applyOnboardingTarget: false });
   }, [state, hydrated]);
 
   const setLeads = useCallback((leads: Lead[], niche?: string, city?: string, count?: number) => {

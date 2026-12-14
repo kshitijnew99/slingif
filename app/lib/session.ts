@@ -2,6 +2,7 @@ export const SESSION_KEY = "slingif:demo-session";
 export const ONBOARDING_KEY = "slingif:onboarding";
 export const PREFS_KEY = "slingif:prefs";
 export const RUN_KEY = "slingif:run";
+const ACTIVE_USER_KEY = "slingif:active-user";
 
 const LEGACY_KEYS: Record<string, string> = {
   "ltl-demo-session": SESSION_KEY,
@@ -28,6 +29,7 @@ export type Prefs = {
   dailyLimit: number;
   platform: string;
   onboardingDone: boolean;
+  applyOnboardingTarget?: boolean;
 };
 
 export const DEFAULT_PREFS: Prefs = {
@@ -43,6 +45,31 @@ export const DEFAULT_PREFS: Prefs = {
   platform: "lovable",
   onboardingDone: false,
 };
+
+function activeUserId() {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem(ACTIVE_USER_KEY);
+}
+
+function scopedKey(base: string) {
+  const userId = activeUserId();
+  return userId ? `${base}:${userId}` : null;
+}
+
+/** Point local workspace data at the signed-in account. Pass null when signed out. */
+export function bindAccountStorage(userId: string | null) {
+  if (typeof window === "undefined") return;
+  migrateStorage();
+  if (!userId) {
+    localStorage.removeItem(ACTIVE_USER_KEY);
+    return;
+  }
+  localStorage.setItem(ACTIVE_USER_KEY, userId);
+}
+
+export function runStorageKey() {
+  return scopedKey(RUN_KEY);
+}
 
 /** Copy saved run state from the previous storage keys, then remove the old keys. */
 export function migrateStorage() {
@@ -62,8 +89,10 @@ export function migrateStorage() {
 export function readSession(): DemoSession | null {
   if (typeof window === "undefined") return null;
   migrateStorage();
+  const key = scopedKey(SESSION_KEY);
+  if (!key) return null;
   try {
-    const raw = localStorage.getItem(SESSION_KEY);
+    const raw = localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as DemoSession) : null;
   } catch {
     return null;
@@ -73,19 +102,25 @@ export function readSession(): DemoSession | null {
 /** TODO(real-auth): replace this local demo flag with a real session. This is not secure. */
 export function writeSession(session: DemoSession) {
   migrateStorage();
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  const key = scopedKey(SESSION_KEY);
+  if (!key) return;
+  localStorage.setItem(key, JSON.stringify(session));
 }
 
 export function clearSession() {
   migrateStorage();
-  localStorage.removeItem(SESSION_KEY);
+  const key = scopedKey(SESSION_KEY);
+  if (!key) return;
+  localStorage.removeItem(key);
 }
 
 export function readPrefs(): Prefs {
   if (typeof window === "undefined") return DEFAULT_PREFS;
   migrateStorage();
+  const key = scopedKey(PREFS_KEY);
+  if (!key) return DEFAULT_PREFS;
   try {
-    const raw = localStorage.getItem(PREFS_KEY);
+    const raw = localStorage.getItem(key);
     return raw ? { ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<Prefs>) } : DEFAULT_PREFS;
   } catch {
     return DEFAULT_PREFS;
@@ -94,5 +129,7 @@ export function readPrefs(): Prefs {
 
 export function writePrefs(prefs: Prefs) {
   migrateStorage();
-  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+  const key = scopedKey(PREFS_KEY);
+  if (!key) return;
+  localStorage.setItem(key, JSON.stringify(prefs));
 }

@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">2. Public business data</h2>
         <p className="mt-2">Live searches read public business listings: name, category, address, phone, website, rating, and reviews. Seeded demo businesses are sample records for the Bandra walkthrough.</p>
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">3. API keys</h2>
-        <p className="mt-2">Apify and PageSpeed keys, when used, stay in the local environment file on the machine running the app. This version does not ask you to paste keys into the browser, and settings only show whether a key is configured.</p>
+        <p className="mt-2">PageSpeed keys, when used, stay in the local environment file on the machine running the app. This version does not ask you to paste keys into the browser, and settings only show whether a key is configured.</p>
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">4. Passwords</h2>
         <p className="mt-2">The sign-in form does not store or send the password you type. The demo session only records the email you entered.</p>
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">5. Outreach</h2>

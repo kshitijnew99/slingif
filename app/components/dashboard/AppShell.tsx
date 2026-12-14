@@ -17,8 +17,9 @@ import {
   Settings,
   X,
 } from "lucide-react";
+import { useAuth, useClerk, useUser } from "@clerk/nextjs";
 import { PipelineProvider, usePipeline } from "./pipeline-context";
-import { clearSession, readPrefs, readSession } from "@/lib/session";
+import { readPrefs } from "@/lib/session";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
 import "./app-shell.css";
 
@@ -43,6 +44,9 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const pipe = usePipeline();
+  const { isLoaded, isSignedIn, userId } = useAuth();
+  const { user } = useUser();
+  const { signOut } = useClerk();
   const [open, setOpen] = useState(false);
   const [palette, setPalette] = useState(false);
   const [query, setQuery] = useState("");
@@ -50,14 +54,18 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   const prefs = typeof window !== "undefined" ? readPrefs() : null;
 
   useEffect(() => {
-    // TODO(real-auth): client guard for the demo session flag only.
-    if (!readSession()) {
+    if (!isLoaded) return;
+    if (!isSignedIn) {
       router.replace("/login");
       return;
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- demo session is read from localStorage after mount
+    if (!readPrefs().onboardingDone) {
+      router.replace("/onboarding");
+      return;
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Clerk session is known after the client loads
     setAllowed(true);
-  }, [router, pathname]);
+  }, [isLoaded, isSignedIn, userId, router, pathname]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -98,8 +106,8 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     return <div className="p-8 text-sm text-[var(--muted-ink)]">Loading workspace…</div>;
   }
 
-  const name = prefs?.name || "Demo freelancer";
-  const email = prefs?.email || readSession()?.email || "No email saved";
+  const name = prefs?.name || user?.fullName || user?.firstName || "Account";
+  const email = user?.primaryEmailAddress?.emailAddress || prefs?.email || "No email saved";
 
   const nav = (
     <nav className="flex flex-col gap-1" aria-label="Workspace">
@@ -145,8 +153,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         type="button"
         className="mt-3 flex items-center gap-2 px-1 text-[13px] text-[var(--muted-ink)] hover:text-[var(--ink)]"
         onClick={() => {
-          clearSession();
-          router.push("/login");
+          void signOut({ redirectUrl: "/login" });
         }}
       >
         <LogOut className="h-4 w-4" />

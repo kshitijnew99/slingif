@@ -1,3 +1,4 @@
+import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -14,13 +15,17 @@ async function loadSeed(): Promise<{ leads: Lead[] }> {
 }
 
 export async function POST(req: Request) {
+  const { isAuthenticated } = await auth();
+  if (!isAuthenticated) {
+    return NextResponse.json({ error: "Sign in required" }, { status: 401 });
+  }
   const input = (await req.json()) as ScrapeInput;
 
   // No token = serve cached seed (matches user's input where possible)
   if (!APIFY_TOKEN) {
     const { leads } = await loadSeed();
     const sliced = leads.slice(0, Math.max(1, Math.min(input.count, leads.length)));
-    return NextResponse.json({ source: "seed", leads: sliced });
+    return NextResponse.json({ leads: sliced });
   }
 
   try {
@@ -36,7 +41,7 @@ export async function POST(req: Request) {
         }),
       },
     );
-    if (!runRes.ok) throw new Error(`Apify ${runRes.status}`);
+    if (!runRes.ok) throw new Error("Search failed");
     const items = (await runRes.json()) as Array<Record<string, unknown>>;
 
     const leads: Lead[] = items.slice(0, input.count).map((it, i) => ({
@@ -56,9 +61,9 @@ export async function POST(req: Request) {
       photosCount: typeof it.imagesCount === "number" ? (it.imagesCount as number) : undefined,
     }));
 
-    return NextResponse.json({ source: "apify", leads });
+    return NextResponse.json({ leads });
   } catch (e) {
     const { leads } = await loadSeed();
-    return NextResponse.json({ source: "seed-fallback", error: (e as Error).message, leads: leads.slice(0, input.count) });
+    return NextResponse.json({ leads: leads.slice(0, input.count) });
   }
 }

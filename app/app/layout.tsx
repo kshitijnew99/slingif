@@ -1,3 +1,6 @@
+import { ClerkProvider } from "@clerk/nextjs";
+import { AccountScope } from "@/components/AccountScope";
+import { shadcn } from "@clerk/ui/themes";
 import type { Metadata } from "next";
 import { brand } from "@/lib/brand";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -127,8 +130,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         className="min-h-full flex flex-col bg-background text-foreground font-sans"
         suppressHydrationWarning
       >
-        {children}
-        <Toaster position="bottom-right" />
+        <ClerkProvider appearance={{ theme: shadcn }}>
+          <AccountScope>{children}</AccountScope>
+          <Toaster position="bottom-right" />
+        </ClerkProvider>
       </body>
     </html>
   );

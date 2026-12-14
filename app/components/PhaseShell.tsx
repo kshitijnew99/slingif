@@ -25,6 +25,30 @@ export function PhaseShell({
   prevDisabled?: boolean;
   embedded?: boolean;
 }) {
+  const actions = (
+    <div className={embedded ? "mb-4 flex" : "fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/65"}>
+      <div className={`flex items-center justify-between gap-3 ${embedded ? "w-full" : "max-w-7xl mx-auto px-4 sm:px-6 py-3"}`}>
+        <Button
+          variant="outline"
+          onClick={onPrev}
+          disabled={prevDisabled || !onPrev}
+          aria-label="Go to previous phase"
+          className="h-10 px-4"
+        >
+          <ChevronLeft className="h-4 w-4 mr-1.5" strokeWidth={1.75} /> Back
+        </Button>
+        <Button
+          onClick={onNext}
+          disabled={nextDisabled || !onNext}
+          aria-label={nextLabel}
+          className="h-10 px-5 transition-transform duration-150 active:scale-[0.98]"
+        >
+          {nextLabel} <ChevronRight className="h-4 w-4 ml-1.5" strokeWidth={1.75} />
+        </Button>
+      </div>
+    </div>
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -37,28 +61,9 @@ export function PhaseShell({
         <h1 className="font-display text-4xl sm:text-5xl text-foreground leading-[1.1]">{title}</h1>
         <p className="text-muted-foreground mt-4 text-base max-w-2xl leading-relaxed">{subtitle}</p>
       </header>
+      {embedded ? actions : null}
       <div>{children}</div>
-      <div className={embedded ? "mt-6 flex" : "fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/65"}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-          <Button
-            variant="outline"
-            onClick={onPrev}
-            disabled={prevDisabled || !onPrev}
-            aria-label="Go to previous phase"
-            className="h-10 px-4"
-          >
-            <ChevronLeft className="h-4 w-4 mr-1.5" strokeWidth={1.75} /> Back
-          </Button>
-          <Button
-            onClick={onNext}
-            disabled={nextDisabled || !onNext}
-            aria-label={nextLabel}
-            className="h-10 px-5 transition-transform duration-150 active:scale-[0.98]"
-          >
-            {nextLabel} <ChevronRight className="h-4 w-4 ml-1.5" strokeWidth={1.75} />
-          </Button>
-        </div>
-      </div>
+      {embedded ? null : actions}
     </motion.div>
   );
 }

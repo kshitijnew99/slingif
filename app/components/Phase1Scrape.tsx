@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { PhaseShell } from "./PhaseShell";
 import { Loader2, MapPin, Phone, Star, Globe, MessageCircle, Mail } from "lucide-react";
 import type { Lead, ScrapeInput } from "@/lib/types";
+import { isKnownNiche, NICHES } from "@/lib/niches";
 import { toast } from "sonner";
 
 const LeadMap = dynamic(() => import("./LeadMap"), { ssr: false });
@@ -26,36 +27,47 @@ export function Phase1Scrape({
   onScraped,
 }: {
   leads: Lead[];
-  setLeads: (l: Lead[]) => void;
+  setLeads: (l: Lead[], niche?: string, city?: string, count?: number) => void;
   onNext: () => void;
   onPrev?: () => void;
   embedded?: boolean;
   defaults?: ScrapeInput;
   onScraped?: (input: ScrapeInput) => void;
 }) {
-  const [input, setInput] = useState<ScrapeInput>(defaults ?? { niche: "Dentist", city: "Bandra, Mumbai", count: 12 });
+  const initial = defaults ?? { niche: "Dentist", city: "Bandra, Mumbai", count: 12 };
+  const [input, setInput] = useState<ScrapeInput>(initial);
+  const [nicheChoice, setNicheChoice] = useState(isKnownNiche(initial.niche) ? initial.niche : "Other");
+  const [customNiche, setCustomNiche] = useState(isKnownNiche(initial.niche) ? "" : initial.niche);
   const [loading, setLoading] = useState(false);
 
+  const resolvedNiche = nicheChoice === "Other" ? customNiche.trim() : nicheChoice;
+
   async function runScrape() {
+    if (!resolvedNiche) {
+      toast.error("Choose a niche, or write one if you picked Other.");
+      return;
+    }
+    const scrapeInput = { ...input, niche: resolvedNiche };
+    setInput(scrapeInput);
     setLoading(true);
     setLeads([]);
     try {
       const res = await fetch("/api/scrape", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(input),
+        body: JSON.stringify(scrapeInput),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Scrape failed");
+      if (!res.ok) throw new Error("The search could not be completed. Try again.");
       // Stagger in for visual drama
       for (let i = 0; i < data.leads.length; i++) {
         await new Promise((r) => setTimeout(r, 80));
-        setLeads(data.leads.slice(0, i + 1));
+        setLeads(data.leads.slice(0, i + 1), scrapeInput.niche, scrapeInput.city, scrapeInput.count);
       }
-      toast.success(`${data.leads.length} leads scraped from ${input.city}`);
-      onScraped?.(input);
-    } catch (e) {
-      toast.error((e as Error).message);
+      toast.success(`${data.leads.length} leads scraped from ${scrapeInput.city}`);
+      onScraped?.(scrapeInput);
+    } catch {
+      toast.error("The search could not be completed. Try again.");
     } finally {
       setLoading(false);
     }
@@ -79,7 +91,35 @@ export function Phase1Scrape({
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="niche" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Niche</Label>
-              <Input id="niche" autoComplete="off" value={input.niche} onChange={(e) => setInput({ ...input, niche: e.target.value })} placeholder="e.g. Dentist" className="h-10 text-base" />
+              <select
+                id="niche"
+                value={nicheChoice}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setNicheChoice(next);
+                  setInput({ ...input, niche: next === "Other" ? customNiche : next });
+                }}
+                className="h-10 w-full rounded-lg border border-input bg-transparent px-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
+              >
+                {NICHES.map((niche) => (
+                  <option key={niche} value={niche}>{niche}</option>
+                ))}
+                <option value="Other">Other</option>
+              </select>
+              {nicheChoice === "Other" ? (
+                <Input
+                  id="niche-other"
+                  autoComplete="off"
+                  value={customNiche}
+                  onChange={(e) => {
+                    setCustomNiche(e.target.value);
+                    setInput({ ...input, niche: e.target.value });
+                  }}
+                  placeholder="Write your niche"
+                  className="h-10 text-base"
+                  aria-label="Custom niche"
+                />
+              ) : null}
             </div>
             <div className="space-y-2">
               <Label htmlFor="city" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Location</Label>
@@ -88,7 +128,6 @@ export function Phase1Scrape({
             <div className="space-y-2">
               <Label htmlFor="count" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">Count</Label>
               <Input id="count" type="number" inputMode="numeric" min={1} max={50} value={input.count} onChange={(e) => setInput({ ...input, count: Number(e.target.value) })} className="h-10 text-base font-mono tabular-nums" />
-              <p className="text-[11px] text-muted-foreground">Max 25 for free Apify tier.</p>
             </div>
             <Button onClick={runScrape} disabled={loading} className="w-full h-11 transition-transform duration-150 active:scale-[0.98]">
               {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Scraping...</> : "Scrape leads"}

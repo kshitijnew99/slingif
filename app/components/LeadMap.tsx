@@ -1,8 +1,24 @@
 "use client";
 
-import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
+import { useEffect } from "react";
+import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Lead } from "@/lib/types";
+
+function MapWheelZoom() {
+  const map = useMap();
+
+  useEffect(() => {
+    const el = map.getContainer();
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [map]);
+
+  return null;
+}
 
 export default function LeadMap({ leads }: { leads: Lead[] }) {
   if (leads.length === 0) {
@@ -12,12 +28,29 @@ export default function LeadMap({ leads }: { leads: Lead[] }) {
     leads.reduce((s, l) => s + l.lat, 0) / leads.length,
     leads.reduce((s, l) => s + l.lng, 0) / leads.length,
   ];
+  const cartoKey = process.env.NEXT_PUBLIC_CARTO_BASEMAP_KEY?.trim();
+  const tileUrl = cartoKey
+    ? `https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoKey)}`
+    : "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png";
   return (
     <div className="h-[320px] rounded-lg overflow-hidden border border-border">
-      <MapContainer center={center} zoom={14} className="h-full w-full" scrollWheelZoom={false}>
+      <MapContainer
+        center={center}
+        zoom={14}
+        minZoom={3}
+        maxZoom={20}
+        className="h-full w-full"
+        scrollWheelZoom
+        doubleClickZoom
+        touchZoom
+        zoomControl
+      >
+        <MapWheelZoom />
         <TileLayer
           attribution='&copy; OpenStreetMap &copy; CARTO'
-          url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png"
+          url={tileUrl}
+          subdomains={["a", "b", "c", "d"]}
+          maxZoom={20}
         />
         {leads.map((l) => (
           <CircleMarker

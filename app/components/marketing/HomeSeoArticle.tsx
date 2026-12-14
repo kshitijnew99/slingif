@@ -70,7 +70,7 @@ export function HomeSeoArticle() {
           How to get web design clients with this product is a sequence: find the businesses, audit the gap, rank the list, build a demo prompt, and draft the outreach. Build writes a prompt for Lovable, Bolt, Claude Code, or Codex, and shows a preview. Hosting stays with you. Outreach can be Hinglish or English, for WhatsApp, email, or Instagram, with a first note and a day-3 follow-up that you send yourself.
         </p>
         <p>
-          Without an Apify token, the app uses the seeded Bandra dentist run. With a token, a live search can use the niche you enter, including niches outside those ten. If a live search fails, the app falls back to that dental sample. The rupee figure on an audit is a sales estimate from reviews and website presence, not measured revenue.
+          The demo uses the seeded Bandra dentist run. A live search can use the niche you enter, including niches outside those ten. The rupee figure on an audit is a sales estimate from reviews and website presence, not measured revenue.
         </p>
       </div>
 

@@ -5,22 +5,21 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { usePipeline } from "@/components/dashboard/pipeline-context";
 import { PageHead } from "@/components/dashboard/PageHead";
-import { clearSession, readPrefs, writePrefs, type Prefs } from "@/lib/session";
+import { useAuth, useClerk } from "@clerk/nextjs";
+import { readPrefs, writePrefs, type Prefs } from "@/lib/session";
 
 export default function SettingsPage() {
   const p = usePipeline();
   const router = useRouter();
+  const { signOut } = useClerk();
+  const { isLoaded, userId } = useAuth();
   const [prefs, setPrefs] = useState<Prefs | null>(null);
-  const [keys, setKeys] = useState<{ apify: boolean; pagespeed: boolean } | null>(null);
 
   useEffect(() => {
+    if (!isLoaded || !userId) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only available after mount
     setPrefs(readPrefs());
-    fetch("/api/keys-status")
-      .then((r) => r.json())
-      .then(setKeys)
-      .catch(() => setKeys({ apify: false, pagespeed: false }));
-  }, []);
+  }, [isLoaded, userId]);
 
   if (!prefs) return <p className="text-sm text-[var(--muted-ink)]">Loading settings…</p>;
 
@@ -59,8 +58,6 @@ export default function SettingsPage() {
             <option value="codex">Codex</option>
           </select>
         </label>
-        <p className="text-sm">Apify key: {keys ? (keys.apify ? "configured" : "not configured") : "checking…"}</p>
-        <p className="text-sm">PageSpeed key: {keys ? (keys.pagespeed ? "configured" : "not configured") : "checking…"}</p>
         <button type="submit" className="rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white">Save</button>
       </form>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -70,7 +67,7 @@ export default function SettingsPage() {
         <button type="button" className="rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold" onClick={() => { p.resetDemo(); toast.success("Demo data restored"); }}>
           Reset demo data
         </button>
-        <button type="button" className="rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold" onClick={() => { clearSession(); router.push("/login"); }}>
+        <button type="button" className="rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold" onClick={() => { void signOut({ redirectUrl: "/login" }); }}>
           Sign out
         </button>
       </div>

@@ -3,17 +3,16 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { DEFAULT_PREFS, readPrefs, readSession, writePrefs, type Prefs } from "@/lib/session";
+import { useAuth } from "@clerk/nextjs";
+import { DEFAULT_PREFS, readPrefs, writePrefs, type Prefs } from "@/lib/session";
+import { NICHES } from "@/lib/niches";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
-import { PageArt } from "@/components/marketing/PageArt";
 
 const STEP_ART = [
   { src: "/brand/onboarding-reach.jpg", alt: "A clay figure marking local shops on a map" },
   { src: "/brand/onboarding-send.jpg", alt: "A clay figure reviewing shops beside a phone" },
   { src: "/brand/onboarding-launch.jpg", alt: "A clay figure following a path through shops, a checklist, and a launch" },
 ] as const;
-
-const NICHES = ["Dentist", "Salon", "Clinic", "Spa", "Gym", "Restaurant", "Cafe", "Lawyer", "Doctor", "Coaching"];
 
 function digitsOnly(value: string) {
   return value.replace(/\D/g, "").replace(/^0+/, "");
@@ -25,6 +24,7 @@ function hasLetter(value: string) {
 
 export function OnboardingFlow() {
   const router = useRouter();
+  const { isLoaded, isSignedIn, userId } = useAuth();
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState(1);
   const [prefs, setPrefs] = useState<Prefs>({
@@ -48,8 +48,8 @@ export function OnboardingFlow() {
   const [offerWarning, setOfferWarning] = useState("");
 
   useEffect(() => {
-    // TODO(real-auth): guard uses the local demo session only.
-    if (!readSession()) {
+    if (!isLoaded) return;
+    if (!isSignedIn) {
       router.replace("/login");
       return;
     }
@@ -78,7 +78,7 @@ export function OnboardingFlow() {
     setWhatsappWarning("");
     setOfferWarning("");
     setReady(true);
-  }, [router]);
+  }, [router, isLoaded, isSignedIn, userId]);
 
   function stepOneReady() {
     const niche = nicheChoice === "Other" ? customNiche.trim() : (prefs.niches[0] ?? "");
@@ -94,7 +94,18 @@ export function OnboardingFlow() {
       setFormError("Fill the required fields before launching.");
       return;
     }
-    writePrefs({ ...prefs, niches: [nicheChoice === "Other" ? customNiche.trim() : (prefs.niches[0] ?? "")], city: cityText.trim(), name: prefs.name.trim(), language: languageChoice || prefs.language, onboardingDone: true });
+    writePrefs({
+      ...prefs,
+      niches: [nicheChoice === "Other" ? customNiche.trim() : (prefs.niches[0] ?? "")],
+      city: cityText.trim(),
+      count: Number(countText) || prefs.count,
+      name: prefs.name.trim(),
+      whatsapp: prefs.whatsapp,
+      offerPrice: offerText === "" ? prefs.offerPrice : Number(offerText),
+      language: languageChoice || prefs.language,
+      onboardingDone: true,
+      applyOnboardingTarget: true,
+    });
     router.push("/app/scrape");
   }
 
@@ -130,9 +141,6 @@ export function OnboardingFlow() {
         {[1, 2, 3].map((n) => (
           <div key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? "bg-[var(--blue)]" : "bg-[var(--pale)]"}`} />
         ))}
-      </div>
-      <div className="mx-auto mt-4 max-w-[760px]">
-        <PageArt src="/brand/page-onboarding.webp" alt="A map, message bubbles, and local shops along a path" className="mt-0" />
       </div>
       <div className="mx-auto mt-6 max-w-[760px] rounded-[24px] border border-[var(--line)] bg-white p-6">
         <div className="mb-4 overflow-hidden rounded-[20px] bg-[linear-gradient(180deg,var(--sky-from),var(--pale))]">
@@ -304,7 +312,7 @@ export function OnboardingFlow() {
                 <option value="english">English</option>
               </select>
             </div>
-            <p className="onboarding-note mt-3">Apify and PageSpeed keys are optional. Demo mode works without them.</p>
+            <p className="onboarding-note mt-3">PageSpeed keys are optional. Demo mode works without them.</p>
           </div>
         )}
         {step === 3 && (

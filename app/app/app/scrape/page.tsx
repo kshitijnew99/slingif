@@ -20,7 +20,7 @@ export default function ScrapePage() {
       <Phase1Scrape
         key={`${p.niche}-${p.city}-${p.count}`}
         leads={p.leads}
-        setLeads={(leads) => p.setLeads(leads)}
+        setLeads={(leads, niche, city, count) => p.setLeads(leads, niche, city, count)}
         onNext={() => router.push("/app/audit")}
         embedded
         defaults={{ niche: p.niche || "Dentist", city: p.city || "Bandra, Mumbai", count: p.count || 12 }}

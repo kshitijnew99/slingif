@@ -1,3 +1,4 @@
+import { auth } from "@clerk/nextjs/server";
 import { AppShell } from "@/components/dashboard/AppShell";
 
 export const metadata = {
@@ -5,6 +6,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  await auth.protect();
   return <AppShell>{children}</AppShell>;
 }
