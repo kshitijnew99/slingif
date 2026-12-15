@@ -4,6 +4,27 @@ export const PREFS_KEY = "slingif:prefs";
 export const RUN_KEY = "slingif:run";
 const ACTIVE_USER_KEY = "slingif:active-user";
 
+let signingOutToHome = false;
+
+export function markSignOutToHome() {
+  signingOutToHome = true;
+}
+
+export function isSigningOutToHome() {
+  return signingOutToHome;
+}
+
+export async function signOutToHome(signOut: (options: { redirectUrl: string }) => Promise<void>) {
+  markSignOutToHome();
+  try {
+    await signOut({ redirectUrl: "/" });
+  } finally {
+    if (typeof window !== "undefined" && window.location.pathname !== "/") {
+      window.location.replace("/");
+    }
+  }
+}
+
 const LEGACY_KEYS: Record<string, string> = {
   "ltl-demo-session": SESSION_KEY,
   "ltl-onboarding": ONBOARDING_KEY,

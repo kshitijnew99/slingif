@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { usePipeline } from "@/components/dashboard/pipeline-context";
 import { PageHead } from "@/components/dashboard/PageHead";
 import { useAuth, useClerk } from "@clerk/nextjs";
-import { readPrefs, writePrefs, type Prefs } from "@/lib/session";
+import { readPrefs, signOutToHome, writePrefs, type Prefs } from "@/lib/session";
 import { useWorkspaceReady } from "@/components/AccountScope";
 
 export default function SettingsPage() {
@@ -69,7 +69,7 @@ export default function SettingsPage() {
         <button type="button" className="rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold" onClick={() => { p.resetDemo(); toast.success("Demo data restored"); }}>
           Reset demo data
         </button>
-        <button type="button" className="rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold" onClick={() => { void signOut({ redirectUrl: "/login" }); }}>
+        <button type="button" className="rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold" onClick={() => { void signOutToHome(signOut); }}>
           Sign out
         </button>
       </div>

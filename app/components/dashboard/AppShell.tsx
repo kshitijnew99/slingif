@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useAuth, useClerk, useUser } from "@clerk/nextjs";
 import { PipelineProvider, usePipeline } from "./pipeline-context";
-import { readPrefs } from "@/lib/session";
+import { isSigningOutToHome, readPrefs, signOutToHome } from "@/lib/session";
 import { useWorkspaceReady } from "@/components/AccountScope";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
 import "./app-shell.css";
@@ -58,7 +58,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isLoaded) return;
     if (!isSignedIn) {
-      router.replace("/login");
+      if (!isSigningOutToHome()) router.replace("/login");
       return;
     }
     if (!workspaceReady) return;
@@ -156,7 +156,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         type="button"
         className="mt-3 flex items-center gap-2 px-1 text-[13px] text-[var(--muted-ink)] hover:text-[var(--ink)]"
         onClick={() => {
-          void signOut({ redirectUrl: "/login" });
+          void signOutToHome(signOut);
         }}
       >
         <LogOut className="h-4 w-4" />
