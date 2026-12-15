@@ -1,36 +1,33 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import type { Lead, AuditResult } from "@/lib/types";
 import { estimateLostRevenuePerMonth } from "@/lib/revenue";
+import seedFile from "@/data/leads-seed.json";
 
 const PSI_KEY = process.env.GOOGLE_PAGESPEED_KEY;
-
-async function loadSeedAudits(): Promise<Record<string, AuditResult>> {
-  const p = path.join(process.cwd(), "data", "leads-seed.json");
-  const raw = await fs.readFile(p, "utf-8");
-  const json = JSON.parse(raw);
-  return json.audits as Record<string, AuditResult>;
-}
+const seedAudits = seedFile.audits as Record<string, AuditResult>;
 
 async function pagespeed(url: string): Promise<{ score: number; loadTimeMs: number }> {
   if (!PSI_KEY) return { score: 0, loadTimeMs: 0 };
   const endpoint = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(url)}&strategy=mobile&category=PERFORMANCE&key=${PSI_KEY}`;
-  const res = await fetch(endpoint);
-  if (!res.ok) return { score: 0, loadTimeMs: 0 };
-  const j = await res.json();
-  const score = Math.round((j.lighthouseResult?.categories?.performance?.score ?? 0) * 100);
-  const lcp = j.lighthouseResult?.audits?.["largest-contentful-paint"]?.numericValue ?? 0;
-  return { score, loadTimeMs: Math.round(lcp) };
+  try {
+    const res = await fetch(endpoint);
+    if (!res.ok) return { score: 0, loadTimeMs: 0 };
+    const j = await res.json();
+    const score = Math.round((j.lighthouseResult?.categories?.performance?.score ?? 0) * 100);
+    const lcp = j.lighthouseResult?.audits?.["largest-contentful-paint"]?.numericValue ?? 0;
+    return { score, loadTimeMs: Math.round(lcp) };
+  } catch {
+    return { score: 0, loadTimeMs: 0 };
+  }
 }
 
 export async function POST(req: Request) {
   const { lead } = (await req.json()) as { lead: Lead };
 
   // Seed has rich pre-written audits for demo — use if id matches
-  const seed = await loadSeedAudits();
-  if (seed[lead.id]) {
-    return NextResponse.json({ audit: seed[lead.id] });
+  const seeded = seedAudits[lead.id];
+  if (seeded) {
+    return NextResponse.json({ audit: seeded });
   }
 
   // Fallback: real PageSpeed call or empty result

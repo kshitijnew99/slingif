@@ -71,7 +71,14 @@ export function Phase2Audit({
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ lead }),
         });
-        const data = await res.json();
+        const raw = await res.text();
+        let data: { audit?: AuditResult; error?: string } = {};
+        try {
+          data = raw ? JSON.parse(raw) : {};
+        } catch {
+          throw new Error(res.ok ? "Audit returned invalid JSON" : `Audit failed (${res.status})`);
+        }
+        if (!res.ok || !data.audit) throw new Error(data.error ?? `Audit failed (${res.status})`);
         all[lead.id] = data.audit;
         setAudits({ ...all });
         setProgress(Math.round(((i + 1) / targets.length) * 100));
