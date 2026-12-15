@@ -4,6 +4,8 @@ export default defineConfig({
   worker: defineWorker({
     name: "slingif",
     entrypoint: "vinext/server/fetch-handler",
+    workersDev: false,
+    previewUrls: false,
     compatibilityDate: "2026-12-14",
     compatibilityFlags: ["nodejs_compat", "nodejs_compat_populate_process_env"],
     assets: {
