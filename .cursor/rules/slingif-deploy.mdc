@@ -1,0 +1,13 @@
+---
+description: Commit and push Slingif app changes to GitHub before deploying to Cloudflare Workers with npm run deploy on Node v26.15.0.
+alwaysApply: true
+---
+
+# Slingif Cloudflare Deployment
+
+- Slingif uses `@cloudflare/vite-plugin` v2 with `app/cloudflare.config.ts` and `cf` (no `wrangler.jsonc`).
+- `npm run deploy` inside `app/` (`vinext-cloudflare deploy`) builds the app and deploys via `cf` to `https://slingif.kshitijraoranjannew99.workers.dev`.
+- `wrangler deploy` does not apply here unless `app/cloudflare.config.ts` is replaced with a `wrangler.jsonc` config.
+- Use portable Node `v26.15.0` (`C:\Users\Asus\AppData\Local\node-v26.15.0-win-x64` on `PATH`) for `cf` / `npm run deploy` (default Node `v23.4.0` crashes).
+- Release order for `app/` code or config: commit, push to GitHub, then deploy. Do not run `npm run deploy` for uncommitted or unpushed work.
+- After the push succeeds, remind the user to deploy to Cloudflare Workers (`npm run deploy` with Node `v26.15.0`) and offer to run the deploy. If new secrets are added to `app/cloudflare.config.ts`, remind them to update the Worker secrets too.
