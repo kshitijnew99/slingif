@@ -7,25 +7,27 @@ import { usePipeline } from "@/components/dashboard/pipeline-context";
 import { PageHead } from "@/components/dashboard/PageHead";
 import { useAuth, useClerk } from "@clerk/nextjs";
 import { readPrefs, writePrefs, type Prefs } from "@/lib/session";
+import { useWorkspaceReady } from "@/components/AccountScope";
 
 export default function SettingsPage() {
   const p = usePipeline();
   const router = useRouter();
   const { signOut } = useClerk();
   const { isLoaded, userId } = useAuth();
+  const workspaceReady = useWorkspaceReady();
   const [prefs, setPrefs] = useState<Prefs | null>(null);
 
   useEffect(() => {
-    if (!isLoaded || !userId) return;
+    if (!isLoaded || !userId || !workspaceReady) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only available after mount
     setPrefs(readPrefs());
-  }, [isLoaded, userId]);
+  }, [isLoaded, userId, workspaceReady]);
 
   if (!prefs) return <p className="text-sm text-[var(--muted-ink)]">Loading settings…</p>;
 
   return (
     <div>
-      <PageHead title="Settings" subtitle="Defaults for targeting, offer, and language. Stored in this browser." />
+      <PageHead title="Settings" subtitle="Defaults for targeting, offer, and language. Saved to your account." />
       <form
         className="max-w-xl space-y-3 rounded-[16px] border border-[var(--line)] bg-white p-4"
         onSubmit={(e) => {

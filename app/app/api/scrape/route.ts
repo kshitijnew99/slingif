@@ -1,4 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
+import { databaseConfigured, ensureAccount, recordScrapeRun } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -15,8 +16,8 @@ async function loadSeed(): Promise<{ leads: Lead[] }> {
 }
 
 export async function POST(req: Request) {
-  const { isAuthenticated } = await auth();
-  if (!isAuthenticated) {
+  const { isAuthenticated, userId } = await auth();
+  if (!isAuthenticated || !userId) {
     return NextResponse.json({ error: "Sign in required" }, { status: 401 });
   }
   const input = (await req.json()) as ScrapeInput;
@@ -25,6 +26,10 @@ export async function POST(req: Request) {
   if (!APIFY_TOKEN) {
     const { leads } = await loadSeed();
     const sliced = leads.slice(0, Math.max(1, Math.min(input.count, leads.length)));
+    if (databaseConfigured()) {
+      await ensureAccount(userId);
+      await recordScrapeRun(userId, input.niche, input.city, sliced);
+    }
     return NextResponse.json({ leads: sliced });
   }
 
@@ -61,9 +66,18 @@ export async function POST(req: Request) {
       photosCount: typeof it.imagesCount === "number" ? (it.imagesCount as number) : undefined,
     }));
 
+    if (databaseConfigured()) {
+      await ensureAccount(userId);
+      await recordScrapeRun(userId, input.niche, input.city, leads);
+    }
     return NextResponse.json({ leads });
   } catch (e) {
     const { leads } = await loadSeed();
-    return NextResponse.json({ leads: leads.slice(0, input.count) });
+    const sliced = leads.slice(0, input.count);
+    if (databaseConfigured()) {
+      await ensureAccount(userId);
+      await recordScrapeRun(userId, input.niche, input.city, sliced);
+    }
+    return NextResponse.json({ leads: sliced });
   }
 }

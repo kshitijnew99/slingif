@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
+import { useWorkspaceReady } from "@/components/AccountScope";
 import { DEFAULT_PREFS, readPrefs, writePrefs, type Prefs } from "@/lib/session";
 import { NICHES } from "@/lib/niches";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
@@ -25,6 +26,7 @@ function hasLetter(value: string) {
 export function OnboardingFlow() {
   const router = useRouter();
   const { isLoaded, isSignedIn, userId } = useAuth();
+  const workspaceReady = useWorkspaceReady();
   const [ready, setReady] = useState(false);
   const [step, setStep] = useState(1);
   const [prefs, setPrefs] = useState<Prefs>({
@@ -48,7 +50,7 @@ export function OnboardingFlow() {
   const [offerWarning, setOfferWarning] = useState("");
 
   useEffect(() => {
-    if (!isLoaded) return;
+    if (!isLoaded || !workspaceReady) return;
     if (!isSignedIn) {
       router.replace("/login");
       return;
@@ -78,7 +80,7 @@ export function OnboardingFlow() {
     setWhatsappWarning("");
     setOfferWarning("");
     setReady(true);
-  }, [router, isLoaded, isSignedIn, userId]);
+  }, [router, isLoaded, isSignedIn, userId, workspaceReady]);
 
   function stepOneReady() {
     const niche = nicheChoice === "Other" ? customNiche.trim() : (prefs.niches[0] ?? "");

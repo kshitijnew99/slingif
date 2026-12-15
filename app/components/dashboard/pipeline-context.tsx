@@ -4,6 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { useAuth } from "@clerk/nextjs";
 import seed from "@/data/leads-seed.json";
 import { bindAccountStorage, migrateStorage, readPrefs, runStorageKey, writePrefs } from "@/lib/session";
+import { queueWorkspaceSave } from "@/lib/workspace-sync";
+import { useWorkspaceReady } from "@/components/AccountScope";
 import type { AuditResult, Lead } from "@/lib/types";
 
 export type LeadStatus = "New" | "Contacted" | "Replied" | "Won" | "Lost";
@@ -87,12 +89,13 @@ function seedState(): RunState {
 
 export function PipelineProvider({ children }: { children: React.ReactNode }) {
   const { isLoaded, userId } = useAuth();
+  const workspaceReady = useWorkspaceReady();
   const [state, setState] = useState<RunState>(EMPTY);
   const [hydrated, setHydrated] = useState(false);
   const [hydratedFor, setHydratedFor] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isLoaded || !userId) return;
+    if (!isLoaded || !userId || !workspaceReady) return;
     try {
       bindAccountStorage(userId);
       migrateStorage();
@@ -125,7 +128,7 @@ export function PipelineProvider({ children }: { children: React.ReactNode }) {
     }
     setHydratedFor(userId);
     setHydrated(true);
-  }, [isLoaded, userId]);
+  }, [isLoaded, userId, workspaceReady]);
 
   useEffect(() => {
     if (!hydrated || !userId || hydratedFor !== userId) return;
@@ -133,6 +136,7 @@ export function PipelineProvider({ children }: { children: React.ReactNode }) {
     const key = runStorageKey();
     if (!key) return;
     localStorage.setItem(key, JSON.stringify(state));
+    queueWorkspaceSave({ state });
     const prefs = readPrefs();
     if (prefs.applyOnboardingTarget) writePrefs({ ...prefs, applyOnboardingTarget: false });
   }, [state, hydrated]);

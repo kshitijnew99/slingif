@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         <p className="mt-2 text-sm text-[var(--muted-ink)]">Last updated 12 December 2026</p>
         <PageArt src="/brand/page-privacy.webp" alt="A shop with a lock, a shield, and a key" />
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">1. What this version stores</h2>
-        <p className="mt-2">This version keeps the demo session, onboarding answers, settings, and the current run in your browser’s localStorage. It does not create a server account.</p>
+        <p className="mt-2">This version keeps onboarding answers, settings, and the current run for the signed-in account. Sign-in is handled by the account provider.</p>
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">2. Public business data</h2>
         <p className="mt-2">Live searches read public business listings: name, category, address, phone, website, rating, and reviews. Seeded demo businesses are sample records for the Bandra walkthrough.</p>
         <h2 className="mt-8 font-display text-2xl text-[var(--ink)]">3. API keys</h2>

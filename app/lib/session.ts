@@ -127,9 +127,12 @@ export function readPrefs(): Prefs {
   }
 }
 
-export function writePrefs(prefs: Prefs) {
+export function writePrefs(prefs: Prefs, persist = true) {
   migrateStorage();
   const key = scopedKey(PREFS_KEY);
   if (!key) return;
   localStorage.setItem(key, JSON.stringify(prefs));
+  if (persist && typeof window !== "undefined") {
+    void import("@/lib/workspace-sync").then((mod) => mod.queueWorkspaceSave({ prefs }));
+  }
 }

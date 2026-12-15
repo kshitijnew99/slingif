@@ -20,6 +20,7 @@ import {
 import { useAuth, useClerk, useUser } from "@clerk/nextjs";
 import { PipelineProvider, usePipeline } from "./pipeline-context";
 import { readPrefs } from "@/lib/session";
+import { useWorkspaceReady } from "@/components/AccountScope";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
 import "./app-shell.css";
 
@@ -45,6 +46,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pipe = usePipeline();
   const { isLoaded, isSignedIn, userId } = useAuth();
+  const workspaceReady = useWorkspaceReady();
   const { user } = useUser();
   const { signOut } = useClerk();
   const [open, setOpen] = useState(false);
@@ -59,13 +61,14 @@ function ShellInner({ children }: { children: React.ReactNode }) {
       router.replace("/login");
       return;
     }
+    if (!workspaceReady) return;
     if (!readPrefs().onboardingDone) {
       router.replace("/onboarding");
       return;
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Clerk session is known after the client loads
     setAllowed(true);
-  }, [isLoaded, isSignedIn, userId, router, pathname]);
+  }, [isLoaded, isSignedIn, userId, router, pathname, workspaceReady]);
 
   useEffect(() => {
     const html = document.documentElement;
