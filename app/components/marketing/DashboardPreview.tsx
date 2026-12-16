@@ -57,6 +57,8 @@ export function DashboardPreview() {
     : 0;
   const totalLost = Object.values(audits).reduce((sum, audit) => sum + (audit?.estLostRevenuePerMonth ?? 0), 0);
   const panelRef = useRef<HTMLDivElement>(null);
+  const tabDragRef = useRef<{ startX: number; startScroll: number; moved: boolean } | null>(null);
+  const suppressTabClickRef = useRef(false);
   const art = TAB_ART[tab];
 
   useEffect(() => {
@@ -114,15 +116,65 @@ export function DashboardPreview() {
         </aside>
 
         <div className="min-w-0 flex-1 p-4 sm:p-6">
-          <div className="mb-4 flex flex-wrap gap-3 md:hidden" role="tablist" aria-label="Preview tabs">
+          <div
+            className="mb-4 flex flex-nowrap items-center gap-2 overflow-x-auto touch-pan-x overscroll-x-contain pb-1 pe-6 cursor-grab active:cursor-grabbing [mask-image:linear-gradient(to_right,#000_0%,#000_calc(100%-24px),transparent_100%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+            role="tablist"
+            aria-label="Preview tabs"
+            onPointerDown={(e) => {
+              if (e.pointerType !== "mouse" || e.button !== 0) return;
+              tabDragRef.current = { startX: e.clientX, startScroll: e.currentTarget.scrollLeft, moved: false };
+              suppressTabClickRef.current = false;
+            }}
+            onPointerMove={(e) => {
+              const drag = tabDragRef.current;
+              if (!drag || e.pointerType !== "mouse") return;
+              if ((e.buttons & 1) === 0) {
+                tabDragRef.current = null;
+                return;
+              }
+              const dx = e.clientX - drag.startX;
+              if (!drag.moved && Math.abs(dx) > 4) {
+                drag.moved = true;
+                suppressTabClickRef.current = true;
+                e.currentTarget.setPointerCapture(e.pointerId);
+              }
+              if (drag.moved) e.currentTarget.scrollLeft = drag.startScroll - dx;
+            }}
+            onPointerUp={(e) => {
+              const drag = tabDragRef.current;
+              if (drag?.moved && e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+              }
+              tabDragRef.current = null;
+              if (suppressTabClickRef.current) {
+                requestAnimationFrame(() => {
+                  suppressTabClickRef.current = false;
+                });
+              }
+            }}
+            onPointerCancel={() => {
+              tabDragRef.current = null;
+              suppressTabClickRef.current = false;
+            }}
+            onClickCapture={(e) => {
+              if (suppressTabClickRef.current) {
+                e.preventDefault();
+                e.stopPropagation();
+                suppressTabClickRef.current = false;
+              }
+            }}
+          >
             {TABS.map(({ id }) => (
               <button
                 key={id}
                 type="button"
                 role="tab"
                 aria-selected={tab === id}
-                onClick={() => setTab(id)}
-                className={`rounded-full px-3 py-1.5 text-[13px] font-medium leading-5 tracking-normal ${tab === id ? "bg-[#e8f1ff] text-[#1e1faf]" : "bg-[#f4f7fb] text-[#5c6b7e]"}`}
+                onClick={(e) => {
+                  setTab(id);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+                }}
+                className={`shrink-0 whitespace-nowrap select-none rounded-full px-3 py-1.5 text-[13px] font-medium leading-5 tracking-normal ${tab === id ? "bg-[#e8f1ff] text-[#1e1faf]" : "bg-[#f4f7fb] text-[#5c6b7e]"}`}
               >
                 {id}
               </button>

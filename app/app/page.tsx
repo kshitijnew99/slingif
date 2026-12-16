@@ -182,7 +182,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden bg-white xl:bg-[#eef1f5]">
         <img
           src={brand.compareModulesBg}
           alt=""
@@ -191,35 +191,35 @@ export default function HomePage() {
           decoding="async"
           width={2480}
           height={2480}
-          className="pointer-events-none absolute inset-0 h-full w-full object-fill"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full object-fill xl:block"
         />
-      <section id="compare" className="relative z-10 mx-auto max-w-[1160px] px-4 py-16 sm:px-6 lg:py-24">
-        <div className="mx-auto text-center">
-          <h2 className="font-display whitespace-nowrap text-[clamp(1.2rem,5.4vw,2.6rem)] text-[var(--ink)] sm:text-[clamp(1.8rem,3.4vw,2.6rem)]">Manual hunting vs the one pipeline.</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted-ink)] sm:text-base">
+      <section id="compare" className="relative z-10 mx-auto max-w-[1160px] px-4 py-12 sm:px-6 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.6rem)] leading-[1.15] text-[var(--ink)]">Manual hunting vs the one pipeline.</h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--color-neutral-700)] sm:text-base">
             A hand-copied search leaves every listing equal. The pipeline scores the gap, ranks who is worth the work, and drafts the pitch.
           </p>
         </div>
-        <div className="mx-auto mt-10 w-full max-w-[880px]">
+        <div className="mx-auto mt-7 w-full max-w-[880px] sm:mt-10">
           <img
             src={brand.compareArt}
             alt="Manual hunting shown as a tangled search, beside one pipeline that launches a website demo"
             width={2080}
             height={1136}
-            className="mx-auto block h-auto w-full mix-blend-multiply"
+            className="mx-auto block h-auto w-[88%] max-w-[330px] brightness-[1.08] contrast-[1.04] mix-blend-multiply sm:w-full sm:max-w-[540px] md:max-w-[880px] xl:brightness-100 xl:contrast-100"
           />
-          <div className="mt-5 grid gap-6 md:grid-cols-2 md:gap-10">
-            <div className="md:px-2">
-              <h3 className="font-display text-[1.75rem] leading-tight text-[var(--ink)] sm:text-[2rem]">Manual hunting</h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--body)]">
+          <div className="mt-7 grid gap-8 md:mt-5 md:grid-cols-2 md:gap-10">
+            <div className="min-w-0 text-center md:px-2 md:text-left">
+              <h3 className="font-display text-[1.45rem] leading-tight text-[var(--ink)] sm:text-[1.85rem] md:text-[2rem]">Manual hunting</h3>
+              <ul className="mx-auto mt-3 w-fit max-w-[320px] list-disc space-y-2 pl-5 text-left text-[0.95rem] leading-relaxed text-[var(--body)] sm:max-w-[380px] md:mx-0 md:w-auto md:max-w-none md:text-base">
                 <li>Google Maps tabs, copied by hand into a sheet.</li>
                 <li>No audit, so every listing looks equally worth a message.</li>
                 <li>A generic pitch that never names the gap.</li>
               </ul>
             </div>
-            <div className="md:px-2">
-              <h3 className="font-display text-[1.75rem] leading-tight text-[var(--ink)] sm:text-[2rem]">One pipeline</h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--body)]">
+            <div className="min-w-0 text-center md:px-2 md:text-left">
+              <h3 className="font-display text-[1.45rem] leading-tight text-[var(--ink)] sm:text-[1.85rem] md:text-[2rem]">One pipeline</h3>
+              <ul className="mx-auto mt-3 w-fit max-w-[320px] list-disc space-y-2 pl-5 text-left text-[0.95rem] leading-relaxed text-[var(--body)] sm:max-w-[380px] md:mx-0 md:w-auto md:max-w-none md:text-base">
                 <li>Ranked leads, with the weak or missing site scored first.</li>
                 <li>A rupee estimate labelled as a pitch figure.</li>
                 <li>A demo-first WhatsApp pitch in Hinglish or English.</li>
@@ -231,32 +231,38 @@ export default function HomePage() {
 
       <section id="how-it-works" className="relative z-10 mx-auto max-w-[1160px] scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] text-[var(--ink)]">Five steps from a local search to a sent note.</h2>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--muted-ink)] sm:text-base">
+          <h2 className="font-display text-[clamp(1.65rem,5.5vw,2.6rem)] leading-[1.15] text-[var(--ink)]">Five steps from a local search to a sent note.</h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--color-neutral-700)] sm:text-base">
             Find businesses without websites, audit the gap, rank who is worth the work, build a demo, and draft the outreach.
           </p>
         </div>
-        <div className="mt-10 space-y-10">
+        <div className="mt-10 space-y-12 md:space-y-14">
           {tools.map((tool, i) => (
-            <article key={tool.title} className="grid items-stretch gap-4 md:grid-cols-2">
-              <div className={`flex w-full flex-col bg-transparent p-2 md:w-[92%] md:self-center md:justify-self-center ${i % 2 ? "md:order-2" : ""}`}>
-                <p className="text-xs font-medium text-[var(--muted-ink)]">{tool.title}</p>
-                <h3 className="mt-2 font-display text-[1.45rem] leading-tight text-[var(--ink)] sm:text-[1.65rem]">{tool.heading}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--muted-ink)]">{tool.body}</p>
-                <ul className="mt-3 space-y-1.5 text-sm text-[var(--body)]">
+            <article key={tool.title} className="grid items-center gap-5 md:grid-cols-2 md:gap-8">
+              <div className={`mx-auto flex min-w-0 w-full max-w-[360px] flex-col items-center bg-transparent p-0 text-center sm:max-w-[440px] sm:p-2 md:mx-0 md:w-[92%] md:max-w-none md:items-start md:self-center md:justify-self-center md:text-left ${i % 2 ? "md:order-2" : ""}`}>
+                <p className="text-xs font-semibold text-[var(--color-neutral-700)]">{tool.title}</p>
+                <h3 className="mt-2 font-display text-[1.4rem] leading-tight text-[var(--ink)] sm:text-[1.65rem]">{tool.heading}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-neutral-700)] sm:text-[0.95rem]">{tool.body}</p>
+                <ul className="mx-auto mt-3 w-fit max-w-[320px] space-y-1.5 text-left text-sm text-[var(--body)] sm:max-w-[380px] md:mx-0 md:w-auto md:max-w-none">
                   {tool.bullets.map((b) => (
                     <li key={b} className="flex items-start gap-2">
-                      <span className="mt-0.5 text-[var(--blue)]" aria-hidden="true">✓</span>
+                      <span className="mt-0.5 shrink-0 text-[var(--blue)]" aria-hidden="true">✓</span>
                       <span>{b}</span>
                     </li>
                   ))}
                 </ul>
-                <Link href="/signup" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--ink)] hover:text-[var(--blue)]">
+                <Link href="/signup" className="mt-3 inline-flex min-h-[44px] w-fit items-center justify-center gap-1 self-center py-2 text-sm font-semibold text-[var(--ink)] hover:text-[var(--blue)] md:justify-start md:self-start">
                   Explore {tool.title} →
                 </Link>
               </div>
-              <div className={`relative min-h-[240px] bg-transparent md:min-h-[280px] ${i % 2 ? "md:order-1" : ""}`}>
-                <img src={tool.image} alt={tool.alt} className="absolute inset-0 h-full w-full object-contain" />
+              <div className={`flex min-w-0 items-center justify-center bg-transparent ${i % 2 ? "md:order-1" : ""}`}>
+                <img
+                  src={tool.image}
+                  alt={tool.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto h-auto w-[72%] max-w-[235px] object-contain brightness-[1.06] contrast-[1.04] mix-blend-multiply sm:w-[76%] sm:max-w-[280px] md:w-full md:max-w-[440px] xl:brightness-100 xl:contrast-100"
+                />
               </div>
             </article>
           ))}
