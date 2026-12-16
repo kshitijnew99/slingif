@@ -2,6 +2,7 @@ export const brand = {
   name: "Slingif",
   domain: "slingif.com",
   url: "https://slingif.com",
+  contactEmail: "hello@slingif.com",
   tagline: "Find Businesses Without Websites Near You",
   description:
     "Find businesses without websites near you, review local business leads, and draft a demo-first pitch for dentists, salons, clinics, and other local niches.",
