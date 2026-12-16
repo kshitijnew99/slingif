@@ -126,6 +126,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${jakartaLocal.variable} ${monoLocal.variable} ${bricolageLocal.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${bricolage.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5P7RCZC2" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body
         className="min-h-full flex flex-col bg-background text-foreground font-sans"
         suppressHydrationWarning

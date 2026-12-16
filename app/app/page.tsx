@@ -133,16 +133,18 @@ export default function HomePage() {
               className="hero-stage-art"
             />
             <div className="hero-stage-copy">
-              <div className="inline-flex rounded-full bg-white/85 px-3.5 py-1.5 text-sm font-semibold text-[var(--ink)]">
-                For freelancers selling websites in India
-              </div>
-              <h1 className="mt-4 font-display">
-                Find businesses without websites. Pitch a free demo.
+              <div className="hero-stage-badge">For freelancers selling websites</div>
+              <h1 className="font-display">
+                Find businesses
+                <br />
+                without websites.
+                <br />
+                Pitch a free demo.
               </h1>
-              <p className="hero-stage-sub mx-auto mt-4 max-w-[34ch]">
+              <p className="hero-stage-sub">
                 Search a niche and city, audit the gap, and draft the WhatsApp note.
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <div className="hero-stage-actions flex flex-wrap items-center justify-center gap-3">
                 <Link href="/signup" className="hero-stage-btn rounded-full bg-[var(--blue)] text-white">
                   Start Free →
                 </Link>
