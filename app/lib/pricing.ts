@@ -25,7 +25,7 @@ export const TOOL_PRICING = {
         { label: "AEO", free: false, pro: true, studio: true },
         { label: "GEO", free: false, pro: true, studio: true },
         { label: "SEO", free: false, pro: true, studio: true },
-        { label: "Launch video", free: false, pro: true, studio: true },
+        { label: "Launch video", free: false, pro: false, studio: true },
       ],
     },
   ],

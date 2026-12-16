@@ -8,6 +8,7 @@ import seed from "@/data/leads-seed.json";
 import { scoreLead } from "@/lib/scoring";
 import type { Lead, AuditResult } from "@/lib/types";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
+import { DragScrollRow } from "@/components/marketing/DragScrollRow";
 
 const TABS = [
   { id: "Home", icon: Home },
@@ -57,8 +58,6 @@ export function DashboardPreview() {
     : 0;
   const totalLost = Object.values(audits).reduce((sum, audit) => sum + (audit?.estLostRevenuePerMonth ?? 0), 0);
   const panelRef = useRef<HTMLDivElement>(null);
-  const tabDragRef = useRef<{ startX: number; startScroll: number; moved: boolean } | null>(null);
-  const suppressTabClickRef = useRef(false);
   const art = TAB_ART[tab];
 
   useEffect(() => {
@@ -116,53 +115,10 @@ export function DashboardPreview() {
         </aside>
 
         <div className="min-w-0 flex-1 p-4 sm:p-6">
-          <div
-            className="mb-4 flex flex-nowrap items-center gap-2 overflow-x-auto touch-pan-x overscroll-x-contain pb-1 pe-6 cursor-grab active:cursor-grabbing [mask-image:linear-gradient(to_right,#000_0%,#000_calc(100%-24px),transparent_100%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:hidden"
+          <DragScrollRow
+            className="mb-4 flex flex-nowrap items-center gap-2 pb-1 pe-6 [mask-image:linear-gradient(to_right,#000_0%,#000_calc(100%-24px),transparent_100%)] md:hidden"
             role="tablist"
             aria-label="Preview tabs"
-            onPointerDown={(e) => {
-              if (e.pointerType !== "mouse" || e.button !== 0) return;
-              tabDragRef.current = { startX: e.clientX, startScroll: e.currentTarget.scrollLeft, moved: false };
-              suppressTabClickRef.current = false;
-            }}
-            onPointerMove={(e) => {
-              const drag = tabDragRef.current;
-              if (!drag || e.pointerType !== "mouse") return;
-              if ((e.buttons & 1) === 0) {
-                tabDragRef.current = null;
-                return;
-              }
-              const dx = e.clientX - drag.startX;
-              if (!drag.moved && Math.abs(dx) > 4) {
-                drag.moved = true;
-                suppressTabClickRef.current = true;
-                e.currentTarget.setPointerCapture(e.pointerId);
-              }
-              if (drag.moved) e.currentTarget.scrollLeft = drag.startScroll - dx;
-            }}
-            onPointerUp={(e) => {
-              const drag = tabDragRef.current;
-              if (drag?.moved && e.currentTarget.hasPointerCapture(e.pointerId)) {
-                e.currentTarget.releasePointerCapture(e.pointerId);
-              }
-              tabDragRef.current = null;
-              if (suppressTabClickRef.current) {
-                requestAnimationFrame(() => {
-                  suppressTabClickRef.current = false;
-                });
-              }
-            }}
-            onPointerCancel={() => {
-              tabDragRef.current = null;
-              suppressTabClickRef.current = false;
-            }}
-            onClickCapture={(e) => {
-              if (suppressTabClickRef.current) {
-                e.preventDefault();
-                e.stopPropagation();
-                suppressTabClickRef.current = false;
-              }
-            }}
           >
             {TABS.map(({ id }) => (
               <button
@@ -179,7 +135,7 @@ export function DashboardPreview() {
                 {id}
               </button>
             ))}
-          </div>
+          </DragScrollRow>
 
           <div className="flex items-start justify-between gap-3 border-b border-[#eceff3] pb-4">
             <div className="min-w-0">

@@ -88,7 +88,7 @@ export function PublicFooter() {
         alt="City hills with local shops and map pins"
         width={2736}
         height={912}
-        className="pointer-events-none col-start-1 row-start-1 h-full min-h-full w-full self-stretch object-cover object-bottom aspect-[2736/912]"
+        className="pointer-events-none col-start-1 row-start-1 h-[220px] w-full self-end object-cover object-bottom aspect-[2736/912] md:h-full md:min-h-full md:self-stretch"
       />
       <div className="relative z-10 col-start-1 row-start-1 flex h-full min-h-full flex-col">
       <section className="bg-transparent">

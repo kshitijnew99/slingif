@@ -6,6 +6,7 @@ import { brand } from "@/lib/brand";
 import { HOME_FAQ } from "@/lib/faq";
 import { PublicShell } from "@/components/marketing/PublicChrome";
 import { DashboardPreview } from "@/components/marketing/DashboardPreview";
+import { DragScrollRow } from "@/components/marketing/DragScrollRow";
 import { FeaturesBento } from "@/components/marketing/FeaturesBento";
 import { HeroCloud, SectionCloud } from "@/components/marketing/CloudDecor";
 import { FaqList } from "@/components/marketing/FaqList";
@@ -285,8 +286,75 @@ export default function HomePage() {
         <div className="pricing-section-inner relative z-10 mx-auto max-w-[1150px] px-4 py-16 sm:px-6 lg:py-20">
           <h2 className="pricing-heading">Start with the free demo run.</h2>
           <p className="pricing-sub">{TOOL_PRICING.note}</p>
-          <div className="pricing-card">
-            <p className="pricing-scroll-hint">Scroll sideways to see every plan.</p>
+          <DragScrollRow className="-mx-4 mt-8 flex flex-nowrap items-stretch gap-3 px-4 pb-2 sm:-mx-6 sm:px-6 md:hidden" aria-label="Pricing plans">
+            {TOOL_PRICING.columns.map((c) => {
+              const popular = "popular" in c && c.popular;
+              return (
+                <div
+                  key={c.id}
+                  className={`flex w-[78vw] max-w-[300px] shrink-0 select-none flex-col rounded-[22px] bg-white p-5 ${
+                    popular
+                      ? "border-2 border-[#3b82f6] shadow-[0_16px_36px_rgba(30,58,95,0.10)]"
+                      : "border border-[#dbe4f0] shadow-[0_8px_24px_rgba(30,58,95,0.05)]"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="text-[15px] font-semibold text-[#111827]">{c.name}</div>
+                      <div className="mt-1 text-[28px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-[#111827]">
+                        {c.price}
+                      </div>
+                    </div>
+                    {popular ? (
+                      <span className="shrink-0 rounded-full bg-[#1e3a5f] px-3 py-1 text-xs font-semibold text-white">
+                        Most Popular
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-2 text-sm leading-snug text-[#6b7280]">{c.blurb}</p>
+                  <div className="mt-4 space-y-3 border-t border-[#e8edf3] pt-4">
+                    {TOOL_PRICING.groups.map((g) => (
+                      <div key={g.name}>
+                        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">
+                          {g.name}
+                        </div>
+                        <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2">
+                          {g.rows.map((r) => {
+                            const included = r[c.id];
+                            return (
+                              <li
+                                key={r.label}
+                                className={`flex items-center gap-2 text-xs ${
+                                  included ? "font-medium text-[#111827]" : "text-[#6b7280]"
+                                }`}
+                              >
+                                <PlanMark included={included} />
+                                <span>{r.label}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-auto pt-5">
+                    <Link
+                      href={c.id === "free" ? "/demo" : "/signup"}
+                      draggable={false}
+                      className={`flex min-h-[44px] w-full items-center justify-center rounded-full px-4 text-sm font-semibold transition ${
+                        popular
+                          ? "bg-[#3b82f6] text-white"
+                          : "border border-[#dbe4f0] bg-white text-[#1e3a5f]"
+                      }`}
+                    >
+                      Choose →
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </DragScrollRow>
+          <div className="pricing-card hidden md:block">
             <div className="pricing-scroll">
               <div className="pricing-board">
                 <div className="pricing-grid">

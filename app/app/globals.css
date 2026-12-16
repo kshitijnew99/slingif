@@ -413,21 +413,19 @@
   @media (max-width: 767px) {
     .slingif-footer-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px;
-      padding-left: 16px;
-      padding-right: 16px;
+      gap: 28px 24px;
+      padding: 48px 20px 140px;
+    }
+
+    .slingif-footer-grid > div:first-child {
+      grid-column: 1 / -1;
     }
 
     .slingif-footer-copy {
       width: calc(100% - 32px);
+      padding: 20px 0 24px;
     }
   }
-
-@media (max-width: 479px) {
-  .slingif-footer-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 .onboarding-flow {
   font-family: var(--font-jakarta-local), var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -1029,14 +1027,8 @@
 }
 
 @media (max-width: 767px) {
-  .pricing-scroll-hint {
-    display: block;
-  }
-}
-
-@media (max-width: 767px) {
-  .pricing-board {
-    min-width: 720px;
+  .pricing-heading {
+    font-size: clamp(28px, 7.5vw, 36px);
   }
 }
 
