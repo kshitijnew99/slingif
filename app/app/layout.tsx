@@ -1,4 +1,4 @@
-import { ClerkProvider } from "@clerk/nextjs";
+import { ClerkProvider, GoogleOneTap } from "@clerk/nextjs";
 import { AccountScope } from "@/components/AccountScope";
 import { shadcn } from "@clerk/ui/themes";
 import type { Metadata } from "next";
@@ -141,6 +141,7 @@ gtag('js', new Date());`,
         suppressHydrationWarning
       >
         <ClerkProvider appearance={{ theme: shadcn }}>
+          <GoogleOneTap fedCmSupport itpSupport signInForceRedirectUrl="/app" signUpForceRedirectUrl="/onboarding" />
           <AccountScope>{children}</AccountScope>
           <Toaster position="bottom-right" />
         </ClerkProvider>
