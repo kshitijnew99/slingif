@@ -2,6 +2,8 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { IntlLink } from "@/i18n/navigation";
 import { Badge, Card, Row, Stage, Text, Window } from "@/components/stageshow/kit";
 import "./sample-playbooks.css";
 
@@ -15,13 +17,9 @@ type Sample = {
 
 type Playbook = { slug: string; title: string; description: string };
 
-const AUDIENCE = [
-  ["Freelance web designer", "One person finding the next local client between projects."],
-  ["Small studio", "A short list, ranked, so the team builds for the strongest gap first."],
-  ["First website offer", "A demo and a draft, before any price is discussed on WhatsApp."],
-] as const;
-
 function SampleStage({ sample }: { sample: Sample }) {
+  const t = useTranslations("samplePlaybooks");
+  const tCalc = useTranslations("toolsPage.calculator");
   const amount = sample.audit.estLostRevenuePerMonth.toLocaleString("en-IN");
   const rating = sample.rating ?? 0;
   const reviews = sample.reviewsCount ?? 0;
@@ -90,18 +88,18 @@ function SampleStage({ sample }: { sample: Sample }) {
           <>
             <Window url="app.slingif.com/leads" className={`sample-window${compact ? " is-compact" : ""}`}>
               <div className="sample-window-body">
-                <div className="sample-kicker">Sample result · demo data</div>
+                <div className="sample-kicker">{t("sampleKicker")}</div>
                 <div className="sample-name">{sample.name}</div>
                 <div className="sample-meta">
-                  {rating}★ · {reviews} reviews · {sample.address}
+                  {rating}★ · {reviews} {t("reviewsLabel")} · {sample.address}
                 </div>
                 <p className="sample-gap">{sample.audit.biggestGap}</p>
                 <div className="sample-estimate">
-                  <span>Estimated ₹{amount} / month</span>
-                  <span className="sample-note">Sales estimate, not measured revenue.</span>
+                  <span>{t("estPrefix")}{amount} {t("estSuffix")}</span>
+                  <span className="sample-note">{tCalc("disclaimer")}</span>
                 </div>
                 <div className="sample-preview">
-                  Demo preview: {sample.name} · Book on WhatsApp · {reviews} reviews
+                  {sample.name} · WhatsApp · {reviews} {t("reviewsLabel")}
                 </div>
                 {!compact && (
                   <div className="sample-rows">
@@ -116,7 +114,7 @@ function SampleStage({ sample }: { sample: Sample }) {
               </div>
             </Window>
             <Card className={`sample-draft${compact ? " is-compact" : ""}`}>
-              <div className="sample-draft-label">WhatsApp draft</div>
+              <div className="sample-draft-label">{t("draftTitle")}</div>
               <pre className="sample-draft-text">{`Hi there
 
 Bandra, Mumbai mein dentist options dekh raha tha aur aapki ${sample.name} sabse top ratings mein aayi — ${rating}★ aur ${reviews}+ reviews
@@ -132,32 +130,44 @@ Ek baat noticed ki: ${sample.audit.biggestGap}`}</pre>
 }
 
 export function SamplePlaybooksSection({ sample, playbooks }: { sample: Sample; playbooks: readonly Playbook[] }) {
+  const t = useTranslations("samplePlaybooks");
+  const audience = t.raw("audience") as Array<{ title: string; body: string }>;
+  const tBooks = useTranslations("playbooks.items");
+
   return (
     <section id="playbooks" className="sample-playbooks scroll-mt-24">
       <div className="sample-playbooks-inner">
         <SampleStage sample={sample} />
 
         <div className="sample-audience">
-          <h2>Built for</h2>
+          <h2>{t("builtFor")}</h2>
           <div className="sample-audience-grid">
-            {AUDIENCE.map(([title, body]) => (
-              <div key={title} className="sample-audience-item">
-                <div className="sample-audience-title">{title}</div>
-                <p>{body}</p>
+            {audience.map((item) => (
+              <div key={item.title} className="sample-audience-item">
+                <div className="sample-audience-title">{item.title}</div>
+                <p>{item.body}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="sample-books">
-          <h2>Playbooks</h2>
+          <h2>{t("playbooksTitle")}</h2>
           <div className="sample-books-grid">
             {playbooks.map((p) => (
-              <Link key={p.slug} href={`/playbooks/${p.slug}`} className="sample-book">
-                <div className="sample-book-title">{p.title}</div>
-                <p>{p.description}</p>
-              </Link>
+              <IntlLink key={p.slug} href={`/playbooks/${p.slug}`} className="sample-book">
+                <div className="sample-book-title">{tBooks(`${p.slug}.title`)}</div>
+                <p>{tBooks(`${p.slug}.description`)}</p>
+              </IntlLink>
             ))}
+            <Link href="/playbooks/how-to-find-businesses-without-websites" className="sample-book">
+              <div className="sample-book-title">How to find businesses without websites</div>
+              <p>Step-by-step Google Maps filtering, auditing, and prospect ranking.</p>
+            </Link>
+            <Link href="/playbooks/how-to-get-web-design-clients" className="sample-book">
+              <div className="sample-book-title">How to get web design clients</div>
+              <p>Use demo-first WhatsApp notes and one-time pricing to win local shops.</p>
+            </Link>
           </div>
         </div>
       </div>

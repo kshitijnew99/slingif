@@ -11,4 +11,4 @@ Disallow: /sign-up
 Disallow: /onboarding
 
 Host: slingif.com
-Sitemap: https://slingif.com/sitemap-index.xml
+Sitemap: https://slingif.com/sitemap.xml

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import {
   Avatar,
   Bar,
@@ -116,6 +117,8 @@ const LEADS = [
 ];
 
 function Ranked({ on, compact }: { on: boolean; compact: boolean }) {
+  const t = useTranslations("bento");
+  const places = t.raw("places") as string[];
   const list = (
     <div className="ll-list">
       {LEADS.map((lead, i) => (
@@ -124,11 +127,11 @@ function Ranked({ on, compact }: { on: boolean; compact: boolean }) {
           selected={on && i === 0}
           lead={<Avatar name={lead.name} size={28} />}
           title={<Text className="ll-name">{compact ? lead.short : lead.name}</Text>}
-          subtitle={<Text className="ll-sub">{lead.place}</Text>}
+          subtitle={<Text className="ll-sub">{places[i] ?? lead.place}</Text>}
           meta={
             i === 0 ? (
               <span className="ll-flag" data-on={on || undefined}>
-                No site
+                {t("noSite")}
               </span>
             ) : (
               <Text className="ll-score">{lead.score}</Text>
@@ -150,26 +153,27 @@ function Ranked({ on, compact }: { on: boolean; compact: boolean }) {
 
   if (compact) {
     return (
-      <Window title="Ranked leads" className="ll-window ll-window--compact" body={{ "data-crop": "" }}>
+      <Window title={t("windowTitle")} className="ll-window ll-window--compact" body={{ "data-crop": "" }}>
         {list}
       </Window>
     );
   }
 
   return (
-    <Window title="Ranked leads" className="ll-window" body={{ "data-crop": "" }}>
+    <Window title={t("windowTitle")} className="ll-window" body={{ "data-crop": "" }}>
       {list}
     </Window>
   );
 }
 
 function Hero() {
+  const t = useTranslations("bento");
   const [picture, width] = usePictureWidth();
   const compact = width < 560;
   return (
     <Tile
       area="hero"
-      title={<b>Ranked by the gap.</b>}
+      title={<b>{t("heroBold")}</b>}
       picture={
         <div ref={picture} className="ll-picture ll-picture--hero">
           <Stage<Beat>
@@ -187,33 +191,35 @@ function Hero() {
         </div>
       }
     >
-      Weak or missing sites rise first.
+      {t("heroSub")}
     </Tile>
   );
 }
 
 function SampleRun() {
+  const t = useTranslations("bento");
   const reduced = useReducedMotion();
   const [ref, seen] = useInView<HTMLDivElement>(LEAD + STEP);
   return (
     <Tile area="stat" title={null}>
       <div ref={ref} className="ll-stat">
-        <span className="ll-stat-lead">Sample run</span>
+        <span className="ll-stat-lead">{t("statLead")}</span>
         <span className="ll-stat-number">
           <Count value={seen || reduced ? 12 : 0} duration={1100} />
-          <span className="ll-stat-unit">leads</span>
+          <span className="ll-stat-unit">{t("statUnit")}</span>
         </span>
-        <span className="ll-stat-label">Bandra dentists in the demo set, scored before any pitch.</span>
+        <span className="ll-stat-label">{t("statLabel")}</span>
       </div>
     </Tile>
   );
 }
 
 function OutreachNote() {
+  const t = useTranslations("bento");
   return (
     <Tile
       area="note"
-      title={<b>Draft, then send.</b>}
+      title={<b>{t("noteBold")}</b>}
       picture={
         <div className="ll-picture ll-picture--small">
           <Stage<Beat>
@@ -230,28 +236,29 @@ function OutreachNote() {
               <div className="ll-note" data-on={s.on || undefined}>
                 <span className="ll-note-kicker">
                   <Icon name="send" size={14} />
-                  WhatsApp · Hinglish
+                  {t("noteKicker")}
                 </span>
-                <p>Hi there</p>
-                <p>Options dekh raha tha, aur aapki listing top ratings mein aayi.</p>
-                <p>Ek baat noticed ki: patients have nowhere to book.</p>
+                <p>{t("noteLine1")}</p>
+                <p>{t("noteLine2")}</p>
+                <p>{t("noteLine3")}</p>
               </div>
             )}
           </Stage>
         </div>
       }
     >
-      You send the note yourself.
+      {t("noteSub")}
     </Tile>
   );
 }
 
 function AuditCard() {
+  const t = useTranslations("bento");
   const [picture, width] = usePictureWidth();
   return (
     <Tile
       area="audit"
-      title={<b>One gap, named.</b>}
+      title={<b>{t("auditBold")}</b>}
       picture={
         <div ref={picture} className="ll-picture ll-picture--aligned">
           <Stage<Beat>
@@ -266,35 +273,35 @@ function AuditCard() {
           >
             {(s) => (
               <div className="ll-audit">
-                <Text className="ll-audit-name">Perfect Teeth Clinic</Text>
-                <p className="ll-audit-gap">The free site flashes a Not Secure warning before a patient can read it.</p>
+                <Text className="ll-audit-name">{t("auditClinic")}</Text>
+                <p className="ll-audit-gap">{t("auditGap")}</p>
                 <div className="ll-audit-meter">
                   <Meter value={s.on ? 0.28 : 0.04} />
                 </div>
                 <div className="ll-audit-foot">
                   <span className="ll-audit-amount">₹48,000</span>
-                  <span className="ll-audit-unit">/ month</span>
+                  <span className="ll-audit-unit">{t("auditUnit")}</span>
                 </div>
-                <p className="ll-audit-note">Sales estimate, not measured revenue.</p>
+                <p className="ll-audit-note">{t("auditNote")}</p>
               </div>
             )}
           </Stage>
         </div>
       }
     >
-      Each audit ends in a single sentence.
+      {t("auditSub")}
     </Tile>
   );
 }
 
-const NICHES = ["Salon", "Clinic", "Spa", "Gym", "Restaurant", "Cafe", "Lawyer", "Doctor"];
-
 function NicheSet() {
+  const t = useTranslations("bento");
+  const niches = t.raw("niches") as string[];
   const [picture, width] = usePictureWidth();
   return (
     <Tile
       area="niches"
-      title={<b>Local niches.</b>}
+      title={<b>{t("nichesBold")}</b>}
       picture={
         <div ref={picture} className="ll-picture ll-picture--aligned">
           <Stage<Beat>
@@ -309,7 +316,7 @@ function NicheSet() {
           >
             {(s) => (
               <div className="ll-niches" data-on={s.on || undefined}>
-                {NICHES.map((niche) => (
+                {niches.map((niche) => (
                   <span key={niche} className="ll-niche">
                     {niche}
                   </span>
@@ -320,7 +327,7 @@ function NicheSet() {
         </div>
       }
     >
-      The same search, from salons to clinics.
+      {t("nichesSub")}
     </Tile>
   );
 }

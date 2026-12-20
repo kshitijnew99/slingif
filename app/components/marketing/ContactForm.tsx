@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export function ContactForm() {
+  const t = useTranslations("contactPage.form");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -19,12 +21,12 @@ export function ContactForm() {
 
     if (!cleanName || !cleanEmail || !cleanMessage) {
       setSentTo("");
-      setError("Name, email, and message are required.");
+      setError(t("errRequired"));
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       setSentTo("");
-      setError("Enter a valid email address.");
+      setError(t("errEmail"));
       return;
     }
 
@@ -45,7 +47,7 @@ export function ContactForm() {
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok) {
-        setError(data.error ?? "Could not send your message. Please try again.");
+        setError(data.error ?? t("errFailed"));
         return;
       }
 
@@ -55,7 +57,7 @@ export function ContactForm() {
       setCompany("");
       setSentTo(cleanEmail);
     } catch {
-      setError("Network error while sending your message. Please try again.");
+      setError(t("errNetwork"));
     } finally {
       setSubmitting(false);
     }
@@ -65,12 +67,12 @@ export function ContactForm() {
     <form className="mt-6 rounded-[20px] border border-[var(--line)] bg-white p-5" onSubmit={submit} noValidate>
       <div className="hidden" aria-hidden="true">
         <label>
-          Company
+          {t("company")}
           <input tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
         </label>
       </div>
       <label className="block text-sm font-semibold text-[var(--ink)]">
-        Name
+        {t("name")}
         <input
           className="mt-1 w-full rounded-xl border border-[var(--line-cool)] px-3 py-2"
           value={name}
@@ -81,7 +83,7 @@ export function ContactForm() {
         />
       </label>
       <label className="mt-3 block text-sm font-semibold text-[var(--ink)]">
-        Email
+        {t("email")}
         <input
           className="mt-1 w-full rounded-xl border border-[var(--line-cool)] px-3 py-2"
           type="email"
@@ -93,7 +95,7 @@ export function ContactForm() {
         />
       </label>
       <label className="mt-3 block text-sm font-semibold text-[var(--ink)]">
-        Message
+        {t("message")}
         <textarea
           className="mt-1 min-h-32 w-full rounded-xl border border-[var(--line-cool)] px-3 py-2"
           value={message}
@@ -105,7 +107,7 @@ export function ContactForm() {
       {error ? <p className="mt-3 text-sm text-red-700" role="alert">{error}</p> : null}
       {sentTo ? (
         <p className="mt-3 text-sm text-emerald-700" role="status">
-          Message sent. We received your note and will reply to {sentTo}.
+          {t("sentPrefix")} {sentTo}.
         </p>
       ) : null}
       <button
@@ -113,7 +115,7 @@ export function ContactForm() {
         disabled={submitting}
         className="mt-4 rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
       >
-        {submitting ? "Sending..." : "Send message"}
+        {submitting ? t("sending") : t("send")}
       </button>
     </form>
   );

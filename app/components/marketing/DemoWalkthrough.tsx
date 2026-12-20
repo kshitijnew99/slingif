@@ -2,15 +2,16 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import seed from "@/data/leads-seed.json";
 import { scoreLead } from "@/lib/scoring";
 import { buildOutreach } from "@/lib/outreach";
 import { demoSiteHtml } from "@/lib/buildPrompt";
 import type { AuditResult, Lead } from "@/lib/types";
 
-const STEPS = ["Scrape", "Audit", "Rank", "Build", "Outreach"] as const;
-
 export function DemoWalkthrough() {
+  const t = useTranslations("demoPage");
+  const steps = t.raw("steps") as string[];
   const [step, setStep] = useState(0);
   const leads = seed.leads as Lead[];
   const audits = seed.audits as Record<string, AuditResult>;
@@ -21,13 +22,13 @@ export function DemoWalkthrough() {
   return (
     <div>
       <div className="sticky top-20 z-20 mb-4 rounded-2xl border border-[var(--line-cool)] bg-[var(--pale)] px-4 py-3 text-sm text-[var(--ink)]">
-        Demo data — sign up to run your own niche + city.{" "}
+        {t("banner")}{" "}
         <Link href="/signup" className="font-semibold text-[var(--blue)]">
-          Start Free →
+          {t("startFree")}
         </Link>
       </div>
       <div className="mb-4 flex flex-wrap gap-2">
-        {STEPS.map((s, i) => (
+        {steps.map((s, i) => (
           <button key={s} type="button" onClick={() => setStep(i)} className={`rounded-full px-3 py-1 text-sm font-semibold ${step === i ? "bg-[var(--blue)] text-white" : "bg-white ring-1 ring-[var(--line)]"}`}>
             {s}
           </button>
@@ -38,7 +39,7 @@ export function DemoWalkthrough() {
           {leads.map((l) => (
             <li key={l.id} className="flex justify-between px-4 py-3 text-sm">
               <span className="font-medium">{l.name}</span>
-              <span className="text-[var(--muted-ink)]">{l.website ? "Has site" : "No site"} · {l.reviewsCount} reviews</span>
+              <span className="text-[var(--muted-ink)]">{l.website ? t("hasSite") : t("noSite")} · {l.reviewsCount} {t("reviewsSuffix")}</span>
             </li>
           ))}
         </ul>
@@ -49,7 +50,7 @@ export function DemoWalkthrough() {
             <article key={l.id} className="rounded-[16px] border border-[var(--line)] bg-white p-4 text-sm">
               <div className="font-semibold">{l.name}</div>
               <p className="mt-2 text-[var(--body)]">{audits[l.id]?.biggestGap}</p>
-              <p className="mt-2 font-semibold">₹{audits[l.id]?.estLostRevenuePerMonth.toLocaleString("en-IN")} / month estimate</p>
+              <p className="mt-2 font-semibold">₹{audits[l.id]?.estLostRevenuePerMonth.toLocaleString("en-IN")} {t("estSuffix")}</p>
             </article>
           ))}
         </div>
@@ -65,7 +66,7 @@ export function DemoWalkthrough() {
         </ol>
       )}
       {step === 3 && top && (
-        <iframe title="Demo preview" className="h-[480px] w-full rounded-[20px] border border-[var(--line)] bg-white" srcDoc={demoSiteHtml(top)} />
+        <iframe title={t("iframeTitle")} className="h-[480px] w-full rounded-[20px] border border-[var(--line)] bg-white" srcDoc={demoSiteHtml(top)} />
       )}
       {step === 4 && <pre className="whitespace-pre-wrap rounded-[20px] border border-[var(--line)] bg-white p-4 text-sm">{draft}</pre>}
     </div>

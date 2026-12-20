@@ -1,4 +1,8 @@
 import { ClerkProvider, GoogleOneTap } from "@clerk/nextjs";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale } from "next-intl/server";
+import { isAppLocale, LOCALE_META, type Locale } from "@/i18n/routing";
+import { loadMessages } from "@/i18n/request";
 import { AccountScope } from "@/components/AccountScope";
 import { shadcn } from "@clerk/ui/themes";
 import type { Metadata } from "next";
@@ -119,10 +123,19 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  let locale: Locale = "en";
+  try {
+    const detected = await getLocale();
+    if (isAppLocale(detected)) locale = detected;
+  } catch {
+    locale = "en";
+  }
+  const messages = await loadMessages(locale);
+
   return (
     <html
-      lang="en-IN"
+      lang={LOCALE_META[locale].htmlLang}
       className={`${jakartaLocal.variable} ${monoLocal.variable} ${bricolageLocal.variable} ${jakarta.variable} ${jetbrainsMono.variable} ${bricolage.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -141,9 +154,11 @@ gtag('js', new Date());`,
         suppressHydrationWarning
       >
         <ClerkProvider appearance={{ theme: shadcn }}>
-          <GoogleOneTap fedCmSupport itpSupport signInForceRedirectUrl="/app" signUpForceRedirectUrl="/onboarding" />
-          <AccountScope>{children}</AccountScope>
-          <Toaster position="bottom-right" />
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <GoogleOneTap fedCmSupport itpSupport signInForceRedirectUrl="/app" signUpForceRedirectUrl="/onboarding" />
+            <AccountScope>{children}</AccountScope>
+            <Toaster position="bottom-right" />
+          </NextIntlClientProvider>
         </ClerkProvider>
       </body>
     </html>

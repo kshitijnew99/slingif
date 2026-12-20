@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { HOME_FAQ } from "@/lib/faq";
+import { useTranslations } from "next-intl";
 
 export function FaqList() {
   const [open, setOpen] = useState(0);
+  const t = useTranslations("home.faq");
+  const items = t.raw("items") as Array<{ q: string; a: string }>;
+
   return (
     <div className="space-y-2">
-      {HOME_FAQ.map((item, i) => {
+      {items.map((item, i) => {
         const expanded = open === i;
         return (
           <div key={item.q} className="rounded-2xl border border-[var(--line)] bg-white">

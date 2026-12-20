@@ -244,8 +244,15 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+    background-color: var(--canvas);
+    min-height: 100%;
+    zoom: 0.9;
+  }
   body {
     @apply bg-background text-foreground;
+    min-height: 100%;
     background-color: var(--canvas);
     font-family: var(--font-sans);
     font-size: var(--font-size-base);
@@ -253,9 +260,6 @@
     line-height: 1.55;
     overflow-wrap: break-word;
     font-feature-settings: "ss01", "cv11";
-  }
-  html {
-    @apply font-sans;
   }
   h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
     font-family: var(--font-bricolage-local), var(--font-display), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -617,11 +621,7 @@
 }
 
 .hero-stage-copy {
-  position: absolute;
-  left: 52%;
-  top: 15%;
-  width: min(42%, 520px);
-  transform: translateX(-50%);
+  position: relative;
   text-align: center;
 }
 
@@ -642,13 +642,14 @@
   font-family: var(--font-bricolage-local), var(--font-display), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(2.1rem, 3.75vw, 54px);
   font-weight: 700;
-  line-height: 1.11;
+  line-height: 1.13;
   letter-spacing: -0.4px;
+  text-wrap: balance;
   color: #171717;
 }
 
 .hero-stage-sub {
-  margin: 16px auto 0;
+  margin: 18px auto 0;
   max-width: 36ch;
   font-family: var(--font-jakarta-local), var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   font-size: 18px;
@@ -659,7 +660,7 @@
 }
 
 .hero-stage-actions {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 .hero-stage-btn {
@@ -676,11 +677,24 @@
 }
 
 @media (min-width: 1024px) {
+  .hero-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .hero-stage-art {
+    grid-area: 1 / 1;
+  }
+
   .hero-stage-copy {
-    top: 16%;
-    bottom: 0;
-    left: calc(50% + 20px);
+    grid-area: 1 / 1;
+    z-index: 2;
+    justify-self: center;
+    margin-left: 40px;
     width: min(54%, 600px);
+    padding-top: clamp(68px, 9%, 108px);
+    padding-bottom: clamp(56px, 6.5vw, 84px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -694,23 +708,22 @@
   }
 
   .hero-stage-copy h1 {
-    margin-top: 32px;
-    font-size: clamp(58px, 12.6cqw, 68px);
-    line-height: 1.08;
-    letter-spacing: 0.4px;
+    margin-top: 24px;
+    font-size: clamp(42px, 10.4cqw, 62px);
+    line-height: 1.1;
+    letter-spacing: 0.2px;
   }
 
   .hero-stage-sub {
-    max-width: none;
-    margin-top: 22px;
-    margin-bottom: auto;
-    font-size: 22px;
-    line-height: 34px;
+    max-width: 34ch;
+    margin-top: 20px;
+    margin-bottom: 0;
+    font-size: 20px;
+    line-height: 1.5;
   }
 
   .hero-stage-actions {
-    margin-top: 22px;
-    transform: translateY(-65px);
+    margin-top: 26px;
   }
 }
 
@@ -718,12 +731,9 @@
   .hero-stage-copy {
     position: relative;
     z-index: 2;
-    left: auto;
-    top: auto;
     width: 100%;
-    transform: none;
-    margin-top: -25%;
-    padding: 0 8px 16px;
+    margin-top: -22%;
+    padding: 0 12px 24px;
   }
 
   .hero-stage-badge {
@@ -731,23 +741,23 @@
   }
 
   .hero-stage-copy h1 {
-    max-width: 52%;
+    max-width: min(58%, 440px);
     margin: 0 auto;
-    font-size: clamp(1.08rem, 4.9vw, 1.85rem);
-    line-height: 1.16;
+    font-size: clamp(1.1rem, 4.4vw, 1.8rem);
+    line-height: 1.18;
     letter-spacing: -0.02em;
   }
 
   .hero-stage-sub {
-    margin-top: clamp(18px, 5.5vw, 28px);
-    max-width: 34ch;
+    margin-top: clamp(20px, 5vw, 28px);
+    max-width: 36ch;
     font-size: 15px;
-    line-height: 22px;
+    line-height: 1.5;
   }
 
   .hero-stage-actions {
-    margin-top: 14px;
-    gap: 10px;
+    margin-top: 22px;
+    gap: 12px;
   }
 
   .hero-stage-btn {
@@ -759,7 +769,8 @@
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .hero-stage-copy {
-    margin-top: -31%;
+    margin-top: -27%;
+    padding-bottom: 28px;
   }
 
   .hero-stage-badge {
@@ -770,13 +781,18 @@
   }
 
   .hero-stage-copy h1 {
-    margin-top: 10px;
+    margin-top: 12px;
+    max-width: min(56%, 480px);
   }
 
   .hero-stage-sub {
-    margin-top: clamp(18px, 4vw, 28px);
+    margin-top: clamp(20px, 4vw, 28px);
     font-size: 17px;
-    line-height: 26px;
+    line-height: 1.55;
+  }
+
+  .hero-stage-actions {
+    margin-top: 24px;
   }
 }
 

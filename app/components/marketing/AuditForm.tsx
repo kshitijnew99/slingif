@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { AuditResult } from "@/lib/types";
 
 export function AuditForm() {
+  const t = useTranslations("toolsPage.audit");
   const [url, setUrl] = useState("https://bandradental.in");
   const [audit, setAudit] = useState<AuditResult | null>(null);
   const [error, setError] = useState("");
@@ -30,9 +32,9 @@ export function AuditForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ lead }),
       });
-      const data = await res.json();
-      if (!res.ok || !data.audit) throw new Error(data.error ?? "Audit failed");
-      setAudit(data.audit as AuditResult);
+      const data = (await res.json()) as { audit?: AuditResult; error?: string };
+      if (!res.ok || !data.audit) throw new Error(data.error ?? t("errorFallback"));
+      setAudit(data.audit);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -43,30 +45,30 @@ export function AuditForm() {
   return (
     <div className="rounded-[20px] border border-[var(--line)] bg-white p-5">
       <label className="block text-sm font-semibold text-[var(--ink)]">
-        Website URL
+        {t("urlLabel")}
         <input className="mt-1 w-full rounded-xl border border-[var(--line-cool)] px-3 py-2" value={url} onChange={(e) => setUrl(e.target.value)} />
       </label>
       <button type="button" onClick={run} disabled={loading || !url} className="mt-4 rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
-        {loading ? "Auditing…" : "Run audit"}
+        {loading ? t("runningBtn") : t("runBtn")}
       </button>
       {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
       {audit && (
         <div className="mt-5 rounded-2xl bg-[var(--cream)] p-4 text-sm">
-          <p>PageSpeed: {audit.pageSpeedScore || "Not measured"}</p>
-          <p className="mt-1">Load time: {audit.loadTimeMs ? `${(audit.loadTimeMs / 1000).toFixed(1)}s` : "Not measured"}</p>
+          <p>{t("pageSpeed")} {audit.pageSpeedScore || t("notMeasured")}</p>
+          <p className="mt-1">{t("loadTime")} {audit.loadTimeMs ? `${(audit.loadTimeMs / 1000).toFixed(1)}s` : t("notMeasured")}</p>
           <p className="mt-2">{audit.biggestGap}</p>
           <ul className="mt-2 list-disc pl-5">
             {audit.gaps.map((g) => (
               <li key={g}>{g}</li>
             ))}
           </ul>
-          <p className="mt-2 font-semibold">Estimated ₹{audit.estLostRevenuePerMonth.toLocaleString("en-IN")} / month</p>
-          <p className="text-xs text-[var(--muted-ink)]">Sales estimate, not measured revenue. Speed is measured only when a PageSpeed key is configured.</p>
+          <p className="mt-2 font-semibold">{t("estPrefix")}{audit.estLostRevenuePerMonth.toLocaleString("en-IN")} {t("estSuffix")}</p>
+          <p className="text-xs text-[var(--muted-ink)]">{t("disclaimer")}</p>
         </div>
       )}
       <div>
         <Link href="/signup" className="mt-4 inline-flex rounded-full border border-[var(--line-cool)] px-4 py-2 text-sm font-semibold">
-          Start Free →
+          {t("startFree")}
         </Link>
       </div>
     </div>
