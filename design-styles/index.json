@@ -1,0 +1,2356 @@
+[
+  {
+    "id": "warm-botanical",
+    "name": "Warm Botanical",
+    "niches": [
+      "Spa",
+      "Clinic",
+      "Salon"
+    ],
+    "moodTags": [
+      "warm",
+      "botanical",
+      "editorial",
+      "calm"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FEF9E7",
+      "#FFFFFF",
+      "#F5CBA7",
+      "#6B6961",
+      "#000000"
+    ],
+    "fonts": [
+      "Instrument Serif",
+      "DM Sans",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#FEF9E7",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6961",
+      "accent": "#F5CBA7",
+      "onAccent": "#111214",
+      "border": "#D8D4C4"
+    },
+    "designMdPath": "design-styles/warm-botanical/DESIGN.md",
+    "briefPath": "design-styles/warm-botanical/style-brief.md"
+  },
+  {
+    "id": "sunlit-practice",
+    "name": "Sunlit Practice",
+    "niches": [
+      "Clinic",
+      "Doctor",
+      "Dentist"
+    ],
+    "moodTags": [
+      "warm",
+      "editorial",
+      "reassuring",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F3EE",
+      "#FFFFFF",
+      "#4A90D9",
+      "#8A8882",
+      "#3D3A34"
+    ],
+    "fonts": [
+      "Lora",
+      "Instrument Serif",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "8px",
+    "tokens": {
+      "bg": "#F5F3EE",
+      "surface": "#FFFFFF",
+      "ink": "#3D3A34",
+      "muted": "#8A8882",
+      "accent": "#4A90D9",
+      "onAccent": "#111214",
+      "border": "#D9D7D2"
+    },
+    "designMdPath": "design-styles/sunlit-practice/DESIGN.md",
+    "briefPath": "design-styles/sunlit-practice/style-brief.md"
+  },
+  {
+    "id": "soft-touch-care",
+    "name": "Soft Touch Care",
+    "niches": [
+      "Spa",
+      "Clinic",
+      "Doctor"
+    ],
+    "moodTags": [
+      "warm",
+      "human",
+      "gentle",
+      "editorial"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F3EE",
+      "#FFFFFF",
+      "#C26A32",
+      "#737773",
+      "#141E1A"
+    ],
+    "fonts": [
+      "Lora",
+      "Lato",
+      "Roboto"
+    ],
+    "radius": "24px",
+    "tokens": {
+      "bg": "#F5F3EE",
+      "surface": "#FFFFFF",
+      "ink": "#141E1A",
+      "muted": "#737773",
+      "accent": "#C26A32",
+      "onAccent": "#111214",
+      "border": "#D3D3CE"
+    },
+    "designMdPath": "design-styles/soft-touch-care/DESIGN.md",
+    "briefPath": "design-styles/soft-touch-care/style-brief.md"
+  },
+  {
+    "id": "crisp-clinical",
+    "name": "Crisp Clinical",
+    "niches": [
+      "Doctor",
+      "Clinic",
+      "Dentist"
+    ],
+    "moodTags": [
+      "clinical",
+      "clean",
+      "trustworthy",
+      "modern"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#B0584B",
+      "#6B6B6B",
+      "#000000",
+      "#FEFBF7"
+    ],
+    "fonts": [
+      "Manrope",
+      "Inter"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#B0584B",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/crisp-clinical/DESIGN.md",
+    "briefPath": "design-styles/crisp-clinical/style-brief.md"
+  },
+  {
+    "id": "calm-oasis",
+    "name": "Calm Oasis",
+    "niches": [
+      "Dentist",
+      "Clinic",
+      "Spa"
+    ],
+    "moodTags": [
+      "calm",
+      "minimal",
+      "serene",
+      "clean"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#FE6F61",
+      "#767676",
+      "#131313",
+      "#FEFCF9"
+    ],
+    "fonts": [
+      "Lato",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "8px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#131313",
+      "muted": "#767676",
+      "accent": "#FE6F61",
+      "onAccent": "#111214",
+      "border": "#DCDCDC"
+    },
+    "designMdPath": "design-styles/calm-oasis/DESIGN.md",
+    "briefPath": "design-styles/calm-oasis/style-brief.md"
+  },
+  {
+    "id": "measured-care",
+    "name": "Measured Care",
+    "niches": [
+      "Clinic",
+      "Doctor",
+      "Coaching"
+    ],
+    "moodTags": [
+      "clinical",
+      "sky",
+      "rounded",
+      "approachable"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F7F7F7",
+      "#FFFFFF",
+      "#1187FA",
+      "#686868",
+      "#000000"
+    ],
+    "fonts": [
+      "Onest",
+      "Inter"
+    ],
+    "radius": "32px",
+    "tokens": {
+      "bg": "#F7F7F7",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#686868",
+      "accent": "#1187FA",
+      "onAccent": "#111214",
+      "border": "#D2D2D2"
+    },
+    "designMdPath": "design-styles/measured-care/DESIGN.md",
+    "briefPath": "design-styles/measured-care/style-brief.md"
+  },
+  {
+    "id": "gentle-support",
+    "name": "Gentle Support",
+    "niches": [
+      "Clinic",
+      "Coaching",
+      "Doctor"
+    ],
+    "moodTags": [
+      "reassuring",
+      "warm",
+      "green",
+      "accessible"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F5F0",
+      "#FFFFFF",
+      "#00843D",
+      "#767674",
+      "#1A1A1A"
+    ],
+    "fonts": [
+      "Inter",
+      "Lora"
+    ],
+    "radius": "12px",
+    "tokens": {
+      "bg": "#F5F5F0",
+      "surface": "#FFFFFF",
+      "ink": "#1A1A1A",
+      "muted": "#767674",
+      "accent": "#00843D",
+      "onAccent": "#FFFFFF",
+      "border": "#D4D4D0"
+    },
+    "designMdPath": "design-styles/gentle-support/DESIGN.md",
+    "briefPath": "design-styles/gentle-support/style-brief.md"
+  },
+  {
+    "id": "linen-wellness",
+    "name": "Linen Wellness",
+    "niches": [
+      "Spa",
+      "Clinic",
+      "Salon"
+    ],
+    "moodTags": [
+      "linen",
+      "editorial",
+      "wellness",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F7F1E8",
+      "#FFFFFF",
+      "#684D07",
+      "#686561",
+      "#000000"
+    ],
+    "fonts": [
+      "Instrument Serif",
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#F7F1E8",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#686561",
+      "accent": "#684D07",
+      "onAccent": "#FFFFFF",
+      "border": "#D2CDC5"
+    },
+    "designMdPath": "design-styles/linen-wellness/DESIGN.md",
+    "briefPath": "design-styles/linen-wellness/style-brief.md"
+  },
+  {
+    "id": "fresh-botanical",
+    "name": "Fresh Botanical",
+    "niches": [
+      "Clinic",
+      "Spa",
+      "Gym"
+    ],
+    "moodTags": [
+      "botanical",
+      "crisp",
+      "emerald",
+      "editorial"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#0C3D3D",
+      "#6B6B6B",
+      "#000000",
+      "#3D3D3D"
+    ],
+    "fonts": [
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#0C3D3D",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/fresh-botanical/DESIGN.md",
+    "briefPath": "design-styles/fresh-botanical/style-brief.md"
+  },
+  {
+    "id": "precision-facial",
+    "name": "Precision Facial",
+    "niches": [
+      "Dentist",
+      "Salon",
+      "Clinic"
+    ],
+    "moodTags": [
+      "clinical",
+      "precision",
+      "minimal",
+      "clean"
+    ],
+    "mode": "light",
+    "palette": [
+      "#E8E8E8",
+      "#FFFFFF",
+      "#233137",
+      "#616161",
+      "#000000"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Space Mono"
+    ],
+    "radius": "11px",
+    "tokens": {
+      "bg": "#E8E8E8",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#616161",
+      "accent": "#233137",
+      "onAccent": "#FFFFFF",
+      "border": "#C5C5C5"
+    },
+    "designMdPath": "design-styles/precision-facial/DESIGN.md",
+    "briefPath": "design-styles/precision-facial/style-brief.md"
+  },
+  {
+    "id": "clear-haven",
+    "name": "Clear Haven",
+    "niches": [
+      "Dentist",
+      "Clinic",
+      "Doctor"
+    ],
+    "moodTags": [
+      "calm",
+      "clean",
+      "trustworthy",
+      "rounded"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#364153",
+      "#6B6B6B",
+      "#000000",
+      "#282828"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Inter"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#364153",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/clear-haven/DESIGN.md",
+    "briefPath": "design-styles/clear-haven/style-brief.md"
+  },
+  {
+    "id": "fresh-meadow",
+    "name": "Fresh Meadow",
+    "niches": [
+      "Clinic",
+      "Coaching",
+      "Spa"
+    ],
+    "moodTags": [
+      "warm",
+      "emerald",
+      "friendly",
+      "rounded"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#03844A",
+      "#767676",
+      "#1A1A1A"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Inter"
+    ],
+    "radius": "2px",
+    "tokens": {
+      "bg": "#F5F5F5",
+      "surface": "#FFFFFF",
+      "ink": "#1A1A1A",
+      "muted": "#767676",
+      "accent": "#03844A",
+      "onAccent": "#FFFFFF",
+      "border": "#D4D4D4"
+    },
+    "designMdPath": "design-styles/fresh-meadow/DESIGN.md",
+    "briefPath": "design-styles/fresh-meadow/style-brief.md"
+  },
+  {
+    "id": "mint-ledger",
+    "name": "Mint Ledger",
+    "niches": [
+      "Dentist",
+      "Coaching",
+      "Lawyer"
+    ],
+    "moodTags": [
+      "fresh",
+      "mint",
+      "bold",
+      "crisp"
+    ],
+    "mode": "light",
+    "palette": [
+      "#CDFFAD",
+      "#FFFFFF",
+      "#163300",
+      "#5E7450",
+      "#0E0F0C"
+    ],
+    "fonts": [
+      "Space Grotesk",
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#CDFFAD",
+      "surface": "#FFFFFF",
+      "ink": "#0E0F0C",
+      "muted": "#5E7450",
+      "accent": "#163300",
+      "onAccent": "#FFFFFF",
+      "border": "#B0DB95"
+    },
+    "designMdPath": "design-styles/mint-ledger/DESIGN.md",
+    "briefPath": "design-styles/mint-ledger/style-brief.md"
+  },
+  {
+    "id": "forest-trust",
+    "name": "Forest Trust",
+    "niches": [
+      "Doctor",
+      "Lawyer",
+      "Clinic"
+    ],
+    "moodTags": [
+      "heritage",
+      "green",
+      "trustworthy",
+      "structured"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F1F1F1",
+      "#FFFFFF",
+      "#11B67A",
+      "#656565",
+      "#000000"
+    ],
+    "fonts": [
+      "Fraunces",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "16px",
+    "tokens": {
+      "bg": "#F1F1F1",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#656565",
+      "accent": "#11B67A",
+      "onAccent": "#111214",
+      "border": "#CDCDCD"
+    },
+    "designMdPath": "design-styles/forest-trust/DESIGN.md",
+    "briefPath": "design-styles/forest-trust/style-brief.md"
+  },
+  {
+    "id": "clean-slate",
+    "name": "Clean Slate",
+    "niches": [
+      "Dentist",
+      "Clinic",
+      "Lawyer"
+    ],
+    "moodTags": [
+      "clean",
+      "structured",
+      "editorial",
+      "crisp"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F8FAFC",
+      "#FFFFFF",
+      "#006400",
+      "#707378",
+      "#0D1218"
+    ],
+    "fonts": [
+      "Inter",
+      "Plus Jakarta Sans",
+      "Roboto"
+    ],
+    "radius": "12px",
+    "tokens": {
+      "bg": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "ink": "#0D1218",
+      "muted": "#707378",
+      "accent": "#006400",
+      "onAccent": "#FFFFFF",
+      "border": "#D5D7DA"
+    },
+    "designMdPath": "design-styles/clean-slate/DESIGN.md",
+    "briefPath": "design-styles/clean-slate/style-brief.md"
+  },
+  {
+    "id": "open-sky",
+    "name": "Open Sky",
+    "niches": [
+      "Dentist",
+      "Coaching",
+      "Salon"
+    ],
+    "moodTags": [
+      "airy",
+      "minimal",
+      "rounded",
+      "bright"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F3F4F6",
+      "#FFFFFF",
+      "#9164F6",
+      "#666667",
+      "#000000"
+    ],
+    "fonts": [
+      "Space Grotesk",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#F3F4F6",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#666667",
+      "accent": "#9164F6",
+      "onAccent": "#111214",
+      "border": "#CFCFD1"
+    },
+    "designMdPath": "design-styles/open-sky/DESIGN.md",
+    "briefPath": "design-styles/open-sky/style-brief.md"
+  },
+  {
+    "id": "natural-linen",
+    "name": "Natural Linen",
+    "niches": [
+      "Salon",
+      "Spa",
+      "Cafe"
+    ],
+    "moodTags": [
+      "warm",
+      "linen",
+      "natural",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#ECE9E2",
+      "#FFFFFF",
+      "#9C0F0F",
+      "#63625F",
+      "#000000"
+    ],
+    "fonts": [
+      "Cormorant Garamond",
+      "DM Sans",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "2px",
+    "tokens": {
+      "bg": "#ECE9E2",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#63625F",
+      "accent": "#9C0F0F",
+      "onAccent": "#FFFFFF",
+      "border": "#C9C6C0"
+    },
+    "designMdPath": "design-styles/natural-linen/DESIGN.md",
+    "briefPath": "design-styles/natural-linen/style-brief.md"
+  },
+  {
+    "id": "nordic-mist",
+    "name": "Nordic Mist",
+    "niches": [
+      "Salon",
+      "Spa",
+      "Cafe"
+    ],
+    "moodTags": [
+      "scandinavian",
+      "minimal",
+      "neutral",
+      "clean"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#1F1F1F",
+      "#676767",
+      "#000000"
+    ],
+    "fonts": [
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "8px",
+    "tokens": {
+      "bg": "#F5F5F5",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#676767",
+      "accent": "#1F1F1F",
+      "onAccent": "#FFFFFF",
+      "border": "#D0D0D0"
+    },
+    "designMdPath": "design-styles/nordic-mist/DESIGN.md",
+    "briefPath": "design-styles/nordic-mist/style-brief.md"
+  },
+  {
+    "id": "earth-canopy",
+    "name": "Earth Canopy",
+    "niches": [
+      "Spa",
+      "Cafe",
+      "Restaurant"
+    ],
+    "moodTags": [
+      "earthy",
+      "warm",
+      "organic",
+      "calm"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F3EF",
+      "#FFFFFF",
+      "#8B6914",
+      "#676664",
+      "#000000"
+    ],
+    "fonts": [
+      "Outfit",
+      "Nunito",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "4px",
+    "tokens": {
+      "bg": "#F5F3EF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#676664",
+      "accent": "#8B6914",
+      "onAccent": "#FFFFFF",
+      "border": "#D0CFCB"
+    },
+    "designMdPath": "design-styles/earth-canopy/DESIGN.md",
+    "briefPath": "design-styles/earth-canopy/style-brief.md"
+  },
+  {
+    "id": "bare-atelier",
+    "name": "Bare Atelier",
+    "niches": [
+      "Salon",
+      "Spa"
+    ],
+    "moodTags": [
+      "minimal",
+      "atelier",
+      "bold",
+      "modern"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F6F6F3",
+      "#FFFFFF",
+      "#FF6B18",
+      "#676766",
+      "#000000"
+    ],
+    "fonts": [
+      "Inter",
+      "JetBrains Mono"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#F6F6F3",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#676766",
+      "accent": "#FF6B18",
+      "onAccent": "#111214",
+      "border": "#D1D1CF"
+    },
+    "designMdPath": "design-styles/bare-atelier/DESIGN.md",
+    "briefPath": "design-styles/bare-atelier/style-brief.md"
+  },
+  {
+    "id": "sage-boutique",
+    "name": "Sage Boutique",
+    "niches": [
+      "Salon",
+      "Spa",
+      "Cafe"
+    ],
+    "moodTags": [
+      "sage",
+      "refined",
+      "warm",
+      "editorial"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F7F7F7",
+      "#FFFFFF",
+      "#1F1F1F",
+      "#757575",
+      "#171717"
+    ],
+    "fonts": [
+      "Tenor Sans",
+      "DM Sans",
+      "Inter"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#F7F7F7",
+      "surface": "#FFFFFF",
+      "ink": "#171717",
+      "muted": "#757575",
+      "accent": "#1F1F1F",
+      "onAccent": "#FFFFFF",
+      "border": "#D5D5D5"
+    },
+    "designMdPath": "design-styles/sage-boutique/DESIGN.md",
+    "briefPath": "design-styles/sage-boutique/style-brief.md"
+  },
+  {
+    "id": "loom-atelier",
+    "name": "Loom Atelier",
+    "niches": [
+      "Spa",
+      "Salon",
+      "Restaurant"
+    ],
+    "moodTags": [
+      "craft",
+      "warm",
+      "minimal",
+      "tactile"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#3D1A0A",
+      "#6B6B6B",
+      "#000000",
+      "#B52D2D"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "DM Sans",
+      "Playfair Display"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#3D1A0A",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/loom-atelier/DESIGN.md",
+    "briefPath": "design-styles/loom-atelier/style-brief.md"
+  },
+  {
+    "id": "gallery-neutral",
+    "name": "Gallery Neutral",
+    "niches": [
+      "Salon",
+      "Cafe",
+      "Restaurant"
+    ],
+    "moodTags": [
+      "neutral",
+      "gallery",
+      "quiet",
+      "clean"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F3F3F3",
+      "#FFFFFF",
+      "#1A1A1A",
+      "#757575",
+      "#737373"
+    ],
+    "fonts": [
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#F3F3F3",
+      "surface": "#FFFFFF",
+      "ink": "#1A1A1A",
+      "muted": "#757575",
+      "accent": "#1A1A1A",
+      "onAccent": "#FFFFFF",
+      "border": "#D2D2D2"
+    },
+    "designMdPath": "design-styles/gallery-neutral/DESIGN.md",
+    "briefPath": "design-styles/gallery-neutral/style-brief.md"
+  },
+  {
+    "id": "porcelain-rose",
+    "name": "Porcelain Rose",
+    "niches": [
+      "Salon",
+      "Spa"
+    ],
+    "moodTags": [
+      "editorial",
+      "rose",
+      "serif",
+      "artful"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F4F2EA",
+      "#FFFFFF",
+      "#200603",
+      "#666662",
+      "#000000"
+    ],
+    "fonts": [
+      "Libre Baskerville",
+      "DM Sans"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#F4F2EA",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#666662",
+      "accent": "#200603",
+      "onAccent": "#FFFFFF",
+      "border": "#CFCEC7"
+    },
+    "designMdPath": "design-styles/porcelain-rose/DESIGN.md",
+    "briefPath": "design-styles/porcelain-rose/style-brief.md"
+  },
+  {
+    "id": "honeyed-serif",
+    "name": "Honeyed Serif",
+    "niches": [
+      "Cafe",
+      "Salon",
+      "Coaching"
+    ],
+    "moodTags": [
+      "warm",
+      "honey",
+      "serif",
+      "inviting"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F0EB",
+      "#FFFFFF",
+      "#FF9500",
+      "#767472",
+      "#1A1A1A"
+    ],
+    "fonts": [
+      "Roboto",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "8px",
+    "tokens": {
+      "bg": "#F5F0EB",
+      "surface": "#FFFFFF",
+      "ink": "#1A1A1A",
+      "muted": "#767472",
+      "accent": "#FF9500",
+      "onAccent": "#111214",
+      "border": "#D4D0CC"
+    },
+    "designMdPath": "design-styles/honeyed-serif/DESIGN.md",
+    "briefPath": "design-styles/honeyed-serif/style-brief.md"
+  },
+  {
+    "id": "sunlit-frame",
+    "name": "Sunlit Frame",
+    "niches": [
+      "Salon",
+      "Cafe",
+      "Dentist"
+    ],
+    "moodTags": [
+      "playful",
+      "sunlit",
+      "warm",
+      "bold"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#C4A574",
+      "#676767",
+      "#000000"
+    ],
+    "fonts": [
+      "Space Grotesk",
+      "Inter",
+      "Montserrat"
+    ],
+    "radius": "32px",
+    "tokens": {
+      "bg": "#F5F5F5",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#676767",
+      "accent": "#C4A574",
+      "onAccent": "#111214",
+      "border": "#D0D0D0"
+    },
+    "designMdPath": "design-styles/sunlit-frame/DESIGN.md",
+    "briefPath": "design-styles/sunlit-frame/style-brief.md"
+  },
+  {
+    "id": "blush-studio",
+    "name": "Blush Studio",
+    "niches": [
+      "Salon",
+      "Spa",
+      "Coaching"
+    ],
+    "moodTags": [
+      "blush",
+      "high-contrast",
+      "editorial",
+      "modern"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F0ECE0",
+      "#F5F5F5",
+      "#EE4D87",
+      "#65635E",
+      "#000000"
+    ],
+    "fonts": [
+      "Space Grotesk",
+      "Instrument Sans",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "20px",
+    "tokens": {
+      "bg": "#F0ECE0",
+      "surface": "#F5F5F5",
+      "ink": "#000000",
+      "muted": "#65635E",
+      "accent": "#EE4D87",
+      "onAccent": "#111214",
+      "border": "#CCC9BE"
+    },
+    "designMdPath": "design-styles/blush-studio/DESIGN.md",
+    "briefPath": "design-styles/blush-studio/style-brief.md"
+  },
+  {
+    "id": "warm-paper",
+    "name": "Warm Paper",
+    "niches": [
+      "Spa",
+      "Salon",
+      "Coaching"
+    ],
+    "moodTags": [
+      "calm",
+      "paper",
+      "coral",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F9FAFC",
+      "#FFFFFF",
+      "#1573DD",
+      "#69696A",
+      "#000000"
+    ],
+    "fonts": [
+      "Inter",
+      "Nunito",
+      "Open Sans"
+    ],
+    "radius": "20px",
+    "tokens": {
+      "bg": "#F9FAFC",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#69696A",
+      "accent": "#1573DD",
+      "onAccent": "#FFFFFF",
+      "border": "#D4D5D6"
+    },
+    "designMdPath": "design-styles/warm-paper/DESIGN.md",
+    "briefPath": "design-styles/warm-paper/style-brief.md"
+  },
+  {
+    "id": "roast-and-reserve",
+    "name": "Roast & Reserve",
+    "niches": [
+      "Cafe",
+      "Restaurant"
+    ],
+    "moodTags": [
+      "warm",
+      "coffee",
+      "emerald",
+      "classic"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F2F0EB",
+      "#FFFFFF",
+      "#006241",
+      "#666563",
+      "#000000"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Playfair Display",
+      "Inter"
+    ],
+    "radius": "12px",
+    "tokens": {
+      "bg": "#F2F0EB",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#666563",
+      "accent": "#006241",
+      "onAccent": "#FFFFFF",
+      "border": "#CECCC8"
+    },
+    "designMdPath": "design-styles/roast-and-reserve/DESIGN.md",
+    "briefPath": "design-styles/roast-and-reserve/style-brief.md"
+  },
+  {
+    "id": "artisan-bakery",
+    "name": "Artisan Bakery",
+    "niches": [
+      "Cafe",
+      "Restaurant"
+    ],
+    "moodTags": [
+      "warm",
+      "bakery",
+      "inviting",
+      "local"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#A0522D",
+      "#676767",
+      "#000000"
+    ],
+    "fonts": [
+      "Lora",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#F5F5F5",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#676767",
+      "accent": "#A0522D",
+      "onAccent": "#FFFFFF",
+      "border": "#D0D0D0"
+    },
+    "designMdPath": "design-styles/artisan-bakery/DESIGN.md",
+    "briefPath": "design-styles/artisan-bakery/style-brief.md"
+  },
+  {
+    "id": "craft-market",
+    "name": "Craft Market",
+    "niches": [
+      "Cafe",
+      "Restaurant",
+      "Salon"
+    ],
+    "moodTags": [
+      "craft",
+      "terracotta",
+      "warm",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFBE6",
+      "#FFFFFF",
+      "#F1641E",
+      "#7F7D74",
+      "#222222"
+    ],
+    "fonts": [
+      "Merriweather",
+      "DM Sans"
+    ],
+    "radius": "12px",
+    "tokens": {
+      "bg": "#FFFBE6",
+      "surface": "#FFFFFF",
+      "ink": "#222222",
+      "muted": "#7F7D74",
+      "accent": "#F1641E",
+      "onAccent": "#111214",
+      "border": "#DEDAC9"
+    },
+    "designMdPath": "design-styles/craft-market/DESIGN.md",
+    "briefPath": "design-styles/craft-market/style-brief.md"
+  },
+  {
+    "id": "warm-hearth",
+    "name": "Warm Hearth",
+    "niches": [
+      "Restaurant",
+      "Cafe",
+      "Spa"
+    ],
+    "moodTags": [
+      "warm",
+      "hospitality",
+      "rounded",
+      "coral"
+    ],
+    "mode": "light",
+    "palette": [
+      "#EBEBEB",
+      "#FFFFFF",
+      "#B32505",
+      "#636363",
+      "#000000"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Inter",
+      "Roboto"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#EBEBEB",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#636363",
+      "accent": "#B32505",
+      "onAccent": "#FFFFFF",
+      "border": "#C8C8C8"
+    },
+    "designMdPath": "design-styles/warm-hearth/DESIGN.md",
+    "briefPath": "design-styles/warm-hearth/style-brief.md"
+  },
+  {
+    "id": "sunlit-cafe",
+    "name": "Sunlit Cafe",
+    "niches": [
+      "Cafe",
+      "Restaurant",
+      "Coaching"
+    ],
+    "moodTags": [
+      "warm",
+      "sunlit",
+      "friendly",
+      "rounded"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F0E8",
+      "#FFFFFF",
+      "#D85C3A",
+      "#676561",
+      "#000000"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Inter"
+    ],
+    "radius": "24px",
+    "tokens": {
+      "bg": "#F5F0E8",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#676561",
+      "accent": "#D85C3A",
+      "onAccent": "#111214",
+      "border": "#D0CCC5"
+    },
+    "designMdPath": "design-styles/sunlit-cafe/DESIGN.md",
+    "briefPath": "design-styles/sunlit-cafe/style-brief.md"
+  },
+  {
+    "id": "split-bistro",
+    "name": "Split Bistro",
+    "niches": [
+      "Restaurant",
+      "Cafe",
+      "Salon"
+    ],
+    "moodTags": [
+      "bistro",
+      "split",
+      "warm",
+      "gallery"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#111111",
+      "#6B6B6B",
+      "#000000",
+      "#4C4848"
+    ],
+    "fonts": [
+      "Bricolage Grotesque",
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#111111",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/split-bistro/DESIGN.md",
+    "briefPath": "design-styles/split-bistro/style-brief.md"
+  },
+  {
+    "id": "amber-counter",
+    "name": "Amber Counter",
+    "niches": [
+      "Cafe",
+      "Restaurant"
+    ],
+    "moodTags": [
+      "amber",
+      "warm",
+      "understated",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#FF4D00",
+      "#6B6B6B",
+      "#000000",
+      "#E8E4DE"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Space Grotesk"
+    ],
+    "radius": "8px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#FF4D00",
+      "onAccent": "#111214",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/amber-counter/DESIGN.md",
+    "briefPath": "design-styles/amber-counter/style-brief.md"
+  },
+  {
+    "id": "botanical-folio",
+    "name": "Botanical Folio",
+    "niches": [
+      "Restaurant",
+      "Spa",
+      "Cafe"
+    ],
+    "moodTags": [
+      "parchment",
+      "botanical",
+      "folio",
+      "warm"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F2EFE9",
+      "#FFFFFF",
+      "#DD6523",
+      "#666462",
+      "#000000"
+    ],
+    "fonts": [
+      "Space Grotesk",
+      "Alegreya Sans",
+      "Inter"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#F2EFE9",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#666462",
+      "accent": "#DD6523",
+      "onAccent": "#111214",
+      "border": "#CECBC6"
+    },
+    "designMdPath": "design-styles/botanical-folio/DESIGN.md",
+    "briefPath": "design-styles/botanical-folio/style-brief.md"
+  },
+  {
+    "id": "nordic-press",
+    "name": "Nordic Press",
+    "niches": [
+      "Restaurant",
+      "Lawyer",
+      "Cafe"
+    ],
+    "moodTags": [
+      "editorial",
+      "crisp",
+      "nordic",
+      "restrained"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#BC0404",
+      "#6B6B6B",
+      "#000000",
+      "#0A0A0A"
+    ],
+    "fonts": [
+      "Open Sans",
+      "Inter"
+    ],
+    "radius": "0px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#BC0404",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/nordic-press/DESIGN.md",
+    "briefPath": "design-styles/nordic-press/style-brief.md"
+  },
+  {
+    "id": "museum-ivory",
+    "name": "Museum Ivory",
+    "niches": [
+      "Restaurant",
+      "Lawyer",
+      "Spa"
+    ],
+    "moodTags": [
+      "classical",
+      "ivory",
+      "high-contrast",
+      "warm"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F0F0EC",
+      "#FFFFFF",
+      "#3175AF",
+      "#656563",
+      "#000000"
+    ],
+    "fonts": [
+      "Montserrat",
+      "Inter"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#F0F0EC",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#656563",
+      "accent": "#3175AF",
+      "onAccent": "#FFFFFF",
+      "border": "#CCCCC9"
+    },
+    "designMdPath": "design-styles/museum-ivory/DESIGN.md",
+    "briefPath": "design-styles/museum-ivory/style-brief.md"
+  },
+  {
+    "id": "quiet-ink",
+    "name": "Quiet Ink",
+    "niches": [
+      "Coaching",
+      "Lawyer",
+      "Cafe"
+    ],
+    "moodTags": [
+      "editorial",
+      "calm",
+      "serif",
+      "reading"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F7F4ED",
+      "#FFFFFF",
+      "#1A8317",
+      "#686664",
+      "#000000"
+    ],
+    "fonts": [
+      "Playfair Display",
+      "Inter",
+      "DM Sans"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#F7F4ED",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#686664",
+      "accent": "#1A8317",
+      "onAccent": "#FFFFFF",
+      "border": "#D2CFC9"
+    },
+    "designMdPath": "design-styles/quiet-ink/DESIGN.md",
+    "briefPath": "design-styles/quiet-ink/style-brief.md"
+  },
+  {
+    "id": "storybook-slate",
+    "name": "Storybook Slate",
+    "niches": [
+      "Cafe",
+      "Coaching",
+      "Salon"
+    ],
+    "moodTags": [
+      "warm",
+      "bookish",
+      "calm",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#116ECD",
+      "#6B6B6B",
+      "#000000",
+      "#161015"
+    ],
+    "fonts": [
+      "Source Serif 4",
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#116ECD",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/storybook-slate/DESIGN.md",
+    "briefPath": "design-styles/storybook-slate/style-brief.md"
+  },
+  {
+    "id": "pastel-confection",
+    "name": "Pastel Confection",
+    "niches": [
+      "Cafe",
+      "Salon"
+    ],
+    "moodTags": [
+      "playful",
+      "pastel",
+      "sweet",
+      "rounded"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFF5EE",
+      "#FFFFFF",
+      "#E85A9C",
+      "#7A808F",
+      "#1A2B4A"
+    ],
+    "fonts": [
+      "Poppins",
+      "Inter"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#FFF5EE",
+      "surface": "#FFFFFF",
+      "ink": "#1A2B4A",
+      "muted": "#7A808F",
+      "accent": "#E85A9C",
+      "onAccent": "#111214",
+      "border": "#DDD7D5"
+    },
+    "designMdPath": "design-styles/pastel-confection/DESIGN.md",
+    "briefPath": "design-styles/pastel-confection/style-brief.md"
+  },
+  {
+    "id": "warm-poster",
+    "name": "Warm Poster",
+    "niches": [
+      "Cafe",
+      "Gym",
+      "Coaching"
+    ],
+    "moodTags": [
+      "poster",
+      "warm",
+      "bold",
+      "cream"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#1F2022",
+      "#6B6B6B",
+      "#000000",
+      "#FFE450"
+    ],
+    "fonts": [
+      "Nunito",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#1F2022",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/warm-poster/DESIGN.md",
+    "briefPath": "design-styles/warm-poster/style-brief.md"
+  },
+  {
+    "id": "heritage-serif",
+    "name": "Heritage Serif",
+    "niches": [
+      "Lawyer",
+      "Doctor",
+      "Coaching"
+    ],
+    "moodTags": [
+      "heritage",
+      "academic",
+      "serif",
+      "authoritative"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#002855",
+      "#6B6B6B",
+      "#000000",
+      "#E87722"
+    ],
+    "fonts": [
+      "Playfair Display",
+      "DM Sans",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#002855",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/heritage-serif/DESIGN.md",
+    "briefPath": "design-styles/heritage-serif/style-brief.md"
+  },
+  {
+    "id": "scholarly-paper",
+    "name": "Scholarly Paper",
+    "niches": [
+      "Lawyer",
+      "Coaching",
+      "Doctor"
+    ],
+    "moodTags": [
+      "scholarly",
+      "warm",
+      "serif",
+      "quiet"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#868C00",
+      "#6B6B6B",
+      "#000000",
+      "#E9E0D2"
+    ],
+    "fonts": [
+      "Lora",
+      "Libre Baskerville",
+      "Inter"
+    ],
+    "radius": "22px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#868C00",
+      "onAccent": "#111214",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/scholarly-paper/DESIGN.md",
+    "briefPath": "design-styles/scholarly-paper/style-brief.md"
+  },
+  {
+    "id": "archival-crimson",
+    "name": "Archival Crimson",
+    "niches": [
+      "Lawyer",
+      "Doctor"
+    ],
+    "moodTags": [
+      "authoritative",
+      "archival",
+      "crimson",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#990000",
+      "#676767",
+      "#000000"
+    ],
+    "fonts": [
+      "Work Sans",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "2px",
+    "tokens": {
+      "bg": "#F5F5F5",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#676767",
+      "accent": "#990000",
+      "onAccent": "#FFFFFF",
+      "border": "#D0D0D0"
+    },
+    "designMdPath": "design-styles/archival-crimson/DESIGN.md",
+    "briefPath": "design-styles/archival-crimson/style-brief.md"
+  },
+  {
+    "id": "teal-counsel",
+    "name": "Teal Counsel",
+    "niches": [
+      "Lawyer",
+      "Coaching",
+      "Clinic"
+    ],
+    "moodTags": [
+      "refined",
+      "teal",
+      "editorial",
+      "serif"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F8F2E9",
+      "#FFFFFF",
+      "#222222",
+      "#686662",
+      "#000000"
+    ],
+    "fonts": [
+      "Cormorant Garamond",
+      "DM Sans"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#F8F2E9",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#686662",
+      "accent": "#222222",
+      "onAccent": "#FFFFFF",
+      "border": "#D3CEC6"
+    },
+    "designMdPath": "design-styles/teal-counsel/DESIGN.md",
+    "briefPath": "design-styles/teal-counsel/style-brief.md"
+  },
+  {
+    "id": "gilded-advisory",
+    "name": "Gilded Advisory",
+    "niches": [
+      "Lawyer",
+      "Coaching"
+    ],
+    "moodTags": [
+      "advisory",
+      "warm",
+      "gold",
+      "trustworthy"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FAFAFC",
+      "#FFFFFF",
+      "#0066CC",
+      "#69696A",
+      "#000000"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Inter"
+    ],
+    "radius": "24px",
+    "tokens": {
+      "bg": "#FAFAFC",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#69696A",
+      "accent": "#0066CC",
+      "onAccent": "#FFFFFF",
+      "border": "#D5D5D6"
+    },
+    "designMdPath": "design-styles/gilded-advisory/DESIGN.md",
+    "briefPath": "design-styles/gilded-advisory/style-brief.md"
+  },
+  {
+    "id": "civic-slate",
+    "name": "Civic Slate",
+    "niches": [
+      "Lawyer",
+      "Doctor",
+      "Dentist"
+    ],
+    "moodTags": [
+      "institutional",
+      "calm",
+      "slate",
+      "authoritative"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F8F8F2",
+      "#FFFFFF",
+      "#2B0AFF",
+      "#6C6976",
+      "#07021D"
+    ],
+    "fonts": [
+      "DM Sans",
+      "Inter"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#F8F8F2",
+      "surface": "#FFFFFF",
+      "ink": "#07021D",
+      "muted": "#6C6976",
+      "accent": "#2B0AFF",
+      "onAccent": "#FFFFFF",
+      "border": "#D4D3D2"
+    },
+    "designMdPath": "design-styles/civic-slate/DESIGN.md",
+    "briefPath": "design-styles/civic-slate/style-brief.md"
+  },
+  {
+    "id": "minimal-swiss",
+    "name": "Minimal Swiss",
+    "niches": [
+      "Lawyer",
+      "Salon",
+      "Restaurant"
+    ],
+    "moodTags": [
+      "swiss",
+      "minimal",
+      "gallery",
+      "monochrome"
+    ],
+    "mode": "light",
+    "palette": [
+      "#E8E8E8",
+      "#FFFFFF",
+      "#1A1A1A",
+      "#616161",
+      "#000000"
+    ],
+    "fonts": [
+      "Instrument Serif",
+      "DM Sans"
+    ],
+    "radius": "4px",
+    "tokens": {
+      "bg": "#E8E8E8",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#616161",
+      "accent": "#1A1A1A",
+      "onAccent": "#FFFFFF",
+      "border": "#C5C5C5"
+    },
+    "designMdPath": "design-styles/minimal-swiss/DESIGN.md",
+    "briefPath": "design-styles/minimal-swiss/style-brief.md"
+  },
+  {
+    "id": "monochrome-serif",
+    "name": "Monochrome Serif",
+    "niches": [
+      "Lawyer",
+      "Salon",
+      "Coaching"
+    ],
+    "moodTags": [
+      "monochrome",
+      "editorial",
+      "serif",
+      "restrained"
+    ],
+    "mode": "light",
+    "palette": [
+      "#FFFFFF",
+      "#000000",
+      "#6B6B6B",
+      "#808080",
+      "#C0C0C0"
+    ],
+    "fonts": [
+      "Fraunces",
+      "DM Sans",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#FFFFFF",
+      "surface": "#FFFFFF",
+      "ink": "#000000",
+      "muted": "#6B6B6B",
+      "accent": "#000000",
+      "onAccent": "#FFFFFF",
+      "border": "#D9D9D9"
+    },
+    "designMdPath": "design-styles/monochrome-serif/DESIGN.md",
+    "briefPath": "design-styles/monochrome-serif/style-brief.md"
+  },
+  {
+    "id": "royal-counsel",
+    "name": "Royal Counsel",
+    "niches": [
+      "Lawyer",
+      "Coaching"
+    ],
+    "moodTags": [
+      "bold",
+      "crimson",
+      "editorial",
+      "authoritative"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F7F3EC",
+      "#FFFFFF",
+      "#F04A46",
+      "#72706D",
+      "#111111"
+    ],
+    "fonts": [
+      "Fraunces",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#F7F3EC",
+      "surface": "#FFFFFF",
+      "ink": "#111111",
+      "muted": "#72706D",
+      "accent": "#F04A46",
+      "onAccent": "#111214",
+      "border": "#D5D1CB"
+    },
+    "designMdPath": "design-styles/royal-counsel/DESIGN.md",
+    "briefPath": "design-styles/royal-counsel/style-brief.md"
+  },
+  {
+    "id": "bright-mentor",
+    "name": "Bright Mentor",
+    "niches": [
+      "Coaching",
+      "Dentist",
+      "Clinic"
+    ],
+    "moodTags": [
+      "confident",
+      "warm",
+      "cobalt",
+      "rounded"
+    ],
+    "mode": "light",
+    "palette": [
+      "#F5F7FA",
+      "#FFFFFF",
+      "#2563FF",
+      "#70798E",
+      "#0F1D40"
+    ],
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Inter"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#F5F7FA",
+      "surface": "#FFFFFF",
+      "ink": "#0F1D40",
+      "muted": "#70798E",
+      "accent": "#2563FF",
+      "onAccent": "#FFFFFF",
+      "border": "#D3D6DE"
+    },
+    "designMdPath": "design-styles/bright-mentor/DESIGN.md",
+    "briefPath": "design-styles/bright-mentor/style-brief.md"
+  },
+  {
+    "id": "dark-vitality",
+    "name": "Dark Vitality",
+    "niches": [
+      "Gym",
+      "Clinic",
+      "Coaching"
+    ],
+    "moodTags": [
+      "dark",
+      "vitality",
+      "obsidian",
+      "high-contrast"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#000000",
+      "#1A1A1A",
+      "#F85A00",
+      "#A3A3A3",
+      "#FFFFFF"
+    ],
+    "fonts": [
+      "Space Grotesk",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "24px",
+    "tokens": {
+      "bg": "#000000",
+      "surface": "#1A1A1A",
+      "ink": "#FFFFFF",
+      "muted": "#A3A3A3",
+      "accent": "#F85A00",
+      "onAccent": "#111214",
+      "border": "#292929"
+    },
+    "designMdPath": "design-styles/dark-vitality/DESIGN.md",
+    "briefPath": "design-styles/dark-vitality/style-brief.md"
+  },
+  {
+    "id": "obsidian-pulse",
+    "name": "Obsidian Pulse",
+    "niches": [
+      "Gym",
+      "Spa",
+      "Coaching"
+    ],
+    "moodTags": [
+      "dark",
+      "amber",
+      "athletic",
+      "sleek"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#1A1714",
+      "#2C2824",
+      "#E8A838",
+      "#A6A29C",
+      "#F5F0E8"
+    ],
+    "fonts": [
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "14px",
+    "tokens": {
+      "bg": "#1A1714",
+      "surface": "#2C2824",
+      "ink": "#F5F0E8",
+      "muted": "#A6A29C",
+      "accent": "#E8A838",
+      "onAccent": "#111214",
+      "border": "#3D3A36"
+    },
+    "designMdPath": "design-styles/obsidian-pulse/DESIGN.md",
+    "briefPath": "design-styles/obsidian-pulse/style-brief.md"
+  },
+  {
+    "id": "dark-iron",
+    "name": "Dark Iron",
+    "niches": [
+      "Gym",
+      "Coaching"
+    ],
+    "moodTags": [
+      "dark",
+      "industrial",
+      "bold",
+      "ember"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#000000",
+      "#1F1F1F",
+      "#F66331",
+      "#A3A3A3",
+      "#FFFFFF"
+    ],
+    "fonts": [
+      "DM Sans",
+      "Inter"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#000000",
+      "surface": "#1F1F1F",
+      "ink": "#FFFFFF",
+      "muted": "#A3A3A3",
+      "accent": "#F66331",
+      "onAccent": "#111214",
+      "border": "#292929"
+    },
+    "designMdPath": "design-styles/dark-iron/DESIGN.md",
+    "briefPath": "design-styles/dark-iron/style-brief.md"
+  },
+  {
+    "id": "contrast-iron",
+    "name": "Contrast Iron",
+    "niches": [
+      "Gym",
+      "Coaching"
+    ],
+    "moodTags": [
+      "dark",
+      "contrast",
+      "athletic",
+      "editorial"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#000000",
+      "#121212",
+      "#A26632",
+      "#A3A3A3",
+      "#FFFFFF"
+    ],
+    "fonts": [
+      "Instrument Serif",
+      "Inter",
+      "JetBrains Mono"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#000000",
+      "surface": "#121212",
+      "ink": "#FFFFFF",
+      "muted": "#A3A3A3",
+      "accent": "#A26632",
+      "onAccent": "#FFFFFF",
+      "border": "#292929"
+    },
+    "designMdPath": "design-styles/contrast-iron/DESIGN.md",
+    "briefPath": "design-styles/contrast-iron/style-brief.md"
+  },
+  {
+    "id": "midnight-velvet",
+    "name": "Midnight Velvet",
+    "niches": [
+      "Salon",
+      "Restaurant",
+      "Spa"
+    ],
+    "moodTags": [
+      "dark",
+      "luxury",
+      "gallery",
+      "velvet"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#0A0A0A",
+      "#2A2A2A",
+      "#E8E8E8",
+      "#A7A7A7",
+      "#FFFFFF"
+    ],
+    "fonts": [
+      "Inter",
+      "JetBrains Mono"
+    ],
+    "radius": "8px",
+    "tokens": {
+      "bg": "#0A0A0A",
+      "surface": "#2A2A2A",
+      "ink": "#FFFFFF",
+      "muted": "#A7A7A7",
+      "accent": "#E8E8E8",
+      "onAccent": "#111214",
+      "border": "#313131"
+    },
+    "designMdPath": "design-styles/midnight-velvet/DESIGN.md",
+    "briefPath": "design-styles/midnight-velvet/style-brief.md"
+  },
+  {
+    "id": "noir-poster",
+    "name": "Noir Poster",
+    "niches": [
+      "Restaurant",
+      "Salon",
+      "Cafe"
+    ],
+    "moodTags": [
+      "dark",
+      "noir",
+      "poster",
+      "editorial"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#000000",
+      "#282828",
+      "#FF0000",
+      "#A3A3A3",
+      "#FFFFFF"
+    ],
+    "fonts": [
+      "Cormorant Garamond",
+      "Work Sans",
+      "Inter"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#000000",
+      "surface": "#282828",
+      "ink": "#FFFFFF",
+      "muted": "#A3A3A3",
+      "accent": "#FF0000",
+      "onAccent": "#111214",
+      "border": "#292929"
+    },
+    "designMdPath": "design-styles/noir-poster/DESIGN.md",
+    "briefPath": "design-styles/noir-poster/style-brief.md"
+  },
+  {
+    "id": "crimson-noir",
+    "name": "Crimson Noir",
+    "niches": [
+      "Restaurant",
+      "Gym",
+      "Salon"
+    ],
+    "moodTags": [
+      "dark",
+      "crimson",
+      "dramatic",
+      "minimal"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#000000",
+      "#1A1A1A",
+      "#E10600",
+      "#A3A3A3",
+      "#FFFFFF"
+    ],
+    "fonts": [
+      "Figtree",
+      "JetBrains Mono"
+    ],
+    "radius": "6px",
+    "tokens": {
+      "bg": "#000000",
+      "surface": "#1A1A1A",
+      "ink": "#FFFFFF",
+      "muted": "#A3A3A3",
+      "accent": "#E10600",
+      "onAccent": "#FFFFFF",
+      "border": "#292929"
+    },
+    "designMdPath": "design-styles/crimson-noir/DESIGN.md",
+    "briefPath": "design-styles/crimson-noir/style-brief.md"
+  },
+  {
+    "id": "espresso-lounge",
+    "name": "Espresso Lounge",
+    "niches": [
+      "Cafe",
+      "Restaurant",
+      "Coaching"
+    ],
+    "moodTags": [
+      "dark",
+      "espresso",
+      "warm",
+      "serif"
+    ],
+    "mode": "dark",
+    "palette": [
+      "#1C1917",
+      "#44403C",
+      "#D97706",
+      "#AAA9A8",
+      "#FAFAF9"
+    ],
+    "fonts": [
+      "Fraunces",
+      "Inter",
+      "Plus Jakarta Sans"
+    ],
+    "radius": "10px",
+    "tokens": {
+      "bg": "#1C1917",
+      "surface": "#44403C",
+      "ink": "#FAFAF9",
+      "muted": "#AAA9A8",
+      "accent": "#D97706",
+      "onAccent": "#111214",
+      "border": "#403D3B"
+    },
+    "designMdPath": "design-styles/espresso-lounge/DESIGN.md",
+    "briefPath": "design-styles/espresso-lounge/style-brief.md"
+  }
+]
