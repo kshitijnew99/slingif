@@ -31,6 +31,10 @@ export default function BuildPage() {
         onSelectStyle={(styleId) => {
           if (selected) p.setLeadStyle(selected.id, styleId);
         }}
+        selectedArchetypeId={selected ? p.selectedArchetypes[selected.id] : undefined}
+        onSelectArchetype={(archetypeId) => {
+          if (selected) p.setLeadArchetype(selected.id, archetypeId);
+        }}
         onPrev={() => router.push("/app/rank")}
         onNext={() => router.push("/app/outreach")}
         onCopied={() => {

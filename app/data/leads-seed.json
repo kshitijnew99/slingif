@@ -16,7 +16,36 @@
       "lat": 19.0596,
       "lng": 72.8295,
       "photosCount": 22,
-      "yearsInBusiness": 8
+      "yearsInBusiness": 8,
+      "hours": [
+        "Mon: 10 AM – 8:30 PM",
+        "Tue: 10 AM – 8:30 PM",
+        "Wed: 10 AM – 8:30 PM",
+        "Thu: 10 AM – 8:30 PM",
+        "Fri: 10 AM – 8:30 PM",
+        "Sat: 10 AM – 7:30 PM",
+        "Sun: 10:30 AM – 2 PM"
+      ],
+      "attributes": [
+        "Digital X-Ray",
+        "Evening Appointments",
+        "Wheelchair Accessible",
+        "UPI & Card Payments"
+      ],
+      "reviews": [
+        {
+          "author": "Rohan M.",
+          "rating": 5,
+          "text": "Got my root canal and crown done right off Linking Road. Zero waiting time and very clear explanation of the steps before starting.",
+          "date": "2025-11-18"
+        },
+        {
+          "author": "Ananya K.",
+          "rating": 5,
+          "text": "Spotless clinic and gentle scaling session. Booking on WhatsApp was quick and they stayed open late after work hours.",
+          "date": "2025-10-04"
+        }
+      ]
     },
     {
       "id": "lead-02",
@@ -33,7 +62,36 @@
       "lat": 19.0544,
       "lng": 72.8261,
       "photosCount": 11,
-      "yearsInBusiness": 12
+      "yearsInBusiness": 12,
+      "hours": [
+        "Mon: 9:30 AM – 8 PM",
+        "Tue: 9:30 AM – 8 PM",
+        "Wed: 9:30 AM – 8 PM",
+        "Thu: 9:30 AM – 8 PM",
+        "Fri: 9:30 AM – 8 PM",
+        "Sat: 9:30 AM – 6 PM",
+        "Sun: Closed"
+      ],
+      "attributes": [
+        "Walk-Ins Welcome",
+        "Senior Citizen Friendly",
+        "Sterilization Autoclave",
+        "UPI & Card Payments"
+      ],
+      "reviews": [
+        {
+          "author": "Siddharth P.",
+          "rating": 5,
+          "text": "Trusted Hill Road clinic for our parents' checkups and dentures. Patient doctors who never rush a consultation.",
+          "date": "2025-11-02"
+        },
+        {
+          "author": "Meera D.",
+          "rating": 4,
+          "text": "Clean treatment rooms and easy to reach near Holy Family Hospital. Weekend slots fill up fast so book a day ahead.",
+          "date": "2025-09-19"
+        }
+      ]
     },
     {
       "id": "lead-03",
@@ -50,7 +108,42 @@
       "lat": 19.0653,
       "lng": 72.8328,
       "photosCount": 34,
-      "yearsInBusiness": 15
+      "yearsInBusiness": 15,
+      "hours": [
+        "Mon: 10 AM – 8 PM",
+        "Tue: 10 AM – 8 PM",
+        "Wed: 10 AM – 8 PM",
+        "Thu: 10 AM – 8 PM",
+        "Fri: 10 AM – 8 PM",
+        "Sat: 10 AM – 5 PM",
+        "Sun: Closed"
+      ],
+      "attributes": [
+        "Implant & Prosthodontics",
+        "3D CBCT Scan",
+        "Appointment Required",
+        "Valet Parking Nearby"
+      ],
+      "reviews": [
+        {
+          "author": "Kabir S.",
+          "rating": 5,
+          "text": "Dr. Mehta handled my molar implant calmly from scan to final crown. Easily the most thorough dental clinic in Pali Hill.",
+          "date": "2025-12-01"
+        },
+        {
+          "author": "Neha V.",
+          "rating": 5,
+          "text": "Minimal discomfort during wisdom tooth extraction and thoughtful follow-up on WhatsApp the next morning.",
+          "date": "2025-11-11"
+        },
+        {
+          "author": "Vikram R.",
+          "rating": 5,
+          "text": "Visited for a second opinion and appreciated the honest, conservative treatment plan.",
+          "date": "2025-10-22"
+        }
+      ]
     },
     {
       "id": "lead-04",
@@ -66,8 +159,7 @@
       "reviewsCount": 56,
       "lat": 19.0623,
       "lng": 72.8201,
-      "photosCount": 7,
-      "yearsInBusiness": 5
+      "photosCount": 7
     },
     {
       "id": "lead-05",
@@ -84,7 +176,36 @@
       "lat": 19.0578,
       "lng": 72.8389,
       "photosCount": 15,
-      "yearsInBusiness": 6
+      "yearsInBusiness": 6,
+      "hours": [
+        "Mon: 10:30 AM – 9 PM",
+        "Tue: 10:30 AM – 9 PM",
+        "Wed: 10:30 AM – 9 PM",
+        "Thu: 10:30 AM – 9 PM",
+        "Fri: 10:30 AM – 9 PM",
+        "Sat: 10:30 AM – 8 PM",
+        "Sun: 11 AM – 3 PM"
+      ],
+      "attributes": [
+        "Open Sundays",
+        "Emergency Toothache Care",
+        "Near Bandra Station",
+        "UPI & Card Payments"
+      ],
+      "reviews": [
+        {
+          "author": "Farhan A.",
+          "rating": 5,
+          "text": "Saved me on a Sunday morning when a filling chipped. Conveniently located on SV Road right near the station.",
+          "date": "2025-11-24"
+        },
+        {
+          "author": "Pooja N.",
+          "rating": 4,
+          "text": "Quick X-ray and cavity filling in one visit. Polite reception and transparent billing.",
+          "date": "2025-10-15"
+        }
+      ]
     },
     {
       "id": "lead-06",
@@ -101,7 +222,36 @@
       "lat": 19.0608,
       "lng": 72.8276,
       "photosCount": 41,
-      "yearsInBusiness": 10
+      "yearsInBusiness": 10,
+      "hours": [
+        "Mon: 10 AM – 7:30 PM",
+        "Tue: 10 AM – 7:30 PM",
+        "Wed: 10 AM – 7:30 PM",
+        "Thu: 10 AM – 7:30 PM",
+        "Fri: 10 AM – 7:30 PM",
+        "Sat: 10 AM – 6 PM",
+        "Sun: Closed"
+      ],
+      "attributes": [
+        "Clear Aligners & Veneers",
+        "Digital Smile Design",
+        "In-Office Whitening",
+        "Appointment Required"
+      ],
+      "reviews": [
+        {
+          "author": "Rhea B.",
+          "rating": 5,
+          "text": "Did my pre-wedding whitening and composite bonding on Turner Road. Results look completely natural in photos.",
+          "date": "2025-11-29"
+        },
+        {
+          "author": "Aditya G.",
+          "rating": 5,
+          "text": "Digital scan for clear aligners took under fifteen minutes and the preview made the whole timeline clear.",
+          "date": "2025-10-30"
+        }
+      ]
     },
     {
       "id": "lead-07",
@@ -118,7 +268,36 @@
       "lat": 19.0631,
       "lng": 72.8312,
       "photosCount": 9,
-      "yearsInBusiness": 9
+      "yearsInBusiness": 9,
+      "hours": [
+        "Mon: 9:30 AM – 7:30 PM",
+        "Tue: 9:30 AM – 7:30 PM",
+        "Wed: 9:30 AM – 7:30 PM",
+        "Thu: 9:30 AM – 7:30 PM",
+        "Fri: 9:30 AM – 7:30 PM",
+        "Sat: 9:30 AM – 5:30 PM",
+        "Sun: Closed"
+      ],
+      "attributes": [
+        "Pediatric Friendly",
+        "Ground Floor Access",
+        "Family Checkups",
+        "Wheelchair Accessible"
+      ],
+      "reviews": [
+        {
+          "author": "Sneha T.",
+          "rating": 5,
+          "text": "My seven-year-old actually looks forward to checkups here. Very patient pediatric care on Waterfield Road.",
+          "date": "2025-11-08"
+        },
+        {
+          "author": "Nikhil J.",
+          "rating": 4,
+          "text": "Easy ground-floor access for grandparents and punctual morning appointments.",
+          "date": "2025-09-27"
+        }
+      ]
     },
     {
       "id": "lead-08",
@@ -135,7 +314,36 @@
       "lat": 19.0669,
       "lng": 72.8198,
       "photosCount": 19,
-      "yearsInBusiness": 11
+      "yearsInBusiness": 11,
+      "hours": [
+        "Mon: 10 AM – 8 PM",
+        "Tue: 10 AM – 8 PM",
+        "Wed: 10 AM – 8 PM",
+        "Thu: 10 AM – 8 PM",
+        "Fri: 10 AM – 8 PM",
+        "Sat: 10 AM – 6 PM",
+        "Sun: Closed"
+      ],
+      "attributes": [
+        "Single-Sitting Root Canal",
+        "Private Operatory",
+        "Appointment Preferred",
+        "UPI & Card Payments"
+      ],
+      "reviews": [
+        {
+          "author": "Tara L.",
+          "rating": 5,
+          "text": "Calm Bandstand studio with zero clinic rush. Dr. Kapoor finished my crown prep comfortably in one sitting.",
+          "date": "2025-11-14"
+        },
+        {
+          "author": "Devika R.",
+          "rating": 5,
+          "text": "Immaculate hygiene and very clear post-care instructions shared right on WhatsApp.",
+          "date": "2025-10-09"
+        }
+      ]
     },
     {
       "id": "lead-09",
@@ -151,8 +359,7 @@
       "reviewsCount": 41,
       "lat": 19.0721,
       "lng": 72.8347,
-      "photosCount": 6,
-      "yearsInBusiness": 4
+      "photosCount": 6
     },
     {
       "id": "lead-10",
@@ -169,7 +376,36 @@
       "lat": 19.0589,
       "lng": 72.8307,
       "photosCount": 14,
-      "yearsInBusiness": 7
+      "yearsInBusiness": 7,
+      "hours": [
+        "Mon: 11 AM – 8:30 PM",
+        "Tue: 11 AM – 8:30 PM",
+        "Wed: 11 AM – 8:30 PM",
+        "Thu: 11 AM – 8:30 PM",
+        "Fri: 11 AM – 8:30 PM",
+        "Sat: 11 AM – 7 PM",
+        "Sun: Closed"
+      ],
+      "attributes": [
+        "Teeth Whitening",
+        "Porcelain Veneers",
+        "Late Evening Slots",
+        "UPI & Card Payments"
+      ],
+      "reviews": [
+        {
+          "author": "Ishaan C.",
+          "rating": 5,
+          "text": "Got stain removal and polishing before a shoot. Quick evening slot on Linking Road and natural finish.",
+          "date": "2025-11-06"
+        },
+        {
+          "author": "Sana H.",
+          "rating": 4,
+          "text": "Friendly team and transparent aligner consultation with zero hard-selling.",
+          "date": "2025-09-21"
+        }
+      ]
     },
     {
       "id": "lead-11",
@@ -186,7 +422,36 @@
       "lat": 19.0512,
       "lng": 72.8232,
       "photosCount": 27,
-      "yearsInBusiness": 13
+      "yearsInBusiness": 13,
+      "hours": [
+        "Mon: 9:30 AM – 8 PM",
+        "Tue: 9:30 AM – 8 PM",
+        "Wed: 9:30 AM – 8 PM",
+        "Thu: 9:30 AM – 8 PM",
+        "Fri: 9:30 AM – 8 PM",
+        "Sat: 9:30 AM – 6 PM",
+        "Sun: Closed"
+      ],
+      "attributes": [
+        "Zirconia Crowns & Bridges",
+        "Full-Mouth Rehab",
+        "In-House Lab Tie-Up",
+        "Wheelchair Accessible"
+      ],
+      "reviews": [
+        {
+          "author": "Malcolm F.",
+          "rating": 5,
+          "text": "Been coming to Mount Mary Road for over five years. Shade matching on my front crown was seamless.",
+          "date": "2025-11-20"
+        },
+        {
+          "author": "Priyanka S.",
+          "rating": 5,
+          "text": "Calm, experienced team who accommodated an urgent crown re-cementation the same afternoon.",
+          "date": "2025-10-12"
+        }
+      ]
     },
     {
       "id": "lead-12",
@@ -202,8 +467,7 @@
       "reviewsCount": 33,
       "lat": 19.0552,
       "lng": 72.8252,
-      "photosCount": 5,
-      "yearsInBusiness": 3
+      "photosCount": 5
     }
   ],
   "audits": {

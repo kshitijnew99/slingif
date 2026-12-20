@@ -9,7 +9,17 @@ const appDir = path.resolve(__dirname, "..");
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "slingif-styles-check-"));
 
 try {
-  const files = ["types.ts", "niches.ts", "designStylesSeed.ts", "designStyles.ts", "buildPrompt.ts"];
+  const files = [
+    "types.ts",
+    "niches.ts",
+    "designStylesSeed.ts",
+    "designStyles.ts",
+    "demoArchetypes.ts",
+    "nicheRecipes.ts",
+    "nicheCopy.ts",
+    "demoHtml.ts",
+    "buildPrompt.ts",
+  ];
   const bundlePath = path.join(appDir, "data", "design-styles.json");
   const hasBundle = fs.existsSync(bundlePath);
   if (hasBundle) {
@@ -18,7 +28,7 @@ try {
   for (const file of files) {
     const raw = fs.readFileSync(path.join(appDir, "lib", file), "utf8");
     let rewritten = raw.replace(
-      /from\s+["']\.\/(types|niches|designStylesSeed|designStyles)["']/g,
+      /from\s+["']\.\/(types|niches|designStylesSeed|designStyles|demoArchetypes|nicheRecipes|nicheCopy|demoHtml)["']/g,
       'from "./$1.ts"',
     );
     if (hasBundle) {

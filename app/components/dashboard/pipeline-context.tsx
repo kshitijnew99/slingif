@@ -39,6 +39,7 @@ type RunState = {
   audits: Record<string, AuditResult>;
   selectedId: string | null;
   selectedStyles: Record<string, string>;
+  selectedArchetypes: Record<string, string>;
   platform: string;
   meta: Record<string, LeadMeta>;
   activity: Activity[];
@@ -53,6 +54,7 @@ const EMPTY: RunState = {
   audits: {},
   selectedId: null,
   selectedStyles: {},
+  selectedArchetypes: {},
   platform: "lovable",
   meta: {},
   activity: [],
@@ -65,6 +67,7 @@ type Ctx = RunState & {
   setAudits: (audits: Record<string, AuditResult>) => void;
   setSelectedId: (id: string | null) => void;
   setLeadStyle: (leadId: string, styleId: string) => void;
+  setLeadArchetype: (leadId: string, archetypeId: string) => void;
   setPlatform: (platform: string) => void;
   updateMeta: (id: string, patch: Partial<LeadMeta>) => void;
   markBuilt: (id: string) => void;
@@ -107,7 +110,14 @@ export function PipelineProvider({ children }: { children: React.ReactNode }) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- run state hydrates from localStorage after mount
       const prefs = readPrefs();
       const parsed = raw ? (JSON.parse(raw) as Partial<RunState>) : null;
-      const saved = parsed ? { ...EMPTY, ...parsed, selectedStyles: parsed.selectedStyles ?? {} } : null;
+      const saved = parsed
+        ? {
+            ...EMPTY,
+            ...parsed,
+            selectedStyles: parsed.selectedStyles ?? {},
+            selectedArchetypes: parsed.selectedArchetypes ?? {},
+          }
+        : null;
       const base = saved ?? {
         ...EMPTY,
         niche: prefs.niches[0] || EMPTY.niche,
@@ -203,6 +213,11 @@ export function PipelineProvider({ children }: { children: React.ReactNode }) {
           ...s,
           selectedStyles: { ...(s.selectedStyles ?? {}), [leadId]: styleId },
         })),
+      setLeadArchetype: (leadId, archetypeId) =>
+        setState((s) => ({
+          ...s,
+          selectedArchetypes: { ...(s.selectedArchetypes ?? {}), [leadId]: archetypeId },
+        })),
       setPlatform: (platform) => setState((s) => ({ ...s, platform })),
       updateMeta: (id, patch) =>
         setState((s) => {
@@ -242,7 +257,15 @@ export function PipelineProvider({ children }: { children: React.ReactNode }) {
           if (!run) return s;
           return { ...s, leads: run.leads, audits: run.audits, niche: run.niche, city: run.city, selectedId: null };
         }),
-      startNewRun: () => setState((s) => ({ ...s, leads: [], audits: {}, selectedId: null, selectedStyles: {} })),
+      startNewRun: () =>
+        setState((s) => ({
+          ...s,
+          leads: [],
+          audits: {},
+          selectedId: null,
+          selectedStyles: {},
+          selectedArchetypes: {},
+        })),
     }),
     [state, hydrated, setLeads, setAudits],
   );

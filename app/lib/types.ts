@@ -1,3 +1,15 @@
+export type LeadReview = {
+  author: string;
+  rating: number;
+  text: string;
+  date?: string;
+};
+
+export type LeadMenuCategory = {
+  category: string;
+  items: string[];
+};
+
 export type Lead = {
   id: string;
   name: string;
@@ -14,6 +26,12 @@ export type Lead = {
   lng: number;
   photosCount?: number;
   yearsInBusiness?: number;
+  photos?: string[];
+  reviews?: LeadReview[];
+  hours?: string[];
+  attributes?: string[];
+  priceLevel?: string;
+  menuItems?: LeadMenuCategory[];
 };
 
 export type AuditResult = {

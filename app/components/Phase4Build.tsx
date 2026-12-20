@@ -8,9 +8,28 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PhaseShell } from "./PhaseShell";
 import { IncompleteState } from "./IncompleteState";
-import { Check, Copy, Download, ExternalLink, Loader2, Moon, Shuffle, Sparkles, Sun } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  Loader2,
+  Monitor,
+  Moon,
+  Shuffle,
+  Smartphone,
+  Sparkles,
+  Sun,
+} from "lucide-react";
 import type { RankedLead } from "@/lib/types";
 import { buildPrompt, demoSiteHtml } from "@/lib/buildPrompt";
+import {
+  type LayoutArchetype,
+  getAllArchetypes,
+  getArchetypeById,
+  getDefaultArchetypeForLead,
+  pickShuffledArchetype,
+} from "@/lib/demoArchetypes";
 import {
   type DesignStyle,
   getAllDesignStyles,
@@ -30,6 +49,204 @@ const PLATFORMS = [
 
 type ScopeFilter = "recommended" | "all";
 type ModeFilter = "all" | "light" | "dark";
+type PreviewViewport = "desktop" | "mobile";
+
+function ArchetypeWireframe({ archetype }: { archetype: LayoutArchetype }) {
+  const kind = archetype.heroKind;
+  const id = archetype.id;
+
+  if (kind === "split" || id === "editorial-split") {
+    return (
+      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
+        <div className="flex items-center justify-between">
+          <span className="h-1 w-6 rounded-full bg-foreground/45" />
+          <span className="h-1 w-4 rounded-full bg-foreground/25" />
+        </div>
+        <div className="grid grid-cols-5 gap-1 flex-1">
+          <div className="col-span-3 flex flex-col justify-center gap-1">
+            <span className="h-1.5 w-full rounded-sm bg-foreground/65" />
+            <span className="h-1 w-4/5 rounded-sm bg-foreground/25" />
+            <span className="h-2 w-6 rounded-sm bg-primary/70 mt-0.5" />
+          </div>
+          <div className="col-span-2 rounded-sm bg-foreground/15 border border-foreground/15" />
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "full-bleed" || id === "full-bleed-immersive") {
+    return (
+      <div className="h-14 w-full rounded-md border border-border/80 bg-foreground/85 p-1.5 flex flex-col justify-between overflow-hidden" aria-hidden="true">
+        <div className="flex justify-center">
+          <span className="h-1 w-8 rounded-full bg-background/50" />
+        </div>
+        <div className="flex flex-col items-center gap-1">
+          <span className="h-1.5 w-3/4 rounded-sm bg-background/90" />
+          <span className="h-2 w-8 rounded-full bg-primary" />
+        </div>
+        <div className="grid grid-cols-3 gap-1">
+          <span className="h-1 rounded-sm bg-background/30" />
+          <span className="h-1 rounded-sm bg-background/30" />
+          <span className="h-1 rounded-sm bg-background/30" />
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "compact-tabs" || id === "menu-first") {
+    return (
+      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
+        <div className="flex items-center justify-between">
+          <span className="h-1.5 w-10 rounded-sm bg-foreground/60" />
+          <span className="h-1.5 w-4 rounded-sm bg-primary/70" />
+        </div>
+        <div className="flex gap-1">
+          <span className="h-2 w-6 rounded-sm bg-primary/75" />
+          <span className="h-2 w-6 rounded-sm bg-foreground/15" />
+          <span className="h-2 w-6 rounded-sm bg-foreground/15" />
+        </div>
+        <div className="grid grid-cols-2 gap-1 flex-1">
+          <span className="rounded-sm bg-background border border-border/70" />
+          <span className="rounded-sm bg-background border border-border/70" />
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "trust-card" || id === "trust-first") {
+    return (
+      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
+        <div className="grid grid-cols-5 gap-1 flex-1">
+          <div className="col-span-3 flex flex-col justify-center gap-1">
+            <span className="h-1.5 w-5/6 rounded-sm bg-foreground/65" />
+            <span className="h-2 w-7 rounded-sm bg-primary/75" />
+          </div>
+          <div className="col-span-2 rounded-sm bg-background border border-primary/40 p-1 flex flex-col justify-between">
+            <span className="h-1.5 w-4 rounded-sm bg-amber-500/80" />
+            <span className="h-1 w-full rounded-sm bg-foreground/25" />
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-1">
+          <span className="h-1.5 rounded-sm bg-foreground/15" />
+          <span className="h-1.5 rounded-sm bg-foreground/15" />
+          <span className="h-1.5 rounded-sm bg-foreground/15" />
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "masonry" || id === "gallery-wall") {
+    return (
+      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
+        <div className="flex items-center justify-between">
+          <span className="h-1 w-8 rounded-full bg-foreground/55" />
+          <span className="h-1.5 w-4 rounded-sm bg-primary/70" />
+        </div>
+        <div className="grid grid-cols-3 gap-1 flex-1 items-stretch">
+          <div className="flex flex-col gap-1">
+            <span className="flex-[2] rounded-sm bg-foreground/20" />
+            <span className="flex-1 rounded-sm bg-foreground/10" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="flex-1 rounded-sm bg-foreground/10" />
+            <span className="flex-[2] rounded-sm bg-foreground/25" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="flex-[3] rounded-sm bg-foreground/18" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "offer-banner" || id === "offer-led") {
+    return (
+      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
+        <span className="h-2 w-full rounded-sm bg-primary/80" />
+        <div className="flex flex-col items-center gap-0.5 py-0.5">
+          <span className="h-1.5 w-2/3 rounded-sm bg-foreground/65" />
+          <span className="h-2 w-10 rounded-full bg-primary/70" />
+        </div>
+        <div className="grid grid-cols-2 gap-1 flex-1">
+          <span className="rounded-sm bg-background border border-border/70" />
+          <span className="rounded-sm bg-background border border-border/70" />
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "heritage" || id === "story-heritage") {
+    return (
+      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col items-center justify-between overflow-hidden" aria-hidden="true">
+        <span className="h-1 w-10 rounded-full bg-foreground/50" />
+        <span className="w-full border-t border-foreground/20" />
+        <span className="h-1.5 w-3/4 rounded-sm bg-foreground/65" />
+        <div className="w-4/5 h-4 rounded-sm bg-foreground/15 border border-foreground/15" />
+        <span className="h-1 w-1/2 rounded-full bg-primary/65" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-14 w-full rounded-md border border-foreground/30 bg-background p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
+      <div className="flex items-center justify-between border-b border-foreground/20 pb-0.5">
+        <span className="h-1 w-7 bg-foreground/70" />
+        <span className="h-1 w-3 bg-primary" />
+      </div>
+      <div className="grid grid-cols-3 gap-1 flex-1">
+        <div className="col-span-2 border-r border-foreground/20 pr-1 flex flex-col justify-between">
+          <span className="h-2.5 w-full bg-foreground/80" />
+          <span className="h-1 w-3/4 bg-foreground/30" />
+        </div>
+        <div className="flex flex-col justify-between">
+          <span className="h-2 w-full bg-primary/70" />
+          <span className="h-2 w-full border border-foreground/25" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ArchetypeCard({
+  archetype,
+  selected,
+  onSelect,
+}: {
+  archetype: LayoutArchetype;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={selected}
+      className={`text-left rounded-xl border p-2.5 transition-all flex flex-col gap-2 bg-card hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+        selected
+          ? "border-primary ring-2 ring-primary/20 bg-primary/[0.02]"
+          : "border-border"
+      }`}
+    >
+      <ArchetypeWireframe archetype={archetype} />
+      <div className="flex items-start justify-between gap-1.5 min-w-0">
+        <span className="font-medium text-xs text-foreground leading-tight truncate">
+          {archetype.name}
+        </span>
+        {selected && (
+          <span
+            className="inline-flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground shrink-0"
+            aria-label="Selected archetype"
+          >
+            <Check className="size-2.5" strokeWidth={2.5} />
+          </span>
+        )}
+      </div>
+      <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2">
+        {archetype.tagline}
+      </p>
+    </button>
+  );
+}
 
 function StyleSwatchPreview({ style }: { style: DesignStyle }) {
   const vars = {
@@ -179,6 +396,8 @@ export function Phase4Build({
   selected,
   selectedStyleId,
   onSelectStyle,
+  selectedArchetypeId,
+  onSelectArchetype,
   onNext,
   onPrev,
   embedded = false,
@@ -187,6 +406,8 @@ export function Phase4Build({
   selected: RankedLead | null;
   selectedStyleId?: string;
   onSelectStyle?: (styleId: string) => void;
+  selectedArchetypeId?: string;
+  onSelectArchetype?: (archetypeId: string) => void;
   onNext: () => void;
   onPrev: () => void;
   embedded?: boolean;
@@ -194,12 +415,15 @@ export function Phase4Build({
 }) {
   const [platform, setPlatform] = useState("lovable");
   const [localStyles, setLocalStyles] = useState<Record<string, string>>({});
+  const [localArchetypes, setLocalArchetypes] = useState<Record<string, string>>({});
   const [scopeFilter, setScopeFilter] = useState<ScopeFilter>("recommended");
   const [modeFilter, setModeFilter] = useState<ModeFilter>("all");
+  const [previewViewport, setPreviewViewport] = useState<PreviewViewport>("desktop");
   const [typed, setTyped] = useState("");
   const [building, setBuilding] = useState(false);
 
   const localStyleId = selected ? localStyles[selected.id] : undefined;
+  const localArchetypeId = selected ? localArchetypes[selected.id] : undefined;
 
   const defaultStyle = useMemo(
     () => (selected ? getDefaultStyleForLead(selected.id, selected.category) : null),
@@ -219,6 +443,26 @@ export function Phase4Build({
       activeStyle.id !== defaultStyle.id,
   );
 
+  const allArchetypes = useMemo(() => getAllArchetypes(), []);
+
+  const defaultArchetype = useMemo(
+    () => (selected ? getDefaultArchetypeForLead(selected.id) : null),
+    [selected],
+  );
+
+  const activeArchetype = useMemo(() => {
+    if (!selected || !defaultArchetype) return null;
+    return getArchetypeById(selectedArchetypeId ?? localArchetypeId) ?? defaultArchetype;
+  }, [selected, defaultArchetype, selectedArchetypeId, localArchetypeId]);
+
+  const isCustomArchetype = Boolean(
+    activeArchetype &&
+      defaultArchetype &&
+      (selectedArchetypeId ?? localArchetypeId) &&
+      getArchetypeById(selectedArchetypeId ?? localArchetypeId) &&
+      activeArchetype.id !== defaultArchetype.id,
+  );
+
   const allStyles = useMemo(() => getAllDesignStyles(), []);
   const recommendedStyles = useMemo(
     () => (selected ? getRecommendedStyles(selected.category) : []),
@@ -235,14 +479,14 @@ export function Phase4Build({
   }, [scopeFilter, modeFilter, recommendedStyles, allStyles]);
 
   const prompt = useMemo(() => {
-    if (!selected || !activeStyle) return "";
-    return buildPrompt(selected, platform, activeStyle);
-  }, [selected, platform, activeStyle]);
+    if (!selected || !activeStyle || !activeArchetype) return "";
+    return buildPrompt(selected, platform, activeStyle, activeArchetype);
+  }, [selected, platform, activeStyle, activeArchetype]);
 
   const previewHtml = useMemo(() => {
-    if (!selected || !activeStyle) return "";
-    return demoSiteHtml(selected, activeStyle);
-  }, [selected, activeStyle]);
+    if (!selected || !activeStyle || !activeArchetype) return "";
+    return demoSiteHtml(selected, activeStyle, activeArchetype);
+  }, [selected, activeStyle, activeArchetype]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the typed prompt animation
@@ -270,6 +514,21 @@ export function Phase4Build({
     if (!selected || !activeStyle) return;
     const next = pickShuffledStyle(activeStyle.id, selected.category);
     selectStyle(next.id);
+  }
+
+  function selectArchetype(archetypeId: string) {
+    if (!selected) return;
+    if (onSelectArchetype) {
+      onSelectArchetype(archetypeId);
+    } else {
+      setLocalArchetypes((prev) => ({ ...prev, [selected.id]: archetypeId }));
+    }
+  }
+
+  function shuffleArchetype() {
+    if (!selected || !activeArchetype) return;
+    const next = pickShuffledArchetype(activeArchetype.id);
+    selectArchetype(next.id);
   }
 
   function downloadDesignMd() {
@@ -305,7 +564,7 @@ export function Phase4Build({
     }, 1800);
   }
 
-  if (!selected || !activeStyle) {
+  if (!selected || !activeStyle || !activeArchetype) {
     return (
       <PhaseShell
         title="Phase 4 — Generate website"
@@ -354,6 +613,43 @@ export function Phase4Build({
           <Button onClick={copyPrompt}><Copy className="h-4 w-4 mr-2" /> Copy prompt</Button>
         </div>
       </div>
+
+      <Card className="mb-6">
+        <CardHeader className="border-b border-border/60">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1 min-w-0">
+              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                Layout archetype
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <CardTitle className="text-base">{activeArchetype.name}</CardTitle>
+                <Badge variant={isCustomArchetype ? "default" : "secondary"}>
+                  {isCustomArchetype ? "Custom" : "Auto-matched"}
+                </Badge>
+              </div>
+              <div className="text-xs text-muted-foreground">{activeArchetype.tagline}</div>
+            </div>
+
+            <Button type="button" variant="outline" size="sm" onClick={shuffleArchetype}>
+              <Shuffle className="h-3.5 w-3.5 mr-1.5" />
+              Shuffle layout
+            </Button>
+          </div>
+        </CardHeader>
+
+        <CardContent>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {allArchetypes.map((archetype) => (
+              <ArchetypeCard
+                key={archetype.id}
+                archetype={archetype}
+                selected={archetype.id === activeArchetype.id}
+                onSelect={() => selectArchetype(archetype.id)}
+              />
+            ))}
+          </div>
+        </CardContent>
+      </Card>
 
       <Card className="mb-6">
         <CardHeader className="border-b border-border/60">
@@ -476,24 +772,63 @@ export function Phase4Build({
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader className="flex flex-row items-center justify-between gap-2 flex-wrap">
             <CardTitle>Live preview</CardTitle>
-            <Button size="sm" variant="outline" onClick={simulateBuild} disabled={building}>
-              {building ? <><Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" /> Building</> : <><Sparkles className="h-3.5 w-3.5 mr-2" /> Build site</>}
-            </Button>
+            <div className="flex items-center gap-2 flex-wrap">
+              <div
+                className="inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5"
+                role="group"
+                aria-label="Preview viewport"
+              >
+                <Button
+                  type="button"
+                  size="xs"
+                  aria-pressed={previewViewport === "desktop"}
+                  variant={previewViewport === "desktop" ? "default" : "ghost"}
+                  onClick={() => setPreviewViewport("desktop")}
+                >
+                  <Monitor className="h-3 w-3 mr-1" />
+                  Desktop
+                </Button>
+                <Button
+                  type="button"
+                  size="xs"
+                  aria-pressed={previewViewport === "mobile"}
+                  variant={previewViewport === "mobile" ? "default" : "ghost"}
+                  onClick={() => setPreviewViewport("mobile")}
+                >
+                  <Smartphone className="h-3 w-3 mr-1" />
+                  Mobile (375px)
+                </Button>
+              </div>
+              <Button size="sm" variant="outline" onClick={simulateBuild} disabled={building}>
+                {building ? <><Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" /> Building</> : <><Sparkles className="h-3.5 w-3.5 mr-2" /> Build site</>}
+              </Button>
+            </div>
           </CardHeader>
           <CardContent>
             <div
-              className="rounded-lg overflow-hidden border border-border h-[520px] transition-colors duration-200"
-              style={{ backgroundColor: activeStyle.tokens.bg }}
+              className={`rounded-lg overflow-hidden border border-border h-[520px] transition-colors duration-200 ${
+                previewViewport === "mobile" ? "flex justify-center bg-muted/40 p-3" : ""
+              }`}
+              style={previewViewport === "desktop" ? { backgroundColor: activeStyle.tokens.bg } : undefined}
             >
-              <iframe
-                key={`${selected.id}-${activeStyle.id}`}
-                title="Preview"
-                srcDoc={previewHtml}
-                className="w-full h-full border-0"
+              <div
+                className={
+                  previewViewport === "mobile"
+                    ? "w-[375px] max-w-full h-full rounded-[22px] overflow-hidden border-2 border-foreground/20 shadow-md"
+                    : "w-full h-full"
+                }
                 style={{ backgroundColor: activeStyle.tokens.bg }}
-              />
+              >
+                <iframe
+                  key={`${selected.id}-${activeStyle.id}-${activeArchetype.id}`}
+                  title="Preview"
+                  srcDoc={previewHtml}
+                  className="w-full h-full border-0"
+                  style={{ backgroundColor: activeStyle.tokens.bg }}
+                />
+              </div>
             </div>
           </CardContent>
         </Card>
