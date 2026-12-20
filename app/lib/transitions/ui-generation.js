@@ -215,16 +215,23 @@ function deriveCode(el, M, title) {
 }
 
 // ─── 3. build the overlay ───
+function cssZoom(el, rect) {
+  const z = el && "currentCSSZoom" in el ? Number(el.currentCSSZoom) : 0;
+  if (z > 0) return z;
+  if (el && el.offsetWidth > 0 && rect && rect.width > 0) return rect.width / el.offsetWidth;
+  return parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+}
+
 function buildOverlay(el, M, opts) {
-  const R = el.getBoundingClientRect(), w = M.w, h = M.h, MG = 44, num = (v, d, lo) => Math.max(lo, Number.isFinite(+v) && v !== null ? +v : d);
+  const R = el.getBoundingClientRect(), z = cssZoom(el, R), w = M.w, h = M.h, MG = 44, num = (v, d, lo) => Math.max(lo, Number.isFinite(+v) && v !== null ? +v : d);
   const SP = num(opts.fieldGap, 15, 4), DOT_GAP = num(opts.dotGap, 4.8, 1), GUIDE_GAP = num(opts.guideGap, 6.5, 1), HEAD = num(opts.headSize, 2.4, 0.5), FLY = num(opts.flyerSize, 1.6, 0.3);
   const layer = document.createElement("div");
   layer.className = "t-gen" + (opts.mode === "skeleton-texts" ? " t-gen--texts" : "");
   if (opts.dotSize) layer.style.setProperty("--gen-dot", +opts.dotSize + "px");
   layer.style.setProperty("--gen-guide-dot", num(opts.guideDot, 1.6, 0.3) + "px");
   layer.setAttribute("aria-hidden", "true"); // decoration only: assistive tech reads the real element
-  Object.assign(layer.style, { left: f2(R.left + scrollX) + "px", top: f2(R.top + scrollY) + "px", width: f2(w) + "px", height: f2(h) + "px" });
-  const root = svg("svg", { class: "t-gen-svg", width: f2(w), height: f2(h), viewBox: `0 0 ${f2(w)} ${f2(h)}` }, layer);
+  Object.assign(layer.style, { left: f2((R.left + scrollX) / z) + "px", top: f2((R.top + scrollY) / z) + "px", width: f2(w / z) + "px", height: f2(h / z) + "px" });
+  const root = svg("svg", { class: "t-gen-svg", width: f2(w / z), height: f2(h / z), viewBox: `0 0 ${f2(w)} ${f2(h)}` }, layer);
   document.body.appendChild(layer); el.__tGenLayer = layer; // in the page first: SVG geometry can only be measured once it renders
   const G = { el, layer, root, w, h, M: MG, n: (buildOverlay.n = (buildOverlay.n || 0) + 1), parts: [], keys: [], fieldDot: num(opts.fieldDot, 1.05, 0.2),
     fieldStrength: num(opts.fieldStrength, 1, 0), fieldLit: num(opts.fieldLit, 0.8, 0), rain: num(opts.rain, 1, 0) };
@@ -936,15 +943,15 @@ function overlayRun(el, opts, setup) {
 }
 // keeps an overlay over its element every frame: the page can still move under it (fonts, images, cards loading late)
 function follow(el, layer) {
-  const R = el.getBoundingClientRect();
-  layer.style.left = f2(R.left + scrollX) + "px"; layer.style.top = f2(R.top + scrollY) + "px";
+  const R = el.getBoundingClientRect(), z = cssZoom(el, R);
+  layer.style.left = f2((R.left + scrollX) / z) + "px"; layer.style.top = f2((R.top + scrollY) / z) + "px";
 }
 function layerOver(el, cls) {
-  const R = el.getBoundingClientRect(), w = R.width, h = R.height, layer = document.createElement("div");
+  const R = el.getBoundingClientRect(), z = cssZoom(el, R), w = R.width, h = R.height, layer = document.createElement("div");
   layer.className = "t-gen " + cls; layer.setAttribute("aria-hidden", "true");
-  Object.assign(layer.style, { left: f2(R.left + scrollX) + "px", top: f2(R.top + scrollY) + "px", width: f2(w) + "px", height: f2(h) + "px" });
+  Object.assign(layer.style, { left: f2((R.left + scrollX) / z) + "px", top: f2((R.top + scrollY) / z) + "px", width: f2(w / z) + "px", height: f2(h / z) + "px" });
   el.__tGenLayerOver = layer;
-  const root = svg("svg", { class: "t-gen-svg", width: f2(w), height: f2(h), viewBox: `0 0 ${f2(w)} ${f2(h)}` }, layer);
+  const root = svg("svg", { class: "t-gen-svg", width: f2(w / z), height: f2(h / z), viewBox: `0 0 ${f2(w)} ${f2(h)}` }, layer);
   document.body.appendChild(layer);
   return { layer, root, w, h, defs: svg("defs", {}, root), n: (layerOver.n = (layerOver.n || 0) + 1) };
 }

@@ -1,9 +1,9 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { ChevronDown, Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { LOCALE_META, LOCALES, type Locale } from "@/i18n/routing";
-import { IntlLink, useIntlPathname, useIntlRouter } from "@/i18n/navigation";
+import { LOCALE_META, LOCALES, localizedPath, type Locale } from "@/i18n/routing";
 
 const NON_LOCALIZED_PREFIXES = [
   "/login",
@@ -21,17 +21,26 @@ const NON_LOCALIZED_PREFIXES = [
   "/playbooks/how-to-get-web-design-clients",
 ];
 
-function safeMarketingHref(pathname: string): string {
+function stripLocalePrefix(pathname: string): string {
+  if (!pathname) return "/";
+  for (const loc of LOCALES) {
+    if (pathname === `/${loc}`) return "/";
+    if (pathname.startsWith(`/${loc}/`)) return pathname.slice(loc.length + 1);
+  }
+  return pathname;
+}
+
+function safeMarketingHref(rawPathname: string): string {
+  const pathname = stripLocalePrefix(rawPathname);
   if (!pathname) return "/";
   return NON_LOCALIZED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`)) ? "/" : pathname;
 }
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const locale = useLocale() as Locale;
-  const pathname = useIntlPathname();
-  const router = useIntlRouter();
+  const rawPathname = usePathname();
   const t = useTranslations("chrome.nav");
-  const target = safeMarketingHref(pathname);
+  const target = safeMarketingHref(rawPathname);
 
   return (
     <div className={`relative inline-flex shrink-0 items-center ${className}`}>
@@ -41,7 +50,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         value={locale}
         onChange={(e) => {
           const next = e.target.value as Locale;
-          router.replace(target, { locale: next });
+          window.location.assign(localizedPath(target, next));
         }}
         className="h-9 cursor-pointer appearance-none rounded-full border border-[#dce6f2] bg-[#f8fbff] pe-7 ps-7 text-xs font-semibold text-[#171717] transition hover:border-[#b9cde6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]"
       >
@@ -58,9 +67,9 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
 
 export function FooterLanguageLinks() {
   const locale = useLocale() as Locale;
-  const pathname = useIntlPathname();
+  const rawPathname = usePathname();
   const t = useTranslations("chrome.footer");
-  const target = safeMarketingHref(pathname);
+  const target = safeMarketingHref(rawPathname);
 
   return (
     <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#4b5563]">
@@ -68,17 +77,16 @@ export function FooterLanguageLinks() {
       {LOCALES.map((loc) => {
         const active = loc === locale;
         return (
-          <IntlLink
+          <a
             key={loc}
-            href={target}
-            locale={loc}
+            href={localizedPath(target, loc)}
             hrefLang={LOCALE_META[loc].hreflang}
             lang={LOCALE_META[loc].htmlLang}
             aria-current={active ? "page" : undefined}
             className={`transition ${active ? "font-semibold text-[#0b6bff] underline underline-offset-4" : "text-[#374151] hover:text-[#0b6bff]"}`}
           >
             {LOCALE_META[loc].nativeName}
-          </IntlLink>
+          </a>
         );
       })}
     </div>
