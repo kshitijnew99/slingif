@@ -4,11 +4,6 @@ Disallow: /app
 Disallow: /app/
 Disallow: /api
 Disallow: /api/
-Disallow: /login
-Disallow: /signup
-Disallow: /sign-in
-Disallow: /sign-up
-Disallow: /onboarding
 
 Host: slingif.com
 Sitemap: https://slingif.com/sitemap.xml

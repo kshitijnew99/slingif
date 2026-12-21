@@ -183,16 +183,16 @@ function ShellInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="app-workspace flex h-dvh overflow-hidden bg-[var(--canvas)]"
+      className="app-workspace flex overflow-hidden bg-[var(--canvas)]"
     >
-      <aside className="hidden h-dvh w-[248px] shrink-0 flex-col overflow-hidden border-r border-[var(--line)] bg-white px-4 py-5 md:flex">
+      <aside className="hidden h-full w-[248px] shrink-0 flex-col overflow-hidden border-r border-[var(--line)] bg-white px-4 py-5 md:flex">
         {brand}
         <div className="mt-6 shrink-0">{nav}</div>
         <div className="min-h-0 flex-1" />
         {account}
       </aside>
 
-      <div className="flex h-dvh min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
         <div className="flex shrink-0 items-center justify-between border-b border-[var(--line)] bg-white px-4 py-3 md:hidden">
           <Link href="/app" className="app-brand text-[var(--ink)]">
             <BrandLockup markClassName="h-6 w-6" />
@@ -202,7 +202,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
           </button>
         </div>
         {open && (
-          <div className="flex max-h-[calc(100dvh-57px)] shrink-0 flex-col overflow-hidden border-b border-[var(--line)] bg-white px-4 py-4 md:hidden">
+          <div className="flex max-h-[calc(100dvh/var(--app-zoom,1)-57px)] shrink-0 flex-col overflow-hidden border-b border-[var(--line)] bg-white px-4 py-4 md:hidden">
             {nav}
             {account}
           </div>

@@ -1,4 +1,5 @@
 .app-workspace {
+  height: calc(100dvh / var(--app-zoom, 1));
   font-family: var(--font-jakarta-local), var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 

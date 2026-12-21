@@ -246,9 +246,10 @@
   }
   html {
     @apply font-sans;
+    --app-zoom: 0.9;
     background-color: var(--canvas);
     min-height: 100%;
-    zoom: 0.9;
+    zoom: var(--app-zoom);
   }
   body {
     @apply bg-background text-foreground;
