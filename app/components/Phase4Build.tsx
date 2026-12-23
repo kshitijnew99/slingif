@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,29 +8,27 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { PhaseShell } from "./PhaseShell";
 import { IncompleteState } from "./IncompleteState";
 import {
-  Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   ExternalLink,
   Loader2,
   Monitor,
-  Moon,
   Shuffle,
   Smartphone,
   Sparkles,
-  Sun,
+  Terminal,
 } from "lucide-react";
 import type { RankedLead } from "@/lib/types";
 import { buildPrompt, demoSiteHtml } from "@/lib/buildPrompt";
 import {
-  type LayoutArchetype,
   getAllArchetypes,
   getArchetypeById,
   getDefaultArchetypeForLead,
   pickShuffledArchetype,
 } from "@/lib/demoArchetypes";
 import {
-  type DesignStyle,
   getAllDesignStyles,
   getDefaultStyleForLead,
   getRecommendedStyles,
@@ -47,350 +44,7 @@ const PLATFORMS = [
   { id: "codex", label: "Codex", url: "https://chat.openai.com" },
 ];
 
-type ScopeFilter = "recommended" | "all";
-type ModeFilter = "all" | "light" | "dark";
 type PreviewViewport = "desktop" | "mobile";
-
-function ArchetypeWireframe({ archetype }: { archetype: LayoutArchetype }) {
-  const kind = archetype.heroKind;
-  const id = archetype.id;
-
-  if (kind === "split" || id === "editorial-split") {
-    return (
-      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
-        <div className="flex items-center justify-between">
-          <span className="h-1 w-6 rounded-full bg-foreground/45" />
-          <span className="h-1 w-4 rounded-full bg-foreground/25" />
-        </div>
-        <div className="grid grid-cols-5 gap-1 flex-1">
-          <div className="col-span-3 flex flex-col justify-center gap-1">
-            <span className="h-1.5 w-full rounded-sm bg-foreground/65" />
-            <span className="h-1 w-4/5 rounded-sm bg-foreground/25" />
-            <span className="h-2 w-6 rounded-sm bg-primary/70 mt-0.5" />
-          </div>
-          <div className="col-span-2 rounded-sm bg-foreground/15 border border-foreground/15" />
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "full-bleed" || id === "full-bleed-immersive") {
-    return (
-      <div className="h-14 w-full rounded-md border border-border/80 bg-foreground/85 p-1.5 flex flex-col justify-between overflow-hidden" aria-hidden="true">
-        <div className="flex justify-center">
-          <span className="h-1 w-8 rounded-full bg-background/50" />
-        </div>
-        <div className="flex flex-col items-center gap-1">
-          <span className="h-1.5 w-3/4 rounded-sm bg-background/90" />
-          <span className="h-2 w-8 rounded-full bg-primary" />
-        </div>
-        <div className="grid grid-cols-3 gap-1">
-          <span className="h-1 rounded-sm bg-background/30" />
-          <span className="h-1 rounded-sm bg-background/30" />
-          <span className="h-1 rounded-sm bg-background/30" />
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "compact-tabs" || id === "menu-first") {
-    return (
-      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
-        <div className="flex items-center justify-between">
-          <span className="h-1.5 w-10 rounded-sm bg-foreground/60" />
-          <span className="h-1.5 w-4 rounded-sm bg-primary/70" />
-        </div>
-        <div className="flex gap-1">
-          <span className="h-2 w-6 rounded-sm bg-primary/75" />
-          <span className="h-2 w-6 rounded-sm bg-foreground/15" />
-          <span className="h-2 w-6 rounded-sm bg-foreground/15" />
-        </div>
-        <div className="grid grid-cols-2 gap-1 flex-1">
-          <span className="rounded-sm bg-background border border-border/70" />
-          <span className="rounded-sm bg-background border border-border/70" />
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "trust-card" || id === "trust-first") {
-    return (
-      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
-        <div className="grid grid-cols-5 gap-1 flex-1">
-          <div className="col-span-3 flex flex-col justify-center gap-1">
-            <span className="h-1.5 w-5/6 rounded-sm bg-foreground/65" />
-            <span className="h-2 w-7 rounded-sm bg-primary/75" />
-          </div>
-          <div className="col-span-2 rounded-sm bg-background border border-primary/40 p-1 flex flex-col justify-between">
-            <span className="h-1.5 w-4 rounded-sm bg-amber-500/80" />
-            <span className="h-1 w-full rounded-sm bg-foreground/25" />
-          </div>
-        </div>
-        <div className="grid grid-cols-3 gap-1">
-          <span className="h-1.5 rounded-sm bg-foreground/15" />
-          <span className="h-1.5 rounded-sm bg-foreground/15" />
-          <span className="h-1.5 rounded-sm bg-foreground/15" />
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "masonry" || id === "gallery-wall") {
-    return (
-      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
-        <div className="flex items-center justify-between">
-          <span className="h-1 w-8 rounded-full bg-foreground/55" />
-          <span className="h-1.5 w-4 rounded-sm bg-primary/70" />
-        </div>
-        <div className="grid grid-cols-3 gap-1 flex-1 items-stretch">
-          <div className="flex flex-col gap-1">
-            <span className="flex-[2] rounded-sm bg-foreground/20" />
-            <span className="flex-1 rounded-sm bg-foreground/10" />
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="flex-1 rounded-sm bg-foreground/10" />
-            <span className="flex-[2] rounded-sm bg-foreground/25" />
-          </div>
-          <div className="flex flex-col gap-1">
-            <span className="flex-[3] rounded-sm bg-foreground/18" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "offer-banner" || id === "offer-led") {
-    return (
-      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
-        <span className="h-2 w-full rounded-sm bg-primary/80" />
-        <div className="flex flex-col items-center gap-0.5 py-0.5">
-          <span className="h-1.5 w-2/3 rounded-sm bg-foreground/65" />
-          <span className="h-2 w-10 rounded-full bg-primary/70" />
-        </div>
-        <div className="grid grid-cols-2 gap-1 flex-1">
-          <span className="rounded-sm bg-background border border-border/70" />
-          <span className="rounded-sm bg-background border border-border/70" />
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === "heritage" || id === "story-heritage") {
-    return (
-      <div className="h-14 w-full rounded-md border border-border/80 bg-muted/30 p-1.5 flex flex-col items-center justify-between overflow-hidden" aria-hidden="true">
-        <span className="h-1 w-10 rounded-full bg-foreground/50" />
-        <span className="w-full border-t border-foreground/20" />
-        <span className="h-1.5 w-3/4 rounded-sm bg-foreground/65" />
-        <div className="w-4/5 h-4 rounded-sm bg-foreground/15 border border-foreground/15" />
-        <span className="h-1 w-1/2 rounded-full bg-primary/65" />
-      </div>
-    );
-  }
-
-  return (
-    <div className="h-14 w-full rounded-md border border-foreground/30 bg-background p-1.5 flex flex-col gap-1 overflow-hidden" aria-hidden="true">
-      <div className="flex items-center justify-between border-b border-foreground/20 pb-0.5">
-        <span className="h-1 w-7 bg-foreground/70" />
-        <span className="h-1 w-3 bg-primary" />
-      </div>
-      <div className="grid grid-cols-3 gap-1 flex-1">
-        <div className="col-span-2 border-r border-foreground/20 pr-1 flex flex-col justify-between">
-          <span className="h-2.5 w-full bg-foreground/80" />
-          <span className="h-1 w-3/4 bg-foreground/30" />
-        </div>
-        <div className="flex flex-col justify-between">
-          <span className="h-2 w-full bg-primary/70" />
-          <span className="h-2 w-full border border-foreground/25" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ArchetypeCard({
-  archetype,
-  selected,
-  onSelect,
-}: {
-  archetype: LayoutArchetype;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={selected}
-      className={`text-left rounded-xl border p-2.5 transition-all flex flex-col gap-2 bg-card hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-        selected
-          ? "border-primary ring-2 ring-primary/20 bg-primary/[0.02]"
-          : "border-border"
-      }`}
-    >
-      <ArchetypeWireframe archetype={archetype} />
-      <div className="flex items-start justify-between gap-1.5 min-w-0">
-        <span className="font-medium text-xs text-foreground leading-tight truncate">
-          {archetype.name}
-        </span>
-        {selected && (
-          <span
-            className="inline-flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground shrink-0"
-            aria-label="Selected archetype"
-          >
-            <Check className="size-2.5" strokeWidth={2.5} />
-          </span>
-        )}
-      </div>
-      <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2">
-        {archetype.tagline}
-      </p>
-    </button>
-  );
-}
-
-function StyleSwatchPreview({ style }: { style: DesignStyle }) {
-  const vars = {
-    "--sw-bg": style.tokens.bg,
-    "--sw-surface": style.tokens.surface,
-    "--sw-ink": style.tokens.ink,
-    "--sw-muted": style.tokens.muted,
-    "--sw-accent": style.tokens.accent,
-    "--sw-on-accent": style.tokens.onAccent,
-    "--sw-border": style.tokens.border,
-    "--sw-radius": style.radius,
-  } as CSSProperties;
-
-  return (
-    <div
-      style={{
-        ...vars,
-        backgroundColor: "var(--sw-bg)",
-        borderColor: "var(--sw-border)",
-      }}
-      className="h-20 w-full rounded-md border p-2.5 flex flex-col justify-between overflow-hidden"
-      aria-hidden="true"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <span
-          className="h-1.5 w-10 rounded-full"
-          style={{ backgroundColor: "var(--sw-ink)" }}
-        />
-        <span
-          className="h-3.5 px-1.5 inline-flex items-center text-[8px] font-semibold leading-none"
-          style={{
-            backgroundColor: "var(--sw-accent)",
-            color: "var(--sw-on-accent)",
-            borderRadius: "var(--sw-radius)",
-          }}
-        >
-          CTA
-        </span>
-      </div>
-      <div className="space-y-1">
-        <div
-          className="h-2 w-3/4 rounded-full"
-          style={{ backgroundColor: "var(--sw-ink)" }}
-        />
-        <div
-          className="h-1.5 w-1/2 rounded-full opacity-75"
-          style={{ backgroundColor: "var(--sw-muted)" }}
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-1.5">
-        <div
-          className="h-4 border"
-          style={{
-            backgroundColor: "var(--sw-surface)",
-            borderColor: "var(--sw-border)",
-            borderRadius: "var(--sw-radius)",
-          }}
-        />
-        <div
-          className="h-4 border"
-          style={{
-            backgroundColor: "var(--sw-surface)",
-            borderColor: "var(--sw-border)",
-            borderRadius: "var(--sw-radius)",
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-function StyleCard({
-  style,
-  selected,
-  onSelect,
-}: {
-  style: DesignStyle;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={selected}
-      className={`text-left rounded-xl border p-3 transition-all flex flex-col gap-2.5 bg-card hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-        selected
-          ? "border-primary ring-2 ring-primary/20 bg-primary/[0.02]"
-          : "border-border"
-      }`}
-    >
-      <StyleSwatchPreview style={style} />
-
-      <div className="flex items-start justify-between gap-2 min-w-0">
-        <span className="font-medium text-sm text-foreground leading-tight truncate">
-          {style.name}
-        </span>
-        <div className="flex items-center gap-1 shrink-0">
-          <Badge variant={style.mode === "dark" ? "secondary" : "outline"} className="text-[10px] px-1.5 h-4">
-            {style.mode === "dark" ? <Moon className="size-2.5 mr-0.5" /> : <Sun className="size-2.5 mr-0.5" />}
-            {style.mode === "dark" ? "Dark" : "Light"}
-          </Badge>
-          {selected && (
-            <span
-              className="inline-flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground"
-              aria-label="Selected style"
-            >
-              <Check className="size-2.5" strokeWidth={2.5} />
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1" aria-label="Style palette">
-          {style.palette.slice(0, 5).map((hex, i) => (
-            <span
-              key={`${style.id}-pal-${i}`}
-              className="size-3 rounded-full border border-black/15 shrink-0"
-              style={{ backgroundColor: hex }}
-              title={hex}
-            />
-          ))}
-        </div>
-        <span className="text-[11px] text-muted-foreground truncate">
-          {style.fonts.join(" · ")}
-        </span>
-      </div>
-
-      {style.moodTags.length > 0 && (
-        <div className="flex flex-wrap gap-1">
-          {style.moodTags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground leading-none"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-    </button>
-  );
-}
 
 export function Phase4Build({
   selected,
@@ -416,9 +70,8 @@ export function Phase4Build({
   const [platform, setPlatform] = useState("lovable");
   const [localStyles, setLocalStyles] = useState<Record<string, string>>({});
   const [localArchetypes, setLocalArchetypes] = useState<Record<string, string>>({});
-  const [scopeFilter, setScopeFilter] = useState<ScopeFilter>("recommended");
-  const [modeFilter, setModeFilter] = useState<ModeFilter>("all");
   const [previewViewport, setPreviewViewport] = useState<PreviewViewport>("desktop");
+  const [promptOpen, setPromptOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [building, setBuilding] = useState(false);
 
@@ -468,15 +121,10 @@ export function Phase4Build({
     () => (selected ? getRecommendedStyles(selected.category) : []),
     [selected],
   );
-
-  const filteredStyles = useMemo(() => {
-    const base =
-      scopeFilter === "recommended" && recommendedStyles.length > 0
-        ? recommendedStyles
-        : allStyles;
-    if (modeFilter === "all") return base;
-    return base.filter((s) => s.mode === modeFilter);
-  }, [scopeFilter, modeFilter, recommendedStyles, allStyles]);
+  const otherStyles = useMemo(() => {
+    const recIds = new Set(recommendedStyles.map((s) => s.id));
+    return allStyles.filter((s) => !recIds.has(s.id));
+  }, [allStyles, recommendedStyles]);
 
   const prompt = useMemo(() => {
     if (!selected || !activeStyle || !activeArchetype) return "";
@@ -489,46 +137,38 @@ export function Phase4Build({
   }, [selected, activeStyle, activeArchetype]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the typed prompt animation
+    if (!promptOpen || !prompt) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restart the typed prompt preview when expanded
     setTyped("");
-    if (!prompt) return;
     let i = 0;
     const id = setInterval(() => {
-      i += 12;
+      i += 24;
       setTyped(prompt.slice(0, i));
       if (i >= prompt.length) clearInterval(id);
     }, 10);
     return () => clearInterval(id);
-  }, [prompt]);
+  }, [prompt, promptOpen]);
 
   function selectStyle(styleId: string) {
     if (!selected) return;
-    if (onSelectStyle) {
-      onSelectStyle(styleId);
-    } else {
-      setLocalStyles((prev) => ({ ...prev, [selected.id]: styleId }));
-    }
+    if (onSelectStyle) onSelectStyle(styleId);
+    else setLocalStyles((prev) => ({ ...prev, [selected.id]: styleId }));
   }
 
   function shuffleStyle() {
     if (!selected || !activeStyle) return;
-    const next = pickShuffledStyle(activeStyle.id, selected.category);
-    selectStyle(next.id);
+    selectStyle(pickShuffledStyle(activeStyle.id, selected.category).id);
   }
 
   function selectArchetype(archetypeId: string) {
     if (!selected) return;
-    if (onSelectArchetype) {
-      onSelectArchetype(archetypeId);
-    } else {
-      setLocalArchetypes((prev) => ({ ...prev, [selected.id]: archetypeId }));
-    }
+    if (onSelectArchetype) onSelectArchetype(archetypeId);
+    else setLocalArchetypes((prev) => ({ ...prev, [selected.id]: archetypeId }));
   }
 
   function shuffleArchetype() {
     if (!selected || !activeArchetype) return;
-    const next = pickShuffledArchetype(activeArchetype.id);
-    selectArchetype(next.id);
+    selectArchetype(pickShuffledArchetype(activeArchetype.id).id);
   }
 
   function downloadDesignMd() {
@@ -561,14 +201,14 @@ export function Phase4Build({
     setTimeout(() => {
       setBuilding(false);
       toast.success("Demo site ready. Preview loaded.");
-    }, 1800);
+    }, 1200);
   }
 
   if (!selected || !activeStyle || !activeArchetype) {
     return (
       <PhaseShell
         title="Phase 4 — Generate website"
-        subtitle="Pick a platform. We craft a battle-tested prompt with brand, structure, sections, and SEO baked in."
+        subtitle="Pick a platform, layout, and design style. We craft a tailored website prompt and live preview."
         onPrev={onPrev}
         onNext={onNext}
         nextDisabled
@@ -588,251 +228,247 @@ export function Phase4Build({
   return (
     <PhaseShell
       title="Phase 4 — Generate website"
-      subtitle="Pick a platform and design style. We craft a battle-tested prompt with brand, structure, sections, and SEO baked in."
+      subtitle="Switch layout and style right above the live canvas. Expand the prompt dock anytime to copy or download DESIGN.md."
       onPrev={onPrev}
       onNext={onNext}
       nextLabel="Draft outreach"
       embedded={embedded}
     >
-      <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
-        <div>
-          <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Selected lead</div>
-          <div className="font-display text-2xl mt-1">{selected.name}</div>
-          <div className="text-xs text-muted-foreground mt-0.5">{selected.address}</div>
+      {/* Selected lead + platform actions */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Selected lead
+          </div>
+          <div className="mt-0.5 truncate font-display text-2xl text-foreground">{selected.name}</div>
+          <div className="truncate text-xs text-muted-foreground">{selected.address}</div>
         </div>
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-wrap items-center gap-2">
           <Select value={platform} onValueChange={(v) => v && setPlatform(v)}>
-            <SelectTrigger className="w-[160px]"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-[150px]" aria-label="Target builder platform">
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               {PLATFORMS.map((p) => (
-                <SelectItem key={p.id} value={p.id}>{p.label}</SelectItem>
+                <SelectItem key={p.id} value={p.id}>
+                  {p.label}
+                </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <Button variant="outline" onClick={openPlatform}><ExternalLink className="h-4 w-4 mr-2" /> Open</Button>
-          <Button onClick={copyPrompt}><Copy className="h-4 w-4 mr-2" /> Copy prompt</Button>
+          <Button type="button" variant="outline" onClick={openPlatform}>
+            <ExternalLink className="mr-1.5 h-4 w-4" aria-hidden="true" />
+            Open
+          </Button>
+          <Button type="button" onClick={copyPrompt}>
+            <Copy className="mr-1.5 h-4 w-4" aria-hidden="true" />
+            Copy prompt
+          </Button>
         </div>
       </div>
 
-      <Card className="mb-6">
-        <CardHeader className="border-b border-border/60">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-1 min-w-0">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                Layout archetype
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="text-base">{activeArchetype.name}</CardTitle>
-                <Badge variant={isCustomArchetype ? "default" : "secondary"}>
-                  {isCustomArchetype ? "Custom" : "Auto-matched"}
-                </Badge>
-              </div>
-              <div className="text-xs text-muted-foreground">{activeArchetype.tagline}</div>
-            </div>
+      {/* Sticky Canvas Dock: Layout + Style + Palette + Actions right above the preview */}
+      <div className="sticky top-0 z-20 mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border bg-card/95 p-2.5 shadow-sm backdrop-blur">
+        {/* Layout selector */}
+        <div className="flex items-center gap-1.5">
+          <label htmlFor="build-layout-select" className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Layout
+          </label>
+          <select
+            id="build-layout-select"
+            value={activeArchetype.id}
+            onChange={(e) => selectArchetype(e.target.value)}
+            className="h-8 max-w-[180px] rounded-lg border border-border bg-background px-2.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {allArchetypes.map((a) => (
+              <option key={a.id} value={a.id}>
+                {a.name}
+              </option>
+            ))}
+          </select>
+          <Button type="button" size="xs" variant="outline" onClick={shuffleArchetype} aria-label="Shuffle layout">
+            <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        </div>
 
-            <Button type="button" variant="outline" size="sm" onClick={shuffleArchetype}>
-              <Shuffle className="h-3.5 w-3.5 mr-1.5" />
-              Shuffle layout
-            </Button>
-          </div>
-        </CardHeader>
+        <span className="hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
 
-        <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            {allArchetypes.map((archetype) => (
-              <ArchetypeCard
-                key={archetype.id}
-                archetype={archetype}
-                selected={archetype.id === activeArchetype.id}
-                onSelect={() => selectArchetype(archetype.id)}
+        {/* Style selector */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <label htmlFor="build-style-select" className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Style
+          </label>
+          <select
+            id="build-style-select"
+            value={activeStyle.id}
+            onChange={(e) => selectStyle(e.target.value)}
+            className="h-8 max-w-[210px] rounded-lg border border-border bg-background px-2.5 text-xs font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {recommendedStyles.length > 0 ? (
+              <optgroup label={`Recommended for ${selected.category}`}>
+                {recommendedStyles.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.mode === "dark" ? "Dark" : "Light"})
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
+            <optgroup label={recommendedStyles.length > 0 ? "All other styles" : "All styles"}>
+              {otherStyles.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name} ({s.mode === "dark" ? "Dark" : "Light"})
+                </option>
+              ))}
+            </optgroup>
+          </select>
+          <div className="hidden items-center gap-1 sm:flex" aria-label="Active style palette">
+            {activeStyle.palette.slice(0, 5).map((hex, i) => (
+              <span
+                key={`dock-pal-${i}`}
+                className="size-3 rounded-full border border-black/15"
+                style={{ backgroundColor: hex }}
+                title={hex}
               />
             ))}
           </div>
+          <Button type="button" size="xs" variant="outline" onClick={shuffleStyle} aria-label="Shuffle style">
+            <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        </div>
+
+        {/* Right dock controls */}
+        <div className="ms-auto flex flex-wrap items-center gap-1.5">
+          <div
+            className="inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5"
+            role="group"
+            aria-label="Preview viewport"
+          >
+            <Button
+              type="button"
+              size="xs"
+              aria-pressed={previewViewport === "desktop"}
+              aria-label="Desktop preview"
+              variant={previewViewport === "desktop" ? "default" : "ghost"}
+              onClick={() => setPreviewViewport("desktop")}
+            >
+              <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+            <Button
+              type="button"
+              size="xs"
+              aria-pressed={previewViewport === "mobile"}
+              aria-label="Mobile 375px preview"
+              variant={previewViewport === "mobile" ? "default" : "ghost"}
+              onClick={() => setPreviewViewport("mobile")}
+            >
+              <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </div>
+          <Button type="button" size="xs" variant="outline" onClick={downloadDesignMd}>
+            <Download className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+            DESIGN.md
+          </Button>
+          <Button type="button" size="xs" variant="outline" onClick={simulateBuild} disabled={building}>
+            {building ? (
+              <>
+                <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                Building
+              </>
+            ) : (
+              <>
+                <Sparkles className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                Rebuild
+              </>
+            )}
+          </Button>
+          <Button
+            type="button"
+            size="xs"
+            variant={promptOpen ? "default" : "outline"}
+            aria-expanded={promptOpen}
+            onClick={() => setPromptOpen((v) => !v)}
+          >
+            <Terminal className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+            {promptOpen ? "Hide prompt" : "Show prompt"}
+            {promptOpen ? (
+              <ChevronUp className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </Button>
+        </div>
+      </div>
+
+      {/* Full-width Live Preview Canvas */}
+      <Card className="mb-3 overflow-hidden">
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border/60 py-2.5">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <CardTitle className="text-sm">Live preview</CardTitle>
+            <Badge variant={isCustomArchetype ? "default" : "secondary"} className="text-[10px]">
+              {activeArchetype.name}
+            </Badge>
+            <Badge variant={isCustomStyle ? "default" : "secondary"} className="text-[10px]">
+              {activeStyle.name} · {activeStyle.mode === "dark" ? "Dark" : "Light"}
+            </Badge>
+            <span className="hidden text-[11px] text-muted-foreground sm:inline">
+              {activeStyle.fonts.join(" · ")}
+            </span>
+          </div>
+          <span className="text-[11px] tabular-nums text-muted-foreground">
+            {previewViewport === "mobile" ? "375px mobile frame" : "Desktop canvas"}
+          </span>
+        </CardHeader>
+        <CardContent className="p-2.5">
+          <div
+            className={`h-[600px] overflow-hidden rounded-lg border border-border transition-colors duration-200 ${
+              previewViewport === "mobile" ? "flex justify-center bg-muted/40 p-3" : ""
+            }`}
+            style={previewViewport === "desktop" ? { backgroundColor: activeStyle.tokens.bg } : undefined}
+          >
+            <div
+              className={
+                previewViewport === "mobile"
+                  ? "h-full w-[375px] max-w-full overflow-hidden rounded-[22px] border-2 border-foreground/20 shadow-md"
+                  : "h-full w-full"
+              }
+              style={{ backgroundColor: activeStyle.tokens.bg }}
+            >
+              <iframe
+                key={`${selected.id}-${activeStyle.id}-${activeArchetype.id}`}
+                title="Live demo preview"
+                srcDoc={previewHtml}
+                className="h-full w-full border-0"
+                style={{ backgroundColor: activeStyle.tokens.bg }}
+              />
+            </div>
+          </div>
         </CardContent>
       </Card>
 
-      <Card className="mb-6">
-        <CardHeader className="border-b border-border/60">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-1 min-w-0">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                Design style
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="text-base">{activeStyle.name}</CardTitle>
-                <Badge variant={isCustomStyle ? "default" : "secondary"}>
-                  {isCustomStyle ? "Custom" : "Auto-matched"}
-                </Badge>
-                <div className="flex items-center gap-1 ml-1" aria-label="Active style palette">
-                  {activeStyle.palette.slice(0, 5).map((hex, i) => (
-                    <span
-                      key={`active-pal-${i}`}
-                      className="size-3 rounded-full border border-black/15"
-                      style={{ backgroundColor: hex }}
-                      title={hex}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="text-xs text-muted-foreground">
-                {activeStyle.fonts.join(" · ")} · {activeStyle.mode === "dark" ? "Dark" : "Light"} mode
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 flex-wrap">
-              <Button type="button" variant="outline" size="sm" onClick={shuffleStyle}>
-                <Shuffle className="h-3.5 w-3.5 mr-1.5" />
-                Shuffle style
-              </Button>
-              <Button type="button" variant="outline" size="sm" onClick={downloadDesignMd}>
-                <Download className="h-3.5 w-3.5 mr-1.5" />
+      {/* Collapsible Generated Prompt Drawer */}
+      {promptOpen ? (
+        <Card>
+          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 border-b border-border/60 py-2.5">
+            <CardTitle className="text-sm">Generated prompt ({PLATFORMS.find((p) => p.id === platform)?.label})</CardTitle>
+            <div className="flex items-center gap-1.5">
+              <Button type="button" size="xs" variant="outline" onClick={downloadDesignMd}>
+                <Download className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
                 Download DESIGN.md
               </Button>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
-            <div className="inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5">
-              <Button
-                type="button"
-                size="xs"
-                variant={scopeFilter === "recommended" ? "default" : "ghost"}
-                onClick={() => setScopeFilter("recommended")}
-              >
-                Recommended ({selected.category})
-              </Button>
-              <Button
-                type="button"
-                size="xs"
-                variant={scopeFilter === "all" ? "default" : "ghost"}
-                onClick={() => setScopeFilter("all")}
-              >
-                All styles ({allStyles.length})
+              <Button type="button" size="xs" onClick={copyPrompt}>
+                <Copy className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                Copy prompt
               </Button>
             </div>
-
-            <div className="inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5">
-              {(["all", "light", "dark"] as const).map((mode) => (
-                <Button
-                  key={mode}
-                  type="button"
-                  size="xs"
-                  variant={modeFilter === mode ? "default" : "ghost"}
-                  onClick={() => setModeFilter(mode)}
-                >
-                  {mode === "all" ? "All" : mode === "light" ? "Light" : "Dark"}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent>
-          {filteredStyles.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-border py-8 text-center text-sm text-muted-foreground">
-              <p>No {modeFilter === "all" ? "" : `${modeFilter} `}styles matched for this filter.</p>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="mt-3"
-                onClick={() => {
-                  setScopeFilter("all");
-                  setModeFilter("all");
-                }}
-              >
-                Show all styles
-              </Button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 max-h-[360px] overflow-y-auto pr-1">
-              {filteredStyles.map((style) => (
-                <StyleCard
-                  key={style.id}
-                  style={style}
-                  selected={style.id === activeStyle.id}
-                  onSelect={() => selectStyle(style.id)}
-                />
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <div className="grid lg:grid-cols-2 gap-4">
-        <Card>
-          <CardHeader>
-            <CardTitle>Generated prompt</CardTitle>
           </CardHeader>
-          <CardContent>
-            <pre className="text-xs leading-relaxed whitespace-pre-wrap font-mono bg-muted/30 rounded-md p-4 max-h-[520px] overflow-y-auto border border-border">
-              {typed}<span className="animate-pulse">▌</span>
+          <CardContent className="p-3">
+            <pre className="max-h-[420px] overflow-y-auto whitespace-pre-wrap rounded-md border border-border bg-muted/30 p-4 font-mono text-xs leading-relaxed">
+              {typed || prompt}
+              {typed.length < prompt.length ? <span className="animate-pulse">▌</span> : null}
             </pre>
           </CardContent>
         </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-2 flex-wrap">
-            <CardTitle>Live preview</CardTitle>
-            <div className="flex items-center gap-2 flex-wrap">
-              <div
-                className="inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5"
-                role="group"
-                aria-label="Preview viewport"
-              >
-                <Button
-                  type="button"
-                  size="xs"
-                  aria-pressed={previewViewport === "desktop"}
-                  variant={previewViewport === "desktop" ? "default" : "ghost"}
-                  onClick={() => setPreviewViewport("desktop")}
-                >
-                  <Monitor className="h-3 w-3 mr-1" />
-                  Desktop
-                </Button>
-                <Button
-                  type="button"
-                  size="xs"
-                  aria-pressed={previewViewport === "mobile"}
-                  variant={previewViewport === "mobile" ? "default" : "ghost"}
-                  onClick={() => setPreviewViewport("mobile")}
-                >
-                  <Smartphone className="h-3 w-3 mr-1" />
-                  Mobile (375px)
-                </Button>
-              </div>
-              <Button size="sm" variant="outline" onClick={simulateBuild} disabled={building}>
-                {building ? <><Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" /> Building</> : <><Sparkles className="h-3.5 w-3.5 mr-2" /> Build site</>}
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div
-              className={`rounded-lg overflow-hidden border border-border h-[520px] transition-colors duration-200 ${
-                previewViewport === "mobile" ? "flex justify-center bg-muted/40 p-3" : ""
-              }`}
-              style={previewViewport === "desktop" ? { backgroundColor: activeStyle.tokens.bg } : undefined}
-            >
-              <div
-                className={
-                  previewViewport === "mobile"
-                    ? "w-[375px] max-w-full h-full rounded-[22px] overflow-hidden border-2 border-foreground/20 shadow-md"
-                    : "w-full h-full"
-                }
-                style={{ backgroundColor: activeStyle.tokens.bg }}
-              >
-                <iframe
-                  key={`${selected.id}-${activeStyle.id}-${activeArchetype.id}`}
-                  title="Preview"
-                  srcDoc={previewHtml}
-                  className="w-full h-full border-0"
-                  style={{ backgroundColor: activeStyle.tokens.bg }}
-                />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      ) : null}
     </PhaseShell>
   );
 }
