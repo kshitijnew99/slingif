@@ -155,6 +155,26 @@ export async function processDodoWebhookEvent(
 
     case "subscription.updated": {
       const incomingStatus = readString(data, "status") as BillingStatus | null;
+      const hadPaidAccess =
+        existing !== null &&
+        (existing.status === "active" ||
+          existing.status === "trialing" ||
+          existing.status === "past_due" ||
+          existing.status === "on_hold");
+      const sameSub = !subId || !existing?.dodoSubscriptionId || existing.dodoSubscriptionId === subId;
+      if ((incomingStatus === "past_due" || incomingStatus === "on_hold") && (!hadPaidAccess || !sameSub)) {
+        if (hadPaidAccess && !sameSub) {
+          return { duplicate: false, handled: false, eventType };
+        }
+        next = {
+          ...base,
+          plan: "free",
+          status: "failed",
+          pastDueEndsAt: null,
+          cancelAtPeriodEnd: false,
+        };
+        break;
+      }
       next = {
         ...base,
         status: incomingStatus ?? base.status,
@@ -174,20 +194,53 @@ export async function processDodoWebhookEvent(
     case "payment.failed":
     case "subscription.past_due":
     case "subscription.on_hold":
-    case "dunning.started":
+    case "dunning.started": {
+      const hadPaidAccess =
+        existing !== null &&
+        (existing.status === "active" ||
+          existing.status === "trialing" ||
+          existing.status === "past_due" ||
+          existing.status === "on_hold");
+      const sameSub = !subId || !existing?.dodoSubscriptionId || existing.dodoSubscriptionId === subId;
+      if (!hadPaidAccess || !sameSub) {
+        if (hadPaidAccess && !sameSub) {
+          // A separate failed checkout attempt must not downgrade an existing active subscription.
+          return { duplicate: false, handled: false, eventType };
+        }
+        next = {
+          ...base,
+          plan: "free",
+          status: "failed",
+          pastDueEndsAt: null,
+          cancelAtPeriodEnd: false,
+        };
+        break;
+      }
       next = {
         ...base,
         status: eventType === "subscription.on_hold" ? "on_hold" : "past_due",
         pastDueEndsAt: pastDueEndsAt ?? existing?.pastDueEndsAt ?? new Date(Date.parse(eventAt) + 7 * 24 * 60 * 60 * 1000).toISOString(),
       };
       break;
+    }
 
-    case "subscription.failed":
+    case "subscription.failed": {
+      const hadOtherActive =
+        existing !== null &&
+        (existing.status === "active" || existing.status === "trialing") &&
+        Boolean(subId && existing.dodoSubscriptionId && existing.dodoSubscriptionId !== subId);
+      if (hadOtherActive) {
+        return { duplicate: false, handled: false, eventType };
+      }
       next = {
         ...base,
+        plan: "free",
         status: "failed",
+        pastDueEndsAt: null,
+        cancelAtPeriodEnd: false,
       };
       break;
+    }
 
     case "subscription.cancelled":
       next = {

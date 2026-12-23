@@ -1,6 +1,79 @@
+/* ── Slingif Workspace Design & Motion Tokens (transitions.dev + emil-design-eng) ── */
 .app-workspace {
   height: calc(100dvh / var(--app-zoom, 1));
   font-family: var(--font-jakarta-local), var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Shared motion scale */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+  /* transitions.dev: Number pop-in */
+  --digit-dur: 600ms;
+  --digit-exit-dur: 155ms;
+  --digit-enter-delay: 50ms;
+  --digit-stagger: 40ms;
+  --digit-distance: 0.52em;
+  --digit-exit-distance: 0.52em;
+  --digit-blur: max(0.067em, 0.171em - 2.1px);
+  --digit-lift: 0.125em;
+  --digit-start-scale: 0.7;
+  --digit-peak: 1.03;
+
+  /* transitions.dev: Text states swap */
+  --text-swap-dur: 150ms;
+  --text-swap-translate-y: 4px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
+
+  /* transitions.dev: Success check */
+  --check-opacity-dur: 500ms;
+  --check-rotate-dur: 500ms;
+  --check-rotate-from: 80deg;
+  --check-bob-dur: 500ms;
+  --check-y-amount: 8px;
+  --check-blur-dur: 500ms;
+  --check-blur-from: 6px;
+  --check-path-dur: 500ms;
+  --check-path-delay: 80ms;
+  --check-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-opacity: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-rotate: cubic-bezier(0.22, 1, 0.36, 1);
+  --check-ease-bob: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --check-ease-path: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* transitions.dev: Skeleton loader and reveal */
+  --pulse-dur: 1000ms;
+  --pulse-count: infinite;
+  --pulse-min: 0.5;
+  --reveal-dur: 400ms;
+  --reveal-blur: 2px;
+  --reveal-ease: ease-in-out;
+
+  /* transitions.dev: Toast open / close */
+  --toast-open: 350ms;
+  --toast-close: 250ms;
+  --toast-distance: 16px;
+  --toast-blur: 2px;
+  --toast-scale: 0.97;
+  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layered surface shadows (better-ui) */
+  --dash-shadow-card:
+    0 1px 2px rgba(10, 46, 92, 0.04),
+    0 6px 18px rgba(10, 46, 92, 0.035);
+  --dash-shadow-card-hover:
+    0 2px 6px rgba(10, 46, 92, 0.06),
+    0 10px 26px rgba(10, 46, 92, 0.06);
+  --dash-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .app-workspace h1,
@@ -14,6 +87,525 @@
 }
 
 .app-workspace .app-nav-label {
-  font-size: 15px;
+  font-size: 0.9375rem;
   letter-spacing: -0.02em;
+}
+
+/* Visible focus rings for keyboard navigation (better-accessibility WCAG 2.4.7 / 1.4.11) */
+.app-workspace :is(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Surface & control primitives (better-ui + emil-design-eng) */
+.dash-card {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: 20px;
+  box-shadow: var(--dash-shadow-card);
+  transition: box-shadow var(--duration-fast) var(--ease-smooth-out),
+    border-color var(--duration-fast) var(--ease-smooth-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dash-card-interactive:hover {
+    border-color: var(--line-cool);
+    box-shadow: var(--dash-shadow-card-hover);
+  }
+}
+
+.dash-btn {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-quick) var(--ease-smooth-out),
+    background-color var(--duration-quick) var(--ease-out),
+    border-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out),
+    opacity var(--duration-quick) var(--ease-out);
+}
+
+.dash-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.dash-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(7, 111, 248, 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dash-btn-primary:not(:disabled):hover {
+    background: var(--color-primary-600);
+  }
+}
+
+.dash-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line-cool);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dash-btn-secondary:not(:disabled):hover {
+    background: var(--cream);
+  }
+}
+
+.dash-input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line-cool);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 0.55rem 0.8rem;
+  transition: border-color var(--duration-quick) var(--ease-out),
+    box-shadow var(--duration-quick) var(--ease-out);
+}
+
+@media (min-width: 640px) {
+  .dash-input {
+    font-size: 0.875rem;
+  }
+}
+
+.dash-input:focus-visible {
+  border-color: var(--blue);
+  outline: 2px solid color-mix(in srgb, var(--blue) 28%, transparent);
+  outline-offset: 1px;
+}
+
+.dash-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+/* Gentle entrance for page content (respects reduced motion) */
+.dash-enter {
+  animation: dash-page-enter 280ms var(--ease-smooth-out) both;
+}
+
+@keyframes dash-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated capacity bar (GPU scaleX only) */
+.dash-capacity-track {
+  position: relative;
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--cream);
+}
+
+.dash-capacity-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  transform-origin: left center;
+  transition: transform 600ms var(--ease-smooth-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+/* Animated progress ring (SVG stroke-dashoffset) */
+.dash-ring-progress {
+  transition: stroke-dashoffset 650ms var(--ease-smooth-out),
+    stroke var(--duration-fast) var(--ease-out);
+}
+
+/* ── transitions.dev Recipe 1: Number pop-in (02-number-pop-in.md) ── */
+.t-digit-group { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.t-digit-slot { position: relative; display: inline-block; }
+.t-digit-old { position: absolute; inset: 0; text-align: center; pointer-events: none; }
+.t-digit { display: inline-block; will-change: transform, opacity, filter; }
+.t-digit-group.is-animating .t-digit {
+  animation: t-digit-in var(--digit-dur) linear both;
+  animation-delay: calc(var(--digit-stagger) * var(--digit-i, 0) + var(--digit-enter-delay));
+}
+.t-digit-group.is-animating .t-digit-old {
+  animation: t-digit-out var(--digit-exit-dur) linear both;
+  animation-delay: calc(var(--digit-stagger) * var(--digit-i, 0));
+}
+.t-digit-group.is-animating [data-stagger="1"] { --digit-i: 1; }
+.t-digit-group.is-animating [data-stagger="2"] { --digit-i: 2; }
+.t-digit-group.is-animating .t-digit[data-same] { animation: none; }
+
+@keyframes t-digit-in {
+  0% { transform: translateY(calc(var(--digit-distance) * 1 + var(--digit-lift) * 0)) scale(var(--digit-start-scale)); opacity: 0; filter: blur(calc(var(--digit-blur) * 1)); }
+  15% { transform: translateY(calc(var(--digit-distance) * 0.475 + var(--digit-lift) * 0.972)) scale(var(--digit-start-scale)); opacity: 0.525; filter: blur(calc(var(--digit-blur) * 1)); }
+  30% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.033)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.033)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.6)); }
+  45% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.238)) scale(calc(1 + (var(--digit-peak) - 1) * 0.87)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.15)); }
+  65% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.05)) scale(calc(1 + (var(--digit-peak) - 1) * -0.185)); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+}
+
+@keyframes t-digit-out {
+  0% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  50% { transform: translateY(calc(var(--digit-exit-distance) * -0.5)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.5)); opacity: 0.833; filter: blur(calc(var(--digit-blur) * 0.5)); }
+  100% { transform: translateY(calc(var(--digit-exit-distance) * -1)) scale(var(--digit-start-scale)); opacity: 0; filter: blur(calc(var(--digit-blur) * 1)); }
+}
+
+/* ── transitions.dev Recipe 2: Text states swap (04-text-states-swap.md) ── */
+.t-text-swap {
+  display: inline-block;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter var(--text-swap-dur) var(--text-swap-ease),
+    opacity var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, filter, opacity;
+}
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+.t-text-swap.is-enter-start {
+  transform: translateY(var(--text-swap-translate-y));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+  transition: none;
+}
+
+/* ── transitions.dev Recipe 3: Success check (10-success-check.md) ── */
+.t-success-check {
+  display: inline-block;
+  transform-origin: center;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+.t-success-check svg { display: block; overflow: visible; }
+.t-success-check svg path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+.t-success-check[data-state="in"] {
+  animation:
+    t-check-fade var(--check-opacity-dur) var(--check-ease-opacity) forwards,
+    t-check-rotate var(--check-rotate-dur) var(--check-ease-rotate) forwards,
+    t-check-blur var(--check-blur-dur) var(--check-ease-out) forwards,
+    t-check-bob var(--check-bob-dur) var(--check-ease-bob) forwards;
+}
+.t-success-check[data-state="in"] svg path {
+  animation: t-check-draw var(--check-path-dur) var(--check-ease-path) var(--check-path-delay, 0ms) forwards;
+}
+@keyframes t-check-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t-check-rotate {
+  from { transform: rotate(var(--check-rotate-from)); }
+  to { transform: rotate(0deg); }
+}
+@keyframes t-check-blur {
+  from { filter: blur(var(--check-blur-from)); }
+  to { filter: blur(0); }
+}
+@keyframes t-check-bob {
+  from { translate: 0 var(--check-y-amount); }
+  to { translate: 0 0; }
+}
+@keyframes t-check-draw { to { stroke-dashoffset: 0; } }
+
+/* ── transitions.dev Recipe 4: Skeleton loader and reveal (14-skeleton-reveal.md) ── */
+.t-skel { position: relative; }
+.t-skel-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 1;
+  filter: blur(0);
+  pointer-events: none;
+  transition:
+    opacity var(--reveal-dur) var(--reveal-ease),
+    filter var(--reveal-dur) var(--reveal-ease);
+}
+.t-skel-content {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  filter: blur(var(--reveal-blur));
+  transition:
+    opacity var(--reveal-dur) var(--reveal-ease),
+    filter var(--reveal-dur) var(--reveal-ease);
+}
+.t-skel.is-revealed .t-skel-skeleton {
+  opacity: 0;
+  filter: blur(var(--reveal-blur));
+}
+.t-skel.is-revealed .t-skel-content {
+  opacity: 1;
+  filter: blur(0);
+}
+.t-skel.is-resetting .t-skel-skeleton,
+.t-skel.is-resetting .t-skel-content {
+  transition: none !important;
+}
+.t-skel-skeleton.is-pulsing > * {
+  animation: t-skel-pulse var(--pulse-dur) ease-in-out var(--pulse-count);
+}
+@keyframes t-skel-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: var(--pulse-min); }
+}
+
+/* ── transitions.dev Recipe 5: Toast open / close (22-toast.md) ── */
+.t-toast {
+  opacity: 0;
+  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+  filter: blur(var(--toast-blur));
+  will-change: transform, opacity, filter;
+  transition:
+    opacity var(--toast-close) var(--toast-ease),
+    transform var(--toast-close) var(--toast-ease),
+    filter var(--toast-close) var(--toast-ease);
+}
+.t-toast.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition:
+    opacity var(--toast-open) var(--toast-ease),
+    transform var(--toast-open) var(--toast-ease),
+    filter var(--toast-open) var(--toast-ease);
+}
+
+/* Apply transitions.dev toast feel to Sonner inside workspace */
+[data-sonner-toast].cn-toast {
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(10, 46, 92, 0.14), 0 2px 6px rgba(10, 46, 92, 0.06) !important;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 350ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ── Collapsible Workspace Sidebar (.sb-*) ── */
+.sb-aside {
+  width: 256px;
+  transition: width var(--duration-fast) var(--ease-smooth-out);
+}
+
+.sb-aside[data-collapsed="true"] {
+  width: 68px;
+}
+
+.sb-hide-collapsed {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 180ms var(--ease-smooth-out),
+    visibility 0s linear 0s;
+}
+
+.sb-aside[data-collapsed="true"] .sb-hide-collapsed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 120ms var(--ease-smooth-out),
+    visibility 0s linear 120ms;
+}
+
+.sb-popover {
+  transform-origin: top left;
+  transform: scale(0.97);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    transform 140ms var(--ease-smooth-out),
+    opacity 140ms var(--ease-smooth-out),
+    visibility 0s linear 140ms;
+}
+
+.sb-popover[data-open="true"] {
+  transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 220ms var(--ease-smooth-out),
+    opacity 220ms var(--ease-smooth-out),
+    visibility 0s linear 0s;
+}
+
+/* transitions.dev Recipe 21: Accordion expand via grid-template-rows */
+.sb-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-smooth-out);
+}
+
+.sb-acc-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.sb-acc-inner {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms var(--ease-smooth-out),
+    visibility 0s linear 220ms;
+}
+
+.sb-acc-panel[data-open="true"] .sb-acc-inner {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 180ms var(--ease-smooth-out),
+    visibility 0s linear 0s;
+}
+
+.sb-acc-chevron {
+  display: inline-flex;
+  transform: scaleY(1);
+  transform-origin: center;
+  transition: transform 220ms var(--ease-smooth-out);
+}
+
+.sb-acc-chevron path {
+  vector-effect: non-scaling-stroke;
+}
+
+.sb-acc-chevron[data-open="true"] {
+  transform: scaleY(-1);
+}
+
+/* Collapsed icon-mode tooltip (z-50 dark --ink pill) */
+.sb-tooltip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  z-index: 50;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow:
+    0 6px 18px rgba(10, 46, 92, 0.18),
+    0 1px 3px rgba(10, 46, 92, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(-4px) scale(0.97);
+  transform-origin: left center;
+  transition:
+    opacity 80ms var(--ease-out),
+    transform 80ms var(--ease-out),
+    visibility 0s linear 80ms;
+}
+
+.sb-aside[data-collapsed="true"] :is(a, button):focus-visible .sb-tooltip,
+.sb-aside[data-collapsed="true"] :is(a, button):focus-visible + .sb-tooltip,
+.sb-aside[data-collapsed="true"] .sb-tooltip[data-show="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0) scale(1);
+  transition:
+    opacity 140ms var(--ease-smooth-out) 60ms,
+    transform 140ms var(--ease-smooth-out) 60ms,
+    visibility 0s linear 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sb-aside[data-collapsed="true"] :is(a, button):hover .sb-tooltip,
+  .sb-aside[data-collapsed="true"] :is(a, button):hover + .sb-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0) scale(1);
+    transition:
+      opacity 140ms var(--ease-smooth-out) 60ms,
+      transform 140ms var(--ease-smooth-out) 60ms,
+      visibility 0s linear 0s;
+  }
+}
+
+/* ── Reduced motion guards (mandatory for every recipe) ── */
+@media (prefers-reduced-motion: reduce) {
+  .dash-enter { animation: none !important; }
+  .dash-btn,
+  .dash-card,
+  .dash-capacity-fill,
+  .dash-ring-progress,
+  .t-text-swap,
+  .t-skel-skeleton,
+  .t-skel-content,
+  .t-toast,
+  .sb-aside,
+  .sb-hide-collapsed,
+  .sb-popover,
+  .sb-acc-panel,
+  .sb-acc-inner,
+  .sb-acc-chevron,
+  .sb-tooltip,
+  .sb-modal-backdrop,
+  .sb-modal {
+    transition: none !important;
+    animation: none !important;
+  }
+  .t-digit-group .t-digit { animation: none !important; }
+  .t-digit-group .t-digit-old { display: none; }
+  .t-success-check { animation: none !important; opacity: 1; }
+  .t-success-check svg path { animation: none !important; stroke-dashoffset: 0 !important; }
+  .t-skel-skeleton.is-pulsing > * { animation: none !important; }
+}
+
+/* Settings popup modal (centered scale enter, Meta Muse AI two-pane pattern) */
+.sb-modal-backdrop {
+  animation: sb-fade-in 180ms var(--ease-smooth-out) both;
+}
+
+.sb-modal {
+  transform-origin: center;
+  animation: sb-modal-in 220ms var(--ease-smooth-out) both;
+}
+
+@keyframes sb-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sb-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }

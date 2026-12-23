@@ -106,6 +106,33 @@ assert.equal(freeEnt.isPro, false);
 assert.equal(freeEnt.isStudio, false);
 assert.equal(freeEnt.limits.liveScrapeRunsPerMonth, 0);
 
+// First-time checkout failure MUST NOT grant grace-period Pro access
+await processDodoWebhookEvent("evt_first_fail", {
+  type: "payment.failed",
+  timestamp: new Date().toISOString(),
+  data: {
+    subscription_id: "sub_failed_new",
+    customer_id: "cus_failed_new",
+    metadata: { userId: "user_never_paid", workspaceId: "user_never_paid", plan: "pro", interval: "month" },
+  },
+}, store);
+const neverPaidAfterFail = computeEntitlements(records.get("user_never_paid"));
+assert.equal(neverPaidAfterFail.plan, "free", "First-payment failure must stay on free");
+assert.equal(neverPaidAfterFail.isPro, false, "First-payment failure must not grant Pro");
+assert.equal(neverPaidAfterFail.inGracePeriod, false, "First-payment failure must not start grace period");
+assert.equal(records.get("user_never_paid").status, "failed", "DB record should store failed status");
+assert.equal(neverPaidAfterFail.status, "free", "Never-paid user entitlement stays free");
+
+await processDodoWebhookEvent("evt_first_on_hold", {
+  type: "subscription.on_hold",
+  timestamp: new Date().toISOString(),
+  data: {
+    subscription_id: "sub_failed_new",
+    metadata: { userId: "user_never_paid", plan: "pro", interval: "month" },
+  },
+}, store);
+assert.equal(computeEntitlements(records.get("user_never_paid")).isPro, false, "on_hold without prior active sub must stay free");
+
 // Checkout -> webhook subscription.active (Pro monthly)
 const futurePeriod = new Date(Date.now() + 30 * 86400_000).toISOString();
 const r1 = await processDodoWebhookEvent("evt_1", {

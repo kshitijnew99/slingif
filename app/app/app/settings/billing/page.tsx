@@ -3,9 +3,22 @@
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { AlertTriangle, ArrowUpRight, CheckCircle2, CreditCard, Loader2 } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  Loader2,
+  XCircle,
+} from "lucide-react";
 import { toast } from "sonner";
 import { PageHead } from "@/components/dashboard/PageHead";
+import { usePipeline } from "@/components/dashboard/pipeline-context";
+import { AnimatedNumber, CapacityBar, SuccessCheck, TextStateSwap } from "@/components/dashboard/motion";
+import { BillingSkeleton } from "@/components/dashboard/skeletons";
 import type { Entitlements } from "@/lib/entitlements";
 import {
   ANNUAL_BADGE,
@@ -27,16 +40,18 @@ function formatDate(iso: string | null): string {
   if (!iso) return "—";
   const ms = Date.parse(iso);
   if (!Number.isFinite(ms)) return "—";
-  return new Date(ms).toLocaleDateString("en-US", {
+  return new Intl.DateTimeFormat(undefined, {
     year: "numeric",
     month: "long",
     day: "numeric",
-  });
+  }).format(new Date(ms));
 }
 
 function BillingSettingsInner() {
   const params = useSearchParams();
+  const pipe = usePipeline();
   const checkoutState = params.get("checkout");
+  const checkoutStatus = params.get("status");
   const [data, setData] = useState<StatusResponse | null>(null);
   const [interval, setInterval] = useState<BillingInterval>("month");
   const [busy, setBusy] = useState<string | null>(null);
@@ -82,7 +97,7 @@ function BillingSettingsInner() {
   }
 
   async function cancelSubscription() {
-    if (!window.confirm("Cancel your subscription at the end of the current billing period?")) return;
+    if (!window.confirm("Cancel your subscription at the end of the current billing period? You keep paid access until then.")) return;
     setBusy("cancel");
     try {
       const res = await fetch("/api/billing/cancel", { method: "POST" });
@@ -129,29 +144,47 @@ function BillingSettingsInner() {
     }
   }
 
-  if (!data) {
-    return (
-      <div>
-        <PageHead title="Billing" subtitle="Subscription plan, renewals, invoices, and payment method." />
-        <p className="text-sm text-[var(--muted-ink)]">Loading billing details…</p>
-      </div>
-    );
-  }
+  if (!data) return <BillingSkeleton />;
 
   const ent = data.entitlements;
   const currentPlan = PLAN_BY_ID[ent.plan];
   const periodLabel = ent.currentPeriodEnd ? formatDate(ent.currentPeriodEnd) : "—";
+  const statusTone =
+    ent.status === "active" || ent.status === "trialing"
+      ? "bg-[var(--success-bg)] text-[var(--success-fg)]"
+      : ent.status === "past_due" || ent.status === "on_hold" || ent.status === "disputed"
+        ? "bg-[var(--warn-bg)] text-[var(--warn-fg)]"
+        : ent.status === "failed" || ent.status === "refunded"
+          ? "bg-[#fef2f2] text-[#991b1b]"
+          : "bg-[var(--pale)] text-[var(--blue)]";
 
   return (
     <div className="space-y-5">
       <PageHead
+        eyebrow="Account · Subscription"
         title="Billing"
-        subtitle="Manage your Slingif subscription, renewals, invoices, and payment method via Dodo Payments."
+        subtitle="Manage your Slingif plan, usage capacity, renewals, invoices, and payment method via Dodo Payments."
+        action={
+          <Link href="/app/settings" className="dash-btn dash-btn-secondary">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Settings
+          </Link>
+        }
       />
 
-      {checkoutState === "return" ? (
-        <div className="flex items-start gap-3 rounded-[16px] border border-[#bfdbfe] bg-[#eff6ff] p-4 text-sm text-[#1e3a8a]">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+      {checkoutState === "return" && checkoutStatus === "failed" ? (
+        <div role="alert" className="flex items-start gap-3 rounded-[16px] border border-[#fecaca] bg-[#fef2f2] p-4 text-sm text-[#991b1b]">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <div>
+            <div className="font-semibold">Payment failed</div>
+            <p className="mt-0.5">
+              Your checkout payment did not go through, so your plan was not upgraded. Try again with a different payment method.
+            </p>
+          </div>
+        </div>
+      ) : checkoutState === "return" ? (
+        <div role="status" className="flex items-start gap-3 rounded-[16px] border border-[#bfdbfe] bg-[#eff6ff] p-4 text-sm text-[#1e3a8a]">
+          <SuccessCheck show className="mt-0.5 h-5 w-5 shrink-0 text-[#1d4ed8]" />
           <div>
             <div className="font-semibold">Checkout submitted</div>
             <p className="mt-0.5">
@@ -162,15 +195,15 @@ function BillingSettingsInner() {
       ) : null}
 
       {checkoutState === "cancelled" ? (
-        <div className="rounded-[16px] border border-[var(--line)] bg-white p-4 text-sm text-[var(--body)]">
+        <div role="status" className="dash-card p-4 text-sm text-[var(--body)]">
           Checkout was cancelled. No charges were made and your current plan has not changed.
         </div>
       ) : null}
 
       {ent.billingWarning ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#fcd34d] bg-[#fffbeb] p-4 text-sm text-[#92400e]">
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#fcd34d] bg-[#fffbeb] p-4 text-sm text-[#92400e]">
           <div className="flex items-start gap-2.5">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <div>
               <div className="font-semibold">{ent.inGracePeriod ? "Grace period active" : "Billing attention needed"}</div>
               <p className="mt-0.5">{ent.billingWarning}</p>
@@ -181,7 +214,7 @@ function BillingSettingsInner() {
               type="button"
               disabled={busy === "portal"}
               onClick={() => void openPortal()}
-              className="rounded-full bg-[#92400e] px-4 py-2 text-xs font-semibold text-white"
+              className="dash-btn rounded-full bg-[#92400e] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-60"
             >
               Update payment method
             </button>
@@ -189,40 +222,47 @@ function BillingSettingsInner() {
         </div>
       ) : null}
 
-      <section className="rounded-[18px] border border-[var(--line)] bg-white p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--muted-ink)]">Current plan</div>
-            <div className="mt-1 flex items-center gap-2.5">
-              <h2 className="font-display text-2xl text-[var(--ink)]">{currentPlan.name}</h2>
-              <span className="rounded-full bg-[var(--pale)] px-2.5 py-0.5 text-xs font-semibold capitalize text-[var(--blue)]">
-                {ent.status.replace("_", " ")}
-              </span>
+      {/* Current plan summary + capacity bars */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <section className="dash-card flex flex-col justify-between gap-4 p-5 lg:col-span-2">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--muted-ink)]">Current plan</div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
+                <h2 className="font-display text-3xl leading-none text-[var(--ink)]">{currentPlan.name}</h2>
+                <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${statusTone}`}>
+                  {ent.status === "active" || ent.status === "trialing" ? (
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : ent.status === "failed" || ent.status === "refunded" ? (
+                    <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {ent.status.replace("_", " ")}
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-[var(--body)]">
+                {ent.plan === "free"
+                  ? "Seeded Bandra demo mode. Upgrade to unlock live city searches and higher limits."
+                  : ent.cancelAtPeriodEnd && ent.currentPeriodEnd
+                    ? `Cancels at period end. Paid access continues until ${periodLabel}.`
+                    : ent.currentPeriodEnd
+                      ? `Next renewal date: ${periodLabel} (${ent.billingInterval === "year" ? "Annual" : "Monthly"}).`
+                      : "Active subscription."}
+              </p>
             </div>
-            <p className="mt-1 text-sm text-[var(--body)]">
-              {ent.plan === "free"
-                ? "Seeded Bandra demo mode. Upgrade to unlock live city searches and higher limits."
-                : ent.cancelAtPeriodEnd && ent.currentPeriodEnd
-                  ? `Cancels at period end. Paid access continues until ${periodLabel}.`
-                  : ent.currentPeriodEnd
-                    ? `Next renewal date: ${periodLabel} (${ent.billingInterval === "year" ? "Annual" : "Monthly"}).`
-                    : "Active subscription."}
-            </p>
-            <p className="mt-2 text-xs text-[var(--muted-ink)]">
-              Live searches this month: <strong>{data.usage.monthlyRuns}</strong> / {data.usage.maxMonthlyRuns} · Saved lead limit: <strong>{ent.limits.maxSavedLeads}</strong>
-            </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 border-t border-[var(--line)] pt-4">
             {ent.hasPortalAccess ? (
               <button
                 type="button"
                 disabled={busy === "portal"}
                 onClick={() => void openPortal()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--cream)] disabled:opacity-60"
+                className="dash-btn dash-btn-secondary disabled:opacity-60"
               >
-                {busy === "portal" ? <Loader2 className="h-4 w-4 animate-spin" /> : <CreditCard className="h-4 w-4" />}
-                Manage billing &amp; invoices
+                {busy === "portal" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <CreditCard className="h-4 w-4" aria-hidden="true" />}
+                <TextStateSwap text={busy === "portal" ? "Opening portal…" : "Manage billing & invoices"} />
               </button>
             ) : null}
             {data.lastInvoiceUrl ? (
@@ -230,9 +270,10 @@ function BillingSettingsInner() {
                 href={data.lastInvoiceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--line-cool)] bg-white px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--cream)]"
+                className="dash-btn dash-btn-secondary"
               >
-                Latest receipt <ArrowUpRight className="h-4 w-4" />
+                Latest receipt
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : null}
             {ent.plan !== "free" && !ent.cancelAtPeriodEnd ? (
@@ -240,63 +281,123 @@ function BillingSettingsInner() {
                 type="button"
                 disabled={busy === "cancel"}
                 onClick={() => void cancelSubscription()}
-                className="rounded-full border border-[#fecaca] bg-[#fef2f2] px-4 py-2 text-sm font-semibold text-[#991b1b] hover:bg-[#fee2e2] disabled:opacity-60"
+                className="dash-btn rounded-full border border-[#fecaca] bg-[#fef2f2] px-4 py-2 text-sm font-semibold text-[#991b1b] hover:bg-[#fee2e2] disabled:opacity-60"
               >
-                {busy === "cancel" ? "Cancelling…" : "Cancel at period end"}
+                <TextStateSwap text={busy === "cancel" ? "Cancelling…" : "Cancel at period end"} />
               </button>
             ) : null}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="rounded-[18px] border border-[var(--line)] bg-white p-5">
+        <section className="dash-card space-y-4 p-5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-display text-base text-[var(--ink)]">Plan capacity</h2>
+            <span className="text-xs font-semibold tabular-nums text-[var(--blue)]">
+              <AnimatedNumber value={data.usage.monthlyRuns} /> used
+            </span>
+          </div>
+          <CapacityBar
+            label="Live searches (this month)"
+            value={data.usage.monthlyRuns}
+            max={data.usage.maxMonthlyRuns}
+            tone={data.usage.maxMonthlyRuns > 0 && data.usage.monthlyRuns >= data.usage.maxMonthlyRuns ? "danger" : "blue"}
+          />
+          <CapacityBar
+            label="Saved leads"
+            value={pipe.leads.length}
+            max={ent.limits.maxSavedLeads}
+            tone="success"
+          />
+          <CapacityBar
+            label="Saved projects"
+            value={pipe.runs.length}
+            max={ent.limits.maxSavedRuns}
+            tone="blue"
+          />
+        </section>
+      </div>
+
+      {/* Upgrade or switch plan */}
+      <section className="dash-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-lg text-[var(--ink)]">Upgrade or switch plan</h2>
-            <p className="text-xs text-[var(--muted-ink)]">
+            <p className="mt-0.5 text-xs text-[var(--muted-ink)]">
               USD global pricing · INR/UPI available at Dodo checkout. Separate from your own client website price.
             </p>
           </div>
-          <div className="inline-flex items-center gap-1 rounded-full border border-[var(--line-cool)] bg-[#f8fafc] p-1">
+          <div
+            role="group"
+            aria-label="Billing interval"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--line-cool)] bg-[var(--canvas)] p-1"
+          >
             <button
               type="button"
+              aria-pressed={interval === "month"}
               onClick={() => setInterval("month")}
-              className={`rounded-full px-3 py-1 text-xs font-semibold ${interval === "month" ? "bg-[var(--ink)] text-white" : "text-[var(--body)]"}`}
+              className={`dash-btn rounded-full px-3.5 py-1.5 text-xs font-semibold ${interval === "month" ? "bg-[var(--ink)] text-white" : "text-[var(--body)] hover:text-[var(--ink)]"}`}
             >
               Monthly
             </button>
             <button
               type="button"
+              aria-pressed={interval === "year"}
               onClick={() => setInterval("year")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${interval === "year" ? "bg-[var(--ink)] text-white" : "text-[var(--body)]"}`}
+              className={`dash-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${interval === "year" ? "bg-[var(--ink)] text-white" : "text-[var(--body)] hover:text-[var(--ink)]"}`}
             >
-              Yearly <span className="rounded-full bg-[#dcfce7] px-1.5 py-0.5 text-[10px] text-[#166534]">{ANNUAL_BADGE}</span>
+              Yearly
+              <span className="rounded-full bg-[var(--success-bg)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--success-fg)]">
+                {ANNUAL_BADGE}
+              </span>
             </button>
           </div>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
           {PLANS.filter((p) => p.id !== "free").map((plan) => {
             const paidId = plan.id as PaidPlanId;
-            const isCurrent = ent.subscribedPlan === paidId && ent.billingInterval === interval && !ent.cancelAtPeriodEnd;
+            const isCurrent = ent.subscribedPlan === paidId && ent.billingInterval === interval && !ent.cancelAtPeriodEnd && ent.plan === paidId;
             const configured = data.checkoutAvailability[paidId][interval];
-            const price = interval === "year" ? `$${plan.yearlyUsd}/year` : `$${plan.monthlyUsd}/month`;
+            const price = interval === "year" ? `$${plan.yearlyUsd}` : `$${plan.monthlyUsd}`;
+            const periodText = interval === "year" ? "/year" : "/month";
             const key = `${paidId}-${interval}`;
             return (
-              <div key={plan.id} className="flex flex-col rounded-[16px] border border-[var(--line)] p-4">
+              <div
+                key={plan.id}
+                className={`flex flex-col rounded-[16px] border p-5 transition-colors ${
+                  plan.popular
+                    ? "border-[var(--line-cool)] bg-[var(--pale)]/35"
+                    : "border-[var(--line)] bg-white"
+                }`}
+              >
                 <div className="flex items-baseline justify-between gap-2">
-                  <div className="font-display text-lg text-[var(--ink)]">{plan.name}</div>
-                  <div className="font-display text-lg tabular-nums text-[var(--ink)]">{price}</div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display text-lg text-[var(--ink)]">{plan.name}</h3>
+                    {plan.popular ? (
+                      <span className="rounded-full bg-[var(--ink)] px-2 py-0.5 text-[10px] font-semibold text-white">
+                        Popular
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="tabular-nums">
+                    <span className="font-display text-2xl text-[var(--ink)]">
+                      <AnimatedNumber value={price} />
+                    </span>
+                    <span className="text-xs text-[var(--muted-ink)]">{periodText}</span>
+                  </div>
                 </div>
-                <p className="mt-1 text-xs text-[var(--muted-ink)]">{plan.tagline}</p>
-                <ul className="mt-3 flex-1 space-y-1 text-xs text-[var(--body)]">
+                <p className="mt-1.5 text-xs text-[var(--muted-ink)]">{plan.tagline}</p>
+                <ul className="mt-4 flex-1 space-y-2 text-xs text-[var(--body)]">
                   {plan.highlights.map((h) => (
-                    <li key={h}>• {h}</li>
+                    <li key={h} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--success-fg)]" strokeWidth={2.5} aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
                   ))}
                 </ul>
-                <div className="mt-4">
+                <div className="mt-5">
                   {isCurrent ? (
-                    <span className="inline-flex w-full items-center justify-center rounded-full bg-[var(--cream)] px-4 py-2 text-xs font-semibold text-[var(--muted-ink)]">
+                    <span className="inline-flex w-full items-center justify-center rounded-full bg-[var(--cream)] px-4 py-2.5 text-xs font-semibold text-[var(--muted-ink)]">
                       Current plan
                     </span>
                   ) : configured ? (
@@ -304,16 +405,24 @@ function BillingSettingsInner() {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => void startCheckoutOrChange(paidId)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--blue)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-60"
+                      className="dash-btn dash-btn-primary w-full py-2.5 text-xs disabled:opacity-60"
                     >
-                      {busy === key ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-                      {ent.subscribedPlan === "free" ? `Upgrade to ${plan.name}` : `Switch to ${plan.name}`}
+                      {busy === key ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : null}
+                      <TextStateSwap
+                        text={
+                          busy === key
+                            ? "Opening checkout…"
+                            : ent.plan === "free"
+                              ? `Upgrade to ${plan.name}`
+                              : `Switch to ${plan.name}`
+                        }
+                      />
                     </button>
                   ) : (
                     <button
                       type="button"
                       disabled
-                      className="inline-flex w-full cursor-not-allowed items-center justify-center rounded-full border border-[var(--line-cool)] bg-[#f8fafc] px-4 py-2 text-xs font-semibold text-[#64748b]"
+                      className="inline-flex w-full cursor-not-allowed items-center justify-center rounded-full border border-[var(--line-cool)] bg-[var(--canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--muted-ink)]"
                     >
                       Coming soon
                     </button>
@@ -326,13 +435,13 @@ function BillingSettingsInner() {
       </section>
 
       <p className="text-xs text-[var(--muted-ink)]">
-        Payments are processed by Dodo Payments (Merchant of Record). See our{" "}
+        Payments are processed by Dodo Payments (Merchant of Record). Read our{" "}
         <Link href="/refund-policy" className="font-semibold text-[var(--blue)] hover:underline">
           Refund &amp; Cancellation Policy
         </Link>{" "}
-        or{" "}
+        or return to{" "}
         <Link href="/app/settings" className="font-semibold text-[var(--blue)] hover:underline">
-          back to Settings
+          Settings
         </Link>
         .
       </p>
@@ -342,7 +451,7 @@ function BillingSettingsInner() {
 
 export default function BillingSettingsPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-[var(--muted-ink)]">Loading billing…</p>}>
+    <Suspense fallback={<BillingSkeleton />}>
       <BillingSettingsInner />
     </Suspense>
   );
