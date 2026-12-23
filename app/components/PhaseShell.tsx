@@ -57,10 +57,12 @@ export function PhaseShell({
       transition={{ duration: 0.35, ease: "easeOut" }}
       className={embedded ? "pb-6" : "max-w-7xl mx-auto px-4 sm:px-6 pb-32"}
     >
-      <header className="mb-10">
-        <h1 className="font-display text-4xl sm:text-5xl text-foreground leading-[1.1]">{title}</h1>
-        <p className="text-muted-foreground mt-4 text-base max-w-2xl leading-relaxed">{subtitle}</p>
-      </header>
+      {embedded ? null : (
+        <header className="mb-10">
+          <h1 className="font-display text-4xl sm:text-5xl text-foreground leading-[1.1]">{title}</h1>
+          <p className="text-muted-foreground mt-4 text-base max-w-2xl leading-relaxed">{subtitle}</p>
+        </header>
+      )}
       {embedded ? actions : null}
       <div>{children}</div>
       {embedded ? null : actions}
