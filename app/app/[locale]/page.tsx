@@ -7,13 +7,13 @@ import { routing, localizedPath, type Locale } from "@/i18n/routing";
 import { localizedPageMeta } from "@/lib/page-meta";
 import { PublicShell } from "@/components/marketing/PublicChrome";
 import { DashboardPreview } from "@/components/marketing/DashboardPreview";
-import { DragScrollRow } from "@/components/marketing/DragScrollRow";
 import { FeaturesBento } from "@/components/marketing/FeaturesBento";
 import { HeroCloud, SectionCloud } from "@/components/marketing/CloudDecor";
 import { FaqList } from "@/components/marketing/FaqList";
 import { ShieldArt } from "@/components/illustrations/Illustrations";
 import { SamplePlaybooksSection } from "@/components/marketing/SamplePlaybooksSection";
-import { TOOL_PRICING } from "@/lib/pricing";
+import { PricingPlans } from "@/components/marketing/PricingPlans";
+import { getCheckoutAvailability } from "@/lib/pricing";
 import { PLAYBOOKS } from "@/lib/playbooks";
 import { IntlLink } from "@/i18n/navigation";
 import seed from "@/data/leads-seed.json";
@@ -40,7 +40,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   }>;
   const manualBullets = t.raw("compare.manualBullets") as string[];
   const pipelineBullets = t.raw("compare.pipelineBullets") as string[];
-  const pricingGroups = t.raw("pricing.groups") as Array<{ name: string; rows: string[] }>;
+  const checkoutAvailability = getCheckoutAvailability();
 
   const leads = seed.leads as Lead[];
   const audits = seed.audits as Record<string, AuditResult>;
@@ -261,130 +261,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="pricing-section-inner relative z-10 mx-auto max-w-[1150px] px-4 py-16 sm:px-6 lg:py-20">
           <h2 className="pricing-heading">{t("pricing.heading")}</h2>
           <p className="pricing-sub">{t("pricing.sub")}</p>
-          <DragScrollRow className="-mx-4 mt-8 flex flex-nowrap items-stretch gap-3 px-4 pb-2 sm:-mx-6 sm:px-6 md:hidden" aria-label={t("pricing.ariaLabel")}>
-            {TOOL_PRICING.columns.map((c) => {
-              const popular = "popular" in c && c.popular;
-              const colName = t(`pricing.columns.${c.id}.name`);
-              const colPrice = t(`pricing.columns.${c.id}.price`);
-              const colBlurb = t(`pricing.columns.${c.id}.blurb`);
-              return (
-                <div
-                  key={c.id}
-                  className={`flex w-[78vw] max-w-[300px] shrink-0 select-none flex-col rounded-[22px] bg-white p-5 ${
-                    popular
-                      ? "border-2 border-[#3b82f6] shadow-[0_16px_36px_rgba(30,58,95,0.10)]"
-                      : "border border-[#dbe4f0] shadow-[0_8px_24px_rgba(30,58,95,0.05)]"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="text-[15px] font-semibold text-[#111827]">{colName}</div>
-                      <div className="mt-1 text-[28px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-[#111827]">
-                        {colPrice}
-                      </div>
-                    </div>
-                    {popular ? (
-                      <span className="shrink-0 rounded-full bg-[#1e3a5f] px-3 py-1 text-xs font-semibold text-white">
-                        {t("pricing.mostPopular")}
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="mt-2 text-sm leading-snug text-[#6b7280]">{colBlurb}</p>
-                  <div className="mt-4 space-y-3 border-t border-[#e8edf3] pt-4">
-                    {TOOL_PRICING.groups.map((g, gi) => (
-                      <div key={g.name}>
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6b7280]">
-                          {pricingGroups[gi]?.name ?? g.name}
-                        </div>
-                        <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2">
-                          {g.rows.map((r, ri) => {
-                            const included = r[c.id];
-                            return (
-                              <li
-                                key={r.label}
-                                className={`flex items-center gap-2 text-xs ${
-                                  included ? "font-medium text-[#111827]" : "text-[#6b7280]"
-                                }`}
-                              >
-                                <PlanMark included={included} yesLabel={t("pricing.included")} noLabel={t("pricing.notIncluded")} />
-                                <span>{pricingGroups[gi]?.rows[ri] ?? r.label}</span>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-auto pt-5">
-                    {c.id === "free" ? (
-                      <IntlLink
-                        href="/demo"
-                        draggable={false}
-                        className="flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#dbe4f0] bg-white px-4 text-sm font-semibold text-[#1e3a5f] transition"
-                      >
-                        {t("pricing.choose")}
-                      </IntlLink>
-                    ) : (
-                      <Link
-                        href="/signup"
-                        draggable={false}
-                        className={`flex min-h-[44px] w-full items-center justify-center rounded-full px-4 text-sm font-semibold transition ${
-                          popular ? "bg-[#3b82f6] text-white" : "border border-[#dbe4f0] bg-white text-[#1e3a5f]"
-                        }`}
-                      >
-                        {t("pricing.choose")}
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </DragScrollRow>
-          <div className="pricing-card hidden md:block">
-            <div className="pricing-scroll">
-              <div className="pricing-board">
-                <div className="pricing-grid">
-                  <div className="pricing-features-label">{t("pricing.featuresLabel")}</div>
-                  {TOOL_PRICING.columns.map((c) => {
-                    const popular = "popular" in c && c.popular;
-                    return (
-                      <div key={c.id} className={`pricing-plan${popular ? " pricing-plan-pro" : ""}`}>
-                        {popular ? <span className="pricing-badge">{t("pricing.mostPopular")}</span> : null}
-                        <div className="pricing-plan-name">{t(`pricing.columns.${c.id}.name`)}</div>
-                        <div className="pricing-plan-price">{t(`pricing.columns.${c.id}.price`)}</div>
-                        <div className="pricing-plan-blurb">{t(`pricing.columns.${c.id}.blurb`)}</div>
-                      </div>
-                    );
-                  })}
-                  {TOOL_PRICING.groups.map((g, gi) => (
-                    <PricingGroup
-                      key={g.name}
-                      name={pricingGroups[gi]?.name ?? g.name}
-                      rows={g.rows.map((r, ri) => ({ ...r, label: pricingGroups[gi]?.rows[ri] ?? r.label }))}
-                      yesLabel={t("pricing.included")}
-                      noLabel={t("pricing.notIncluded")}
-                    />
-                  ))}
-                  <div className="pricing-choose-cell" />
-                  {TOOL_PRICING.columns.map((c) => {
-                    const popular = "popular" in c && c.popular;
-                    return (
-                      <div key={c.id} className={`pricing-choose-cell${popular ? " pricing-plan-pro" : ""}`}>
-                        {c.id === "free" ? (
-                          <IntlLink href="/demo" className="pricing-choose">
-                            {t("pricing.choose")}
-                          </IntlLink>
-                        ) : (
-                          <Link href="/signup" className={popular ? "pricing-choose pricing-choose-pro" : "pricing-choose"}>
-                            {t("pricing.choose")}
-                          </Link>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+          <div className="mt-8">
+            <PricingPlans checkoutAvailability={checkoutAvailability} showComparison compact />
+          </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+            <Link href="/pricing" className="text-[var(--blue)] hover:underline">
+              Compare plans &amp; billing FAQ →
+            </Link>
+            <Link href="/refund-policy" className="text-[var(--muted-ink)] hover:text-[var(--ink)] hover:underline">
+              Refund &amp; cancellation policy
+            </Link>
           </div>
         </div>
       </section>
@@ -421,55 +307,5 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
     </PublicShell>
-  );
-}
-
-function PlanMark({ included, yesLabel, noLabel }: { included: boolean; yesLabel: string; noLabel: string }) {
-  if (!included) {
-    return (
-      <span className="pricing-cross" aria-label={noLabel}>
-        ×
-      </span>
-    );
-  }
-  return (
-    <span className="pricing-check" aria-label={yesLabel}>
-      ✓
-    </span>
-  );
-}
-
-function PricingGroup({
-  name,
-  rows,
-  yesLabel,
-  noLabel,
-}: {
-  name: string;
-  rows: readonly { label: string; free: boolean; pro: boolean; studio: boolean }[];
-  yesLabel: string;
-  noLabel: string;
-}) {
-  return (
-    <>
-      <div className="pricing-group">{name}</div>
-      <div className="pricing-group pricing-group-plan" />
-      <div className="pricing-group pricing-group-plan pricing-plan-pro" />
-      <div className="pricing-group pricing-group-plan" />
-      {rows.map((r) => (
-        <div key={r.label} className="pricing-feature-row">
-          <div className="pricing-feature-name">{r.label}</div>
-          <div className="pricing-feature-value">
-            <PlanMark included={r.free} yesLabel={yesLabel} noLabel={noLabel} />
-          </div>
-          <div className="pricing-feature-value pricing-plan-pro">
-            <PlanMark included={r.pro} yesLabel={yesLabel} noLabel={noLabel} />
-          </div>
-          <div className="pricing-feature-value">
-            <PlanMark included={r.studio} yesLabel={yesLabel} noLabel={noLabel} />
-          </div>
-        </div>
-      ))}
-    </>
   );
 }

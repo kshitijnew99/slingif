@@ -38,37 +38,63 @@
     "about": {
       "title": "About us",
       "description": "Slingif helps freelancers find local businesses without websites and prepare a demo-first pitch.",
-      "keywords": ["about Slingif", "web design lead finder", "local business lead generation tool"]
+      "keywords": [
+        "about Slingif",
+        "web design lead finder",
+        "local business lead generation tool"
+      ]
     },
     "contact": {
       "title": "Contact us",
       "description": "Contact Slingif about the product, an account, or a question.",
-      "keywords": ["contact Slingif", "Slingif support"]
+      "keywords": [
+        "contact Slingif",
+        "Slingif support"
+      ]
     },
     "demo": {
       "title": "Demo",
       "description": "Walk through the seeded Bandra dentist run.",
-      "keywords": ["Slingif demo", "local business leads demo", "dentists without websites demo"]
+      "keywords": [
+        "Slingif demo",
+        "local business leads demo",
+        "dentists without websites demo"
+      ]
     },
     "tools": {
       "title": "Free tools",
       "description": "Website audit preview, lost-revenue calculator, and WhatsApp pitch generator.",
-      "keywords": ["free website audit tool", "lost revenue calculator", "WhatsApp pitch generator"]
+      "keywords": [
+        "free website audit tool",
+        "lost revenue calculator",
+        "WhatsApp pitch generator"
+      ]
     },
     "websiteAudit": {
       "title": "Website audit",
       "description": "Audit a business website with the same rules as the pipeline.",
-      "keywords": ["website audit tool", "local business website audit", "PageSpeed gap checker"]
+      "keywords": [
+        "website audit tool",
+        "local business website audit",
+        "PageSpeed gap checker"
+      ]
     },
     "calculator": {
       "title": "Lost revenue calculator",
-      "description": "Estimate monthly rupees left on the table from reviews and website presence.",
-      "keywords": ["lost revenue calculator", "missing website revenue estimate"]
+      "description": "Estimate monthly lost revenue from reviews and website presence.",
+      "keywords": [
+        "lost revenue calculator",
+        "missing website revenue estimate"
+      ]
     },
     "pitchGenerator": {
       "title": "Pitch generator",
       "description": "Draft a WhatsApp first message from a business name, rating, reviews, and gap.",
-      "keywords": ["WhatsApp pitch generator", "web design outreach template", "local business pitch"]
+      "keywords": [
+        "WhatsApp pitch generator",
+        "web design outreach template",
+        "local business pitch"
+      ]
     },
     "privacy": {
       "title": "Privacy",
@@ -161,7 +187,7 @@
       "pipelineTitle": "One pipeline",
       "pipelineBullets": [
         "Ranked leads, with the weak or missing site scored first.",
-        "A rupee estimate labelled as a pitch figure.",
+        "A monthly sales estimate labelled as a pitch figure.",
         "A demo-first WhatsApp pitch in Hinglish or English."
       ]
     },
@@ -224,7 +250,7 @@
     },
     "pricing": {
       "heading": "Start with the free demo run.",
-      "sub": "These prices are for the Slingif tool itself. They are separate from the ₹15,000 website offer a freelancer makes to a local business.",
+      "sub": "These prices are for the Slingif tool itself. They are separate from the one-time website offer you set for a local business.",
       "featuresLabel": "Features",
       "mostPopular": "Most Popular",
       "choose": "Choose →",
@@ -232,18 +258,41 @@
       "notIncluded": "Not included",
       "ariaLabel": "Pricing plans",
       "columns": {
-        "free": { "name": "Free demo run", "price": "Free", "blurb": "Seeded Bandra run, no keys required." },
-        "pro": { "name": "Pro", "price": "Coming soon", "blurb": "Your own niche and city." },
-        "studio": { "name": "Studio", "price": "Coming soon", "blurb": "For a small studio. Details later." }
+        "free": {
+          "name": "Free demo run",
+          "price": "$0",
+          "blurb": "Seeded Bandra run, no keys required."
+        },
+        "pro": {
+          "name": "Pro",
+          "price": "$19/mo",
+          "blurb": "Your own niche and city."
+        },
+        "studio": {
+          "name": "Studio",
+          "price": "$39/mo",
+          "blurb": "For a small studio. Details later."
+        }
       },
       "groups": [
         {
           "name": "Features",
-          "rows": ["Scraping", "Auditing", "Ranking", "Building", "Outreach"]
+          "rows": [
+            "Scraping",
+            "Auditing",
+            "Ranking",
+            "Building",
+            "Outreach"
+          ]
         },
         {
           "name": "Platform",
-          "rows": ["AEO", "GEO", "SEO", "Launch video"]
+          "rows": [
+            "AEO",
+            "GEO",
+            "SEO",
+            "Launch video"
+          ]
         }
       ]
     },
@@ -307,7 +356,11 @@
     "heroSub": "Weak or missing sites rise first.",
     "windowTitle": "Ranked leads",
     "noSite": "No site",
-    "places": ["Linking Road", "Pali Hill", "SV Road"],
+    "places": [
+      "Linking Road",
+      "Pali Hill",
+      "SV Road"
+    ],
     "statLead": "Sample run",
     "statUnit": "leads",
     "statLabel": "Bandra dentists in the demo set, scored before any pitch.",
@@ -325,7 +378,16 @@
     "auditNote": "Sales estimate, not measured revenue.",
     "nichesBold": "Local niches.",
     "nichesSub": "The same search, from salons to clinics.",
-    "niches": ["Salon", "Clinic", "Spa", "Gym", "Restaurant", "Cafe", "Lawyer", "Doctor"]
+    "niches": [
+      "Salon",
+      "Clinic",
+      "Spa",
+      "Gym",
+      "Restaurant",
+      "Cafe",
+      "Lawyer",
+      "Doctor"
+    ]
   },
   "preview": {
     "navAria": "Preview sections",
@@ -384,11 +446,11 @@
     "yes": "Yes",
     "noSiteAtAll": "No site at all",
     "avgPageSpeed": "Avg PageSpeed",
-    "estLostPerMo": "Est. ₹ lost / month",
+    "estLostPerMo": "Est. lost / month (sample)",
     "rankPrefix": "Rank ·",
     "perMo": "/mo",
     "allRanked": "All ranked",
-    "lostPerMo": "Est. ₹ lost / mo",
+    "lostPerMo": "Est. lost / mo",
     "select": "Select",
     "selected": "Selected",
     "none": "None",
@@ -404,15 +466,24 @@
   "samplePlaybooks": {
     "sampleKicker": "Sample result · demo data",
     "reviewsLabel": "reviews",
-    "estPrefix": "Estimated ₹",
+    "estPrefix": "Sample estimate",
     "estSuffix": "/ month",
     "draftTitle": "WhatsApp draft",
     "draftBadge": "Hinglish",
     "builtFor": "Built for",
     "audience": [
-      { "title": "Freelance web designer", "body": "One person finding the next local client between projects." },
-      { "title": "Small studio", "body": "A short list, ranked, so the team builds for the strongest gap first." },
-      { "title": "First website offer", "body": "A demo and a draft, before any price is discussed on WhatsApp." }
+      {
+        "title": "Freelance web designer",
+        "body": "One person finding the next local client between projects."
+      },
+      {
+        "title": "Small studio",
+        "body": "A short list, ranked, so the team builds for the strongest gap first."
+      },
+      {
+        "title": "First website offer",
+        "body": "A demo and a draft, before any price is discussed on WhatsApp."
+      }
     ],
     "playbooksTitle": "Playbooks"
   },
@@ -426,7 +497,7 @@
       "The phrases business without website and businesses without a website describe the same gap. Slingif audits the lead, writes one biggest-gap sentence, and ranks businesses with proof and a weak or missing site first. That ranked list is the website leads finder step: it shows who is worth a demo before you spend time building one.",
       "For a designer, these results are web design leads and local business leads. Small business lead generation here means a short list for one niche and one city. The score uses the website gap, reviews, rating, recency, and whether a phone, WhatsApp number, or email is available. The ten named niches receive a higher industry-fit score. Other niches can still be searched and still receive listing details and a score.",
       "How to get web design clients with this product is a sequence: find the businesses, audit the gap, rank the list, build a demo prompt, and draft the outreach. Build writes a prompt for Lovable, Bolt, Claude Code, or Codex, and shows a preview. Hosting stays with you. Outreach can be Hinglish or English, for WhatsApp, email, or Instagram, with a first note and a day-3 follow-up that you send yourself.",
-      "The demo uses the seeded Bandra dentist run. A live search can use the niche you enter, including niches outside those ten. The rupee figure on an audit is a sales estimate from reviews and website presence, not measured revenue."
+      "The demo uses the seeded Bandra dentist run (shown in INR as an example). A live search can use the niche and city you enter, and any monthly revenue figure on an audit is a sales estimate from reviews and website presence, not measured revenue."
     ],
     "nichesHeading": "Finding leads in each niche",
     "nichesIntro": "The same pipeline works across the niches this product is built for. The difference is the search term and the way the first message names the business. Each niche below is a starting point for local businesses without websites in one city.",
@@ -483,12 +554,30 @@
         "description": "How a first WhatsApp message uses the business name, reviews, and one gap.",
         "alt": "A phone with message bubbles, follow-up calendars, and a map of local shops",
         "sections": [
-          { "h": "Start with their proof, not your offer", "p": "A local owner already hears from people selling websites. The first line should prove you looked at this business. Use the city, the category, the Google rating, and the review count. Those facts are public, and they are the reason the business is worth a message. A dentist with a 4.9 rating and more than 200 reviews is a different conversation from a new listing with three reviews. The draft in Slingif opens this way on purpose." },
-          { "h": "Name one gap", "p": "The audit produces one biggest-gap sentence. Put that sentence in the message, unchanged if you can. A slow mobile site, a missing site, or a page with no WhatsApp booking is enough. Listing every gap makes the note sound like a report. One gap is easier to answer. If the sentence mentions review count or a load time, leave those numbers in. They are the part the owner can recognise." },
-          { "h": "Offer the demo before the price", "p": "The first message offers a free demo and a link. The owner can look for thirty seconds. If the demo is not ready, leave the placeholder and replace it with the hosted URL before you send. Do not attach a long proposal. The WhatsApp draft does not state a price. Price belongs later, after the owner has seen the page, and the email draft is the place that mentions ₹15,000 once with no monthly fee." },
-          { "h": "Ask for yes or no", "p": "End with a small question. Reply YES if interested. A yes/no question is easier than asking for a meeting on the first note. Keep the message short enough to read on a phone. Hinglish is the default for India because many owners reply more readily in that mix. Switch to English if the business already writes to customers in English." },
-          { "h": "Follow up on day 3", "p": "The follow-up refers to the earlier demo, repeats the gap, and puts the monthly estimate next to it. Say plainly that the figure is an estimate. Ask for a five-minute call. Do not send a third chase from this tool; it only drafts the first note and the day-3 note. Mark the lead Contacted after you send, so the follow-up list can show what is due." },
-          { "h": "Send it yourself", "p": "Copy stays editable. Replace [your-demo-link] and, on email, [Your Name]. The Send button opens WhatsApp or your mail app. Nothing is scheduled. Send on a weekday morning if you can, and keep a daily limit you can actually answer. A small number of specific notes beats a large blast of the same text." }
+          {
+            "h": "Start with their proof, not your offer",
+            "p": "A local owner already hears from people selling websites. The first line should prove you looked at this business. Use the city, the category, the Google rating, and the review count. Those facts are public, and they are the reason the business is worth a message. A dentist with a 4.9 rating and more than 200 reviews is a different conversation from a new listing with three reviews. The draft in Slingif opens this way on purpose."
+          },
+          {
+            "h": "Name one gap",
+            "p": "The audit produces one biggest-gap sentence. Put that sentence in the message, unchanged if you can. A slow mobile site, a missing site, or a page with no WhatsApp booking is enough. Listing every gap makes the note sound like a report. One gap is easier to answer. If the sentence mentions review count or a load time, leave those numbers in. They are the part the owner can recognise."
+          },
+          {
+            "h": "Offer the demo before the price",
+            "p": "The first message offers a free demo and a link. The owner can look for thirty seconds. If the demo is not ready, leave the placeholder and replace it with the hosted URL before you send. Do not attach a long proposal. The WhatsApp draft does not state a price. Price belongs later, after the owner has seen the page, and the email draft uses your configured one-time price (or stays price-free if left blank) with no monthly fee."
+          },
+          {
+            "h": "Ask for yes or no",
+            "p": "End with a small question. Reply YES if interested. A yes/no question is easier than asking for a meeting on the first note. Keep the message short enough to read on a phone. Hinglish is the default for India because many owners reply more readily in that mix. Switch to English if the business already writes to customers in English."
+          },
+          {
+            "h": "Follow up on day 3",
+            "p": "The follow-up refers to the earlier demo, repeats the gap, and puts the monthly estimate next to it. Say plainly that the figure is an estimate. Ask for a five-minute call. Do not send a third chase from this tool; it only drafts the first note and the day-3 note. Mark the lead Contacted after you send, so the follow-up list can show what is due."
+          },
+          {
+            "h": "Send it yourself",
+            "p": "Copy stays editable. Replace [your-demo-link] and, on email, [Your Name]. The Send button opens WhatsApp or your mail app. Nothing is scheduled. Send on a weekday morning if you can, and keep a daily limit you can actually answer. A small number of specific notes beats a large blast of the same text."
+          }
         ]
       },
       "picking-a-niche-and-city": {
@@ -496,25 +585,61 @@
         "description": "How to choose a niche and a locality before the first scrape.",
         "alt": "A map of local shops marked for a niche and a city",
         "sections": [
-          { "h": "Start with a niche you can explain", "p": "The scorer gives a higher industry-fit score to dentist, salon, clinic, spa, gym, restaurant, cafe, lawyer, doctor, and coaching. Those businesses sell trust, appointments, and a local reputation. If you have already built a site for one of them, start there. You will write a better demo, and the owner will hear that you know the category." },
-          { "h": "Use a locality, not only a city", "p": "“Dentist” plus “Bandra, Mumbai” is a tighter search than “dentist” plus “India”. A locality keeps the map readable and the outreach personal. You can mention the road or the neighbourhood because the listing already has an address. After one locality is worked, run the next one. Do not scrape a whole metro in one pass if you can only contact a handful of owners." },
-          { "h": "Count is a review pile, not a quota", "p": "The form defaults to 12 and the free scraping tier is happiest around 25 or fewer. Twelve is enough to audit, rank, and still have a second choice if the first owner does not reply. A larger count costs more of the scraping credit and creates drafts you will not send. Scrape again when the ranked list is finished." },
-          { "h": "Look for trust plus a weak site", "p": "The businesses worth building for already have reviews and a rating of about 4 or higher, and they are missing a site or running a slow one. A business with no reviews is harder to pitch, because the demo has less proof to show. A business with a fast, complete site scores lower, which is the ranking doing its job." },
-          { "h": "Check that you can reach them", "p": "A phone number, a WhatsApp number, and an email each add to the score. WhatsApp is the default channel. If a listing has no number, keep it on the list but do not make it the first build. Instagram can still receive a short note, but the draft is shorter and less specific." },
-          { "h": "Repeat the same niche nearby", "p": "After one locality, keep the niche and move to the next neighbourhood. The demo structure stays familiar, and you get faster at the pitch. Change niche only when you want a different kind of site. The onboarding screen stores your default niche, city, and count so the next scrape starts from that choice." }
+          {
+            "h": "Start with a niche you can explain",
+            "p": "The scorer gives a higher industry-fit score to dentist, salon, clinic, spa, gym, restaurant, cafe, lawyer, doctor, and coaching. Those businesses sell trust, appointments, and a local reputation. If you have already built a site for one of them, start there. You will write a better demo, and the owner will hear that you know the category."
+          },
+          {
+            "h": "Use a locality, not only a city",
+            "p": "“Dentist” plus “Bandra, Mumbai” is a tighter search than “dentist” plus “India”. A locality keeps the map readable and the outreach personal. You can mention the road or the neighbourhood because the listing already has an address. After one locality is worked, run the next one. Do not scrape a whole metro in one pass if you can only contact a handful of owners."
+          },
+          {
+            "h": "Count is a review pile, not a quota",
+            "p": "The form defaults to 12 and the free scraping tier is happiest around 25 or fewer. Twelve is enough to audit, rank, and still have a second choice if the first owner does not reply. A larger count costs more of the scraping credit and creates drafts you will not send. Scrape again when the ranked list is finished."
+          },
+          {
+            "h": "Look for trust plus a weak site",
+            "p": "The businesses worth building for already have reviews and a rating of about 4 or higher, and they are missing a site or running a slow one. A business with no reviews is harder to pitch, because the demo has less proof to show. A business with a fast, complete site scores lower, which is the ranking doing its job."
+          },
+          {
+            "h": "Check that you can reach them",
+            "p": "A phone number, a WhatsApp number, and an email each add to the score. WhatsApp is the default channel. If a listing has no number, keep it on the list but do not make it the first build. Instagram can still receive a short note, but the draft is shorter and less specific."
+          },
+          {
+            "h": "Repeat the same niche nearby",
+            "p": "After one locality, keep the niche and move to the next neighbourhood. The demo structure stays familiar, and you get faster at the pitch. Change niche only when you want a different kind of site. The onboarding screen stores your default niche, city, and count so the next scrape starts from that choice."
+          }
         ]
       },
       "pricing-the-website-offer": {
-        "title": "Pricing the ₹15,000 offer",
+        "title": "Pricing your website offer",
         "description": "How the one-time website price sits apart from the tool, and how to say it.",
-        "alt": "A price tag, rupee coins, and a handshake beside a local shop",
+        "alt": "A price tag, coins, and a handshake beside a local shop",
         "sections": [
-          { "h": "Two prices, kept apart", "p": "Slingif may later charge for the tool itself. That is not the price you quote a clinic or a salon. The website offer in the email draft is ₹15,000 one-time, with no monthly fee. The homepage pricing table is about the tool. Do not paste tool pricing into a client message, and do not treat ₹15,000 as the cost of using this dashboard." },
-          { "h": "Say the price after the demo", "p": "WhatsApp and Instagram drafts do not mention ₹15,000. They offer a free demo and ask for a yes or no. The email draft includes the price because email is where a written offer usually sits. If you change the price for a larger site, edit the draft before you send. Settings can store your default offer price for your own reference. The generated email still uses the existing ₹15,000 wording until you edit it." },
-          { "h": "One-time is the point", "p": "Local owners often expect a monthly website fee. The draft says the launch is one-time and that monthly fees are zero. Say that again on the call if they ask. Hosting, a domain, or later changes can be discussed separately. Do not invent a monthly plan inside the first email if your offer is the one-time build." },
-          { "h": "Use the estimate carefully", "p": "The audit shows estimated rupees left on the table each month. Use it as a conversation starter, not as a measured loss. The FAQ and the calculator both say this. A number that sounds like audited revenue will damage trust if the owner asks how it was counted. “This is an estimate from reviews and whether a site exists” is the honest line." },
-          { "h": "Match the price to the work you will do", "p": "₹15,000 fits a focused local site: mobile layout, WhatsApp booking, services, reviews, map, and contact. A shop that needs payments, inventory, or many pages is a different quote. Say so before you promise the demo price. The prompt already asks for a single marketing site, not a store backend." },
-          { "h": "Keep the yes small", "p": "The first reply you want is interest, not a signed invoice. After YES, walk through the demo, confirm the price, and agree what the owner must supply: photos, hours, and services. Payment happens outside this tool. Mark the lead Won only when that conversation is actually closed." }
+          {
+            "h": "Two prices, kept apart",
+            "p": "Slingif has its own subscription plans for the tool itself. That is not the price you quote a clinic or a salon. Your client offer in Settings is your own one-time price (for example, $500 USD or a local rate you choose), with no monthly fee. Do not paste tool pricing into a client message."
+          },
+          {
+            "h": "Say the price after the demo",
+            "p": "WhatsApp and Instagram drafts never mention a price up front. They offer a free demo and ask for a yes or no. The email draft automatically inserts your configured offer price and currency from Onboarding or Settings, or keeps the line price-free if left blank."
+          },
+          {
+            "h": "One-time is the point",
+            "p": "Local owners often expect a monthly website fee. The draft says the launch is one-time and that monthly fees are zero. Say that again on the call if they ask. Hosting, a domain, or later changes can be discussed separately. Do not invent a monthly plan inside the first email if your offer is the one-time build."
+          },
+          {
+            "h": "Use the estimate carefully",
+            "p": "The audit shows an estimated monthly figure in your chosen currency (or INR on the Bandra sample). Use it as a conversation starter, not as a measured loss. “This is an estimate from reviews and whether a site exists” is the honest line."
+          },
+          {
+            "h": "Match the price to the work you will do",
+            "p": "Set your own price for a focused local site: mobile layout, WhatsApp booking, services, reviews, map, and contact. A shop that needs payments, inventory, or many pages is a different quote. Say so before you promise the demo price."
+          },
+          {
+            "h": "Keep the yes small",
+            "p": "The first reply you want is interest, not a signed invoice. After YES, walk through the demo, confirm the price, and agree what the owner must supply: photos, hours, and services. Payment happens outside this tool. Mark the lead Won only when that conversation is actually closed."
+          }
         ]
       }
     }
@@ -535,7 +660,7 @@
       {
         "slug": "lost-revenue-calculator",
         "title": "Lost revenue calculator",
-        "body": "Estimate monthly rupees from review count and whether a site exists.",
+        "body": "Estimate monthly lost revenue in your currency from review count and whether a site exists.",
         "alt": "A leaking bucket beside coins, a calculator, and a small shop"
       },
       {
@@ -556,23 +681,34 @@
       "pageSpeed": "PageSpeed:",
       "loadTime": "Load time:",
       "notMeasured": "Not measured",
-      "estPrefix": "Estimated ₹",
+      "estPrefix": "Estimated",
       "estSuffix": "/ month",
       "disclaimer": "Sales estimate, not measured revenue. Speed is measured only when a PageSpeed key is configured.",
       "startFree": "Start Free →"
     },
     "calculator": {
       "title": "Lost revenue calculator",
-      "body": "Uses the live audit estimate: at least ₹20,000, plus reviews × 400, plus ₹30,000 when there is no website.",
-      "alt": "A calculator beside a cracked bucket of rupee coins and a local shop",
+      "body": "Uses the live audit formula (20,000 base + reviews × 400 + 30,000 without a website) formatted in your selected currency.",
+      "alt": "A calculator beside coins and a local shop",
       "reviewsLabel": "Reviews",
       "hasWebsiteLabel": "Has a website",
       "nicheLabel": "Niche",
       "nicheNote": "Niche is recorded for your note. The estimate uses reviews and whether a website exists, the same way a live audit does.",
-      "estPrefix": "Estimated ₹ / month ·",
+      "estPrefix": "Estimated / month ·",
       "disclaimer": "Sales estimate, not measured revenue.",
       "startFree": "Start Free →",
-      "niches": ["Dentist", "Salon", "Clinic", "Spa", "Gym", "Restaurant", "Cafe", "Lawyer", "Doctor", "Coaching"]
+      "niches": [
+        "Dentist",
+        "Salon",
+        "Clinic",
+        "Spa",
+        "Gym",
+        "Restaurant",
+        "Cafe",
+        "Lawyer",
+        "Doctor",
+        "Coaching"
+      ]
     },
     "pitch": {
       "title": "Pitch generator",
@@ -595,7 +731,13 @@
     "alt": "Local shops beside a website preview, with a clay figure aiming a slingshot",
     "banner": "Demo data — sign up to run your own niche + city.",
     "startFree": "Start Free →",
-    "steps": ["Scrape", "Audit", "Rank", "Build", "Outreach"],
+    "steps": [
+      "Scrape",
+      "Audit",
+      "Rank",
+      "Build",
+      "Outreach"
+    ],
     "hasSite": "Has site",
     "noSite": "No site",
     "reviewsSuffix": "reviews",
@@ -641,30 +783,72 @@
   },
   "privacyPage": {
     "title": "Privacy policy",
-    "updated": "Last updated 12 December 2026",
+    "updated": "Last updated 23 December 2026",
     "alt": "A shop with a lock, a shield, and a key",
     "sections": [
-      { "h": "1. What this version stores", "p": "This version keeps onboarding answers, settings, and the current run for the signed-in account. Sign-in is handled by the account provider." },
-      { "h": "2. Public business data", "p": "Live searches read public business listings: name, category, address, phone, website, rating, and reviews. Seeded demo businesses are sample records for the Bandra walkthrough." },
-      { "h": "3. API keys", "p": "PageSpeed keys, when used, stay in the local environment file on the machine running the app. This version does not ask you to paste keys into the browser, and settings only show whether a key is configured." },
-      { "h": "4. Passwords", "p": "The sign-in form does not store or send the password you type. The demo session only records the email you entered." },
-      { "h": "5. Outreach", "p": "Messages are drafts. You choose whether to send them, and you are responsible for that contact." },
-      { "h": "6. Estimates", "p": "Rupee figures are sales estimates, not measured revenue." },
-      { "h": "7. Payments", "p": "This version does not take payments." }
+      {
+        "h": "1. What this version stores",
+        "p": "This version keeps onboarding answers, settings, and the current run for the signed-in account. Sign-in is handled by the account provider."
+      },
+      {
+        "h": "2. Public business data",
+        "p": "Live searches read public business listings: name, category, address, phone, website, rating, and reviews. Seeded demo businesses are sample records for the Bandra walkthrough."
+      },
+      {
+        "h": "3. API keys",
+        "p": "PageSpeed keys, when used, stay in the local environment file on the machine running the app. This version does not ask you to paste keys into the browser, and settings only show whether a key is configured."
+      },
+      {
+        "h": "4. Authentication",
+        "p": "Sign-in is handled securely by Clerk. Slingif never stores your account password."
+      },
+      {
+        "h": "5. Outreach",
+        "p": "Messages are drafts. You choose whether to send them, and you are responsible for that contact."
+      },
+      {
+        "h": "6. Estimates",
+        "p": "Estimated revenue figures are sales aids, not measured revenue."
+      },
+      {
+        "h": "7. Payments",
+        "p": "Paid subscriptions (Pro and Studio) are processed by Dodo Payments, acting as Merchant of Record. Dodo Payments collects payment details, handles global VAT/GST/sales tax, invoicing, fraud screening, and chargebacks. Slingif does not store full card numbers or UPI credentials; we store only subscription identifiers, plan status, billing period end, and customer portal reference needed to provide your account access. Support: hello@slingif.com."
+      }
     ]
   },
   "termsPage": {
     "title": "Terms & conditions",
-    "updated": "Last updated 12 December 2026",
+    "updated": "Last updated 23 December 2026",
     "alt": "A checked scroll beside a local shop and a pen",
     "sections": [
-      { "h": "1. The tool", "p": "Slingif helps a freelancer find public local-business listings, audit websites, rank prospects, draft a site prompt, and draft outreach." },
-      { "h": "2. Public listings", "p": "You may use public business details to prepare a relevant pitch. You must follow the rules of the channel you use to contact a business." },
-      { "h": "3. Outreach responsibility", "p": "The tool does not send WhatsApp, email, or Instagram messages. You send them, and you are responsible for consent, frequency, and content." },
-      { "h": "4. Estimates", "p": "Lost-revenue figures and scores are aids for choosing a prospect. They are not financial advice and not measured revenue." },
-      { "h": "5. Demo hosting", "p": "Website generation and hosting happen in tools outside this product." },
-      { "h": "6. Payments", "p": "This version does not process payments, subscriptions, or the ₹15,000 website fee." },
-      { "h": "7. Demo sign-in", "p": "Sign-in in this version is a local demo flag. It is not a secure account system." }
+      {
+        "h": "1. The tool",
+        "p": "Slingif helps a freelancer find public local-business listings, audit websites, rank prospects, draft a site prompt, and draft outreach."
+      },
+      {
+        "h": "2. Public listings",
+        "p": "You may use public business details to prepare a relevant pitch. You must follow the rules of the channel you use to contact a business."
+      },
+      {
+        "h": "3. Outreach responsibility",
+        "p": "The tool does not send WhatsApp, email, or Instagram messages. You send them, and you are responsible for consent, frequency, and content."
+      },
+      {
+        "h": "4. Estimates",
+        "p": "Lost-revenue figures and scores are aids for choosing a prospect. They are not financial advice and not measured revenue."
+      },
+      {
+        "h": "5. Demo hosting",
+        "p": "Website generation and hosting happen in tools outside this product."
+      },
+      {
+        "h": "6. Payments",
+        "p": "Paid Slingif subscriptions (Pro: $19/month or $190/year; Studio: $39/month or $390/year) are sold through Dodo Payments as Merchant of Record, which appears as the seller of record on your invoice and handles VAT/GST/sales tax. You may cancel anytime from Settings → Billing to stop future renewals; paid access remains active until the end of the current paid period. See /refund-policy for cancellation and refund requests. Client website fees you charge local businesses are agreed separately between you and your client. Support: hello@slingif.com."
+      },
+      {
+        "h": "7. Accounts & authentication",
+        "p": "Authentication is provided by Clerk. You are responsible for keeping your account credentials secure and using the service in accordance with these terms."
+      }
     ]
   }
 }

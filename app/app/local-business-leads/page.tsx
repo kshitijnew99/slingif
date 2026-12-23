@@ -63,7 +63,7 @@ export default function LocalBusinessLeadsPage() {
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">Why businesses without a website reply to demo-first notes</h2>
         <p className="mt-3">
-          Local owners receive dozens of generic &ldquo;we build SEO websites&rdquo; messages every month. When you target businesses without a website using their real rating, review count, and one specific gap—and send a live 30-second preview before quoting the ₹15,000 one-time build—your message reads like personal research rather than a template blast.
+          Local owners receive dozens of generic &ldquo;we build SEO websites&rdquo; messages every month. When you target businesses without a website using their real rating, review count, and one specific gap—and send a live 30-second preview before quoting your one-time build price—your message reads like personal research rather than a template blast.
         </p>
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">Explore guides and niche workflows</h2>

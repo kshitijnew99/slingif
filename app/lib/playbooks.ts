@@ -16,7 +16,7 @@ export const PLAYBOOKS = [
       },
       {
         h: "Offer the demo before the price",
-        p: "The first message offers a free demo and a link. The owner can look for thirty seconds. If the demo is not ready, leave the placeholder and replace it with the hosted URL before you send. Do not attach a long proposal. The WhatsApp draft does not state a price. Price belongs later, after the owner has seen the page, and the email draft is the place that mentions ₹15,000 once with no monthly fee.",
+        p: "The first message offers a free demo and a link. The owner can look for thirty seconds. If the demo is not ready, leave the placeholder and replace it with the hosted URL before you send. Do not attach a long proposal. The WhatsApp draft does not state a price. Price belongs later, after the owner has seen the page, and the email draft is the place that mentions your configured one-time price (or stays price-free if left blank) with no monthly fee.",
       },
       {
         h: "Ask for yes or no",
@@ -65,16 +65,16 @@ export const PLAYBOOKS = [
   },
   {
     slug: "pricing-the-website-offer",
-    title: "Pricing the ₹15,000 offer",
-    description: "How the one-time website price sits apart from the tool, and how to say it.",
+    title: "Pricing your website offer",
+    description: "How your one-time client price sits apart from the tool, and how to say it.",
     sections: [
       {
         h: "Two prices, kept apart",
-        p: `${brand.name} may later charge for the tool itself. That is not the price you quote a clinic or a salon. The website offer in the email draft is ₹15,000 one-time, with no monthly fee. The homepage pricing table is about the tool. Do not paste tool pricing into a client message, and do not treat ₹15,000 as the cost of using this dashboard.`,
+        p: `${brand.name} has its own tool subscription tiers. That is not the price you quote a clinic or a salon. Your client website offer in Settings is your own one-time price (e.g. $500 USD or an example local rate), with no monthly fee. The homepage pricing table is about the tool. Do not paste tool pricing into a client message.`,
       },
       {
         h: "Say the price after the demo",
-        p: "WhatsApp and Instagram drafts do not mention ₹15,000. They offer a free demo and ask for a yes or no. The email draft includes the price because email is where a written offer usually sits. If you change the price for a larger site, edit the draft before you send. Settings can store your default offer price for your own reference. The generated email still uses the existing ₹15,000 wording until you edit it.",
+        p: "WhatsApp and Instagram drafts never state a price up front. They offer a free demo and ask for a yes or no. The email draft includes your configured offer price and currency from Onboarding or Settings—or stays price-free if you leave the amount blank.",
       },
       {
         h: "One-time is the point",
@@ -82,11 +82,11 @@ export const PLAYBOOKS = [
       },
       {
         h: "Use the estimate carefully",
-        p: "The audit shows estimated rupees left on the table each month. Use it as a conversation starter, not as a measured loss. The FAQ and the calculator both say this. A number that sounds like audited revenue will damage trust if the owner asks how it was counted. “This is an estimate from reviews and whether a site exists” is the honest line.",
+        p: "The audit shows an estimated monthly revenue figure in your selected currency (or INR on the Bandra sample). Use it as a conversation starter, not as a measured loss. The FAQ and calculator both say this. “This is an estimate from reviews and whether a site exists” is the honest line.",
       },
       {
         h: "Match the price to the work you will do",
-        p: "₹15,000 fits a focused local site: mobile layout, WhatsApp booking, services, reviews, map, and contact. A shop that needs payments, inventory, or many pages is a different quote. Say so before you promise the demo price. The prompt already asks for a single marketing site, not a store backend.",
+        p: "Set your own price for a focused local marketing site: mobile layout, WhatsApp booking, services, reviews, map, and contact. A shop that needs payments, inventory, or many pages is a different quote. Say so before you promise the demo price.",
       },
       {
         h: "Keep the yes small",

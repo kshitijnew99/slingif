@@ -122,7 +122,7 @@ export function NearMeFinderDemo() {
             <p className="mt-2 text-sm text-[var(--body)]">{active.audit.biggestGap}</p>
             <div className="mt-3 rounded-xl bg-[var(--cream)] p-3 text-sm">
               <div className="font-semibold text-[var(--ink)]">
-                Estimated ₹{active.audit.estLostRevenuePerMonth.toLocaleString("en-IN")} / month
+                Sample estimate (Bandra, INR): ₹{active.audit.estLostRevenuePerMonth.toLocaleString("en-IN")} / month
               </div>
               <div className="text-xs text-[var(--muted-ink)]">Sales estimate, not measured revenue (sample data).</div>
             </div>

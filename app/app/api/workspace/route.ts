@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import { getUserEntitlements } from "@/lib/billing-db";
 import {
   databaseConfigured,
   ensureAccount,
@@ -8,6 +9,7 @@ import {
   writePrefsForUser,
   writeStateForUser,
 } from "@/lib/db";
+import { normalizeOfferCurrency } from "@/lib/currency";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/session";
 
 function cleanPrefs(input: Partial<Prefs>): Prefs {
@@ -21,6 +23,7 @@ function cleanPrefs(input: Partial<Prefs>): Prefs {
     email: String(input.email ?? "").slice(0, 180),
     whatsapp: String(input.whatsapp ?? "").slice(0, 40),
     offerPrice: Math.max(0, Number(input.offerPrice) || 0),
+    offerCurrency: normalizeOfferCurrency(input.offerCurrency, language),
     language,
     dailyLimit: Math.max(1, Math.min(200, Number(input.dailyLimit) || DEFAULT_PREFS.dailyLimit)),
     platform: String(input.platform ?? DEFAULT_PREFS.platform).slice(0, 40),
@@ -48,6 +51,16 @@ export async function PUT(req: Request) {
   if (body.state && typeof body.state === "object") {
     const encoded = JSON.stringify(body.state);
     if (encoded.length > 1_500_000) return NextResponse.json({ error: "Workspace data is too large" }, { status: 413 });
+    const entitlements = await getUserEntitlements(userId);
+    const stateObj = body.state as { leads?: unknown[]; runs?: unknown[] };
+    const savedLeads = Array.isArray(stateObj.leads) ? stateObj.leads.length : 0;
+    const savedRuns = Array.isArray(stateObj.runs) ? stateObj.runs.length : 0;
+    if (savedLeads > entitlements.limits.maxSavedLeads || savedRuns > entitlements.limits.maxSavedRuns) {
+      return NextResponse.json(
+        { error: `Plan limit exceeded for ${entitlements.plan}. Upgrade to save more leads or projects.`, code: "limit_reached" },
+        { status: 403 },
+      );
+    }
     await writeStateForUser(userId, body.state);
   }
   return NextResponse.json({ ok: true });

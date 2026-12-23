@@ -3,11 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { convertInrEstimate, CURRENCY_OPTIONS, formatMoney, type OfferCurrency } from "@/lib/currency";
 import type { AuditResult } from "@/lib/types";
 
 export function AuditForm() {
   const t = useTranslations("toolsPage.audit");
   const [url, setUrl] = useState("https://bandradental.in");
+  const [currency, setCurrency] = useState<OfferCurrency>("USD");
   const [audit, setAudit] = useState<AuditResult | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -44,10 +46,20 @@ export function AuditForm() {
 
   return (
     <div className="rounded-[20px] border border-[var(--line)] bg-white p-5">
-      <label className="block text-sm font-semibold text-[var(--ink)]">
-        {t("urlLabel")}
-        <input className="mt-1 w-full rounded-xl border border-[var(--line-cool)] px-3 py-2" value={url} onChange={(e) => setUrl(e.target.value)} />
-      </label>
+      <div className="grid gap-3 sm:grid-cols-[1fr_140px]">
+        <label className="block text-sm font-semibold text-[var(--ink)]">
+          {t("urlLabel")}
+          <input className="mt-1 w-full rounded-xl border border-[var(--line-cool)] px-3 py-2" value={url} onChange={(e) => setUrl(e.target.value)} />
+        </label>
+        <label className="block text-sm font-semibold text-[var(--ink)]">
+          Currency
+          <select className="mt-1 w-full rounded-xl border border-[var(--line-cool)] bg-white px-3 py-2" value={currency} onChange={(e) => setCurrency(e.target.value as OfferCurrency)}>
+            {CURRENCY_OPTIONS.map((c) => (
+              <option key={c.code} value={c.code}>{c.label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
       <button type="button" onClick={run} disabled={loading || !url} className="mt-4 rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
         {loading ? t("runningBtn") : t("runBtn")}
       </button>
@@ -62,7 +74,7 @@ export function AuditForm() {
               <li key={g}>{g}</li>
             ))}
           </ul>
-          <p className="mt-2 font-semibold">{t("estPrefix")}{audit.estLostRevenuePerMonth.toLocaleString("en-IN")} {t("estSuffix")}</p>
+          <p className="mt-2 font-semibold">{t("estPrefix")} {formatMoney(convertInrEstimate(audit.estLostRevenuePerMonth, currency), currency)} {t("estSuffix")}</p>
           <p className="text-xs text-[var(--muted-ink)]">{t("disclaimer")}</p>
         </div>
       )}

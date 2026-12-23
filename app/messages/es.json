@@ -22,37 +22,62 @@
     "about": {
       "title": "Sobre nosotros",
       "description": "Slingif ayuda a freelancers a encontrar negocios locales sin sitio web y preparar un pitch con demo gratuita.",
-      "keywords": ["sobre Slingif", "buscador de clientes diseño web", "leads negocios locales"]
+      "keywords": [
+        "sobre Slingif",
+        "buscador de clientes diseño web",
+        "leads negocios locales"
+      ]
     },
     "contact": {
       "title": "Contacto",
       "description": "Contacta con Slingif sobre el producto, una cuenta o cualquier consulta.",
-      "keywords": ["contacto Slingif", "soporte Slingif"]
+      "keywords": [
+        "contacto Slingif",
+        "soporte Slingif"
+      ]
     },
     "demo": {
       "title": "Demo",
       "description": "Recorre la búsqueda de ejemplo de dentistas en Bandra.",
-      "keywords": ["demo Slingif", "demo leads locales", "dentistas sin sitio web"]
+      "keywords": [
+        "demo Slingif",
+        "demo leads locales",
+        "dentistas sin sitio web"
+      ]
     },
     "tools": {
       "title": "Herramientas gratuitas",
       "description": "Auditoría web, calculadora de ingresos perdidos y generador de pitch por WhatsApp.",
-      "keywords": ["auditoría web gratis", "calculadora ingresos perdidos", "generador mensajes WhatsApp"]
+      "keywords": [
+        "auditoría web gratis",
+        "calculadora ingresos perdidos",
+        "generador mensajes WhatsApp"
+      ]
     },
     "websiteAudit": {
       "title": "Auditoría web",
       "description": "Audita el sitio web de un negocio con las mismas reglas del flujo principal.",
-      "keywords": ["auditoría sitio web", "revisar web negocio local", "velocidad PageSpeed"]
+      "keywords": [
+        "auditoría sitio web",
+        "revisar web negocio local",
+        "velocidad PageSpeed"
+      ]
     },
     "calculator": {
       "title": "Calculadora de ingresos perdidos",
       "description": "Estima las rupias mensuales perdidas según reseñas y presencia web.",
-      "keywords": ["calculadora ingresos perdidos", "impacto sin sitio web"]
+      "keywords": [
+        "calculadora ingresos perdidos",
+        "impacto sin sitio web"
+      ]
     },
     "pitchGenerator": {
       "title": "Generador de pitch",
       "description": "Redacta un primer mensaje de WhatsApp con el nombre, valoración, reseñas y brecha.",
-      "keywords": ["generador pitch WhatsApp", "plantilla prospección diseño web"]
+      "keywords": [
+        "generador pitch WhatsApp",
+        "plantilla prospección diseño web"
+      ]
     },
     "privacy": {
       "title": "Privacidad",
@@ -208,7 +233,7 @@
     },
     "pricing": {
       "heading": "Empieza con la demo gratuita.",
-      "sub": "Estos precios son solo por la herramienta Slingif. Son independientes de la oferta única de ₹15,000 por sitio web que haces a un negocio.",
+      "sub": "Estos precios son solo por la herramienta Slingif. Son independientes de tu propia oferta única por sitio web que configuras para cada negocio.",
       "featuresLabel": "Funciones",
       "mostPopular": "Más popular",
       "choose": "Elegir →",
@@ -216,18 +241,41 @@
       "notIncluded": "No incluido",
       "ariaLabel": "Planes de precios",
       "columns": {
-        "free": { "name": "Demo gratuita", "price": "Gratis", "blurb": "Datos de Bandra incluidos, sin claves." },
-        "pro": { "name": "Pro", "price": "Próximamente", "blurb": "Tu propio nicho y ciudad." },
-        "studio": { "name": "Studio", "price": "Próximamente", "blurb": "Para estudios pequeños. Detalles pronto." }
+        "free": {
+          "name": "Demo gratuita",
+          "price": "$0",
+          "blurb": "Datos de Bandra incluidos, sin claves."
+        },
+        "pro": {
+          "name": "Pro",
+          "price": "$19/mo",
+          "blurb": "Tu propio nicho y ciudad."
+        },
+        "studio": {
+          "name": "Studio",
+          "price": "$39/mo",
+          "blurb": "Para estudios pequeños. Detalles pronto."
+        }
       },
       "groups": [
         {
           "name": "Funciones",
-          "rows": ["Extracción", "Auditoría", "Ranking", "Creación", "Contacto"]
+          "rows": [
+            "Extracción",
+            "Auditoría",
+            "Ranking",
+            "Creación",
+            "Contacto"
+          ]
         },
         {
           "name": "Plataforma",
-          "rows": ["AEO", "GEO", "SEO", "Vídeo de lanzamiento"]
+          "rows": [
+            "AEO",
+            "GEO",
+            "SEO",
+            "Vídeo de lanzamiento"
+          ]
         }
       ]
     },
@@ -291,7 +339,11 @@
     "heroSub": "Los sitios débiles o ausentes suben primero.",
     "windowTitle": "Leads ordenados",
     "noSite": "Sin web",
-    "places": ["Linking Road", "Pali Hill", "SV Road"],
+    "places": [
+      "Linking Road",
+      "Pali Hill",
+      "SV Road"
+    ],
     "statLead": "Ejemplo",
     "statUnit": "leads",
     "statLabel": "Dentistas de Bandra en la demo, puntuados antes de escribir.",
@@ -309,7 +361,16 @@
     "auditNote": "Estimación comercial, no ingresos reales medidos.",
     "nichesBold": "Nichos locales.",
     "nichesSub": "La misma búsqueda, de salones a clínicas.",
-    "niches": ["Salón", "Clínica", "Spa", "Gimnasio", "Restaurante", "Cafetería", "Abogado", "Médico"]
+    "niches": [
+      "Salón",
+      "Clínica",
+      "Spa",
+      "Gimnasio",
+      "Restaurante",
+      "Cafetería",
+      "Abogado",
+      "Médico"
+    ]
   },
   "preview": {
     "navAria": "Secciones de vista previa",
@@ -368,11 +429,11 @@
     "yes": "Sí",
     "noSiteAtAll": "Sin sitio web",
     "avgPageSpeed": "PageSpeed medio",
-    "estLostPerMo": "Est. ₹ perdidas / mes",
+    "estLostPerMo": "Est. perdidas / mes (ej.)",
     "rankPrefix": "Puesto ·",
     "perMo": "/mes",
     "allRanked": "Todos ordenados",
-    "lostPerMo": "Est. ₹ perdidas / mes",
+    "lostPerMo": "Est. perdidas / mes",
     "select": "Elegir",
     "selected": "Elegido",
     "none": "Ninguna",
@@ -388,15 +449,24 @@
   "samplePlaybooks": {
     "sampleKicker": "Resultado de ejemplo · demo",
     "reviewsLabel": "reseñas",
-    "estPrefix": "Estimado ₹",
+    "estPrefix": "Estimado (ej.)",
     "estSuffix": "/ mes",
     "draftTitle": "Borrador WhatsApp",
     "draftBadge": "Hinglish",
     "builtFor": "Pensado para",
     "audience": [
-      { "title": "Diseñador web freelance", "body": "Encuentra tu próximo cliente local entre proyectos." },
-      { "title": "Estudio pequeño", "body": "Una lista corta y ordenada para diseñar primero donde hay mayor brecha." },
-      { "title": "Primera oferta web", "body": "Una demo y un borrador antes de hablar de precio por WhatsApp." }
+      {
+        "title": "Diseñador web freelance",
+        "body": "Encuentra tu próximo cliente local entre proyectos."
+      },
+      {
+        "title": "Estudio pequeño",
+        "body": "Una lista corta y ordenada para diseñar primero donde hay mayor brecha."
+      },
+      {
+        "title": "Primera oferta web",
+        "body": "Una demo y un borrador antes de hablar de precio por WhatsApp."
+      }
     ],
     "playbooksTitle": "Guías"
   },
@@ -415,16 +485,46 @@
     "nichesHeading": "Encontrar clientes por cada nicho",
     "nichesIntro": "El mismo flujo funciona para los principales sectores locales que dependen de la confianza y las citas.",
     "niches": [
-      { "name": "Dentistas", "body": "Las clínicas dentales sin sitio web suelen tener buenas valoraciones y teléfono activo, lo que las convierte en leads ideales para mostrar una demo con reservas." },
-      { "name": "Salones de belleza", "body": "Los salones sin web viven de citas y clientes recurrentes. Un mensaje que destaque sus reseñas y la falta de reservas online capta atención rápida." },
-      { "name": "Clínicas", "body": "Muchas clínicas locales ya gozan de confianza de pacientes pero no tienen página web informativa. Slingif prioriza esas fichas automáticamente." },
-      { "name": "Spas", "body": "Spas con buenas reseñas que solo atienden por teléfono pierden reservas de servicios y horarios sin una web clara." },
-      { "name": "Gimnasios", "body": "Los gimnasios locales suelen depender del boca a boca y llamadas. Mostrarles una demo por barrio facilita iniciar la conversación." },
-      { "name": "Restaurantes", "body": "Restaurantes sin web aparecen en mapas con fotos y cientos de reseñas, pero pierden pedidos y reservas directas." },
-      { "name": "Cafeterías", "body": "Las cafeterías de barrio con buenas reseñas responden bien a propuestas locales breves por WhatsApp." },
-      { "name": "Abogados", "body": "Despachos sin web necesitan proyectar confianza. La auditoría destaca la falta de presencia profesional." },
-      { "name": "Médicos", "body": "Consultas médicas con buenas puntuaciones necesitan una página clara con horarios, ubicación y contacto." },
-      { "name": "Academias", "body": "Centros de formación con reseñas de padres y alumnos se benefician de una web clara con cursos y horarios." }
+      {
+        "name": "Dentistas",
+        "body": "Las clínicas dentales sin sitio web suelen tener buenas valoraciones y teléfono activo, lo que las convierte en leads ideales para mostrar una demo con reservas."
+      },
+      {
+        "name": "Salones de belleza",
+        "body": "Los salones sin web viven de citas y clientes recurrentes. Un mensaje que destaque sus reseñas y la falta de reservas online capta atención rápida."
+      },
+      {
+        "name": "Clínicas",
+        "body": "Muchas clínicas locales ya gozan de confianza de pacientes pero no tienen página web informativa. Slingif prioriza esas fichas automáticamente."
+      },
+      {
+        "name": "Spas",
+        "body": "Spas con buenas reseñas que solo atienden por teléfono pierden reservas de servicios y horarios sin una web clara."
+      },
+      {
+        "name": "Gimnasios",
+        "body": "Los gimnasios locales suelen depender del boca a boca y llamadas. Mostrarles una demo por barrio facilita iniciar la conversación."
+      },
+      {
+        "name": "Restaurantes",
+        "body": "Restaurantes sin web aparecen en mapas con fotos y cientos de reseñas, pero pierden pedidos y reservas directas."
+      },
+      {
+        "name": "Cafeterías",
+        "body": "Las cafeterías de barrio con buenas reseñas responden bien a propuestas locales breves por WhatsApp."
+      },
+      {
+        "name": "Abogados",
+        "body": "Despachos sin web necesitan proyectar confianza. La auditoría destaca la falta de presencia profesional."
+      },
+      {
+        "name": "Médicos",
+        "body": "Consultas médicas con buenas puntuaciones necesitan una página clara con horarios, ubicación y contacto."
+      },
+      {
+        "name": "Academias",
+        "body": "Centros de formación con reseñas de padres y alumnos se benefician de una web clara con cursos y horarios."
+      }
     ],
     "closingHeading": "De una búsqueda local a un mensaje enviado",
     "closingBody": "Elige un nicho, una zona concreta y un número manejable de fichas. Empieza por los negocios con más reseñas y ofrece la demo gratuita antes de hablar de precio."
@@ -437,12 +537,30 @@
         "description": "Cómo usar el nombre del negocio, reseñas y una brecha en el primer mensaje.",
         "alt": "Teléfono con burbujas de mensaje, calendarios y mapa de comercios",
         "sections": [
-          { "h": "Empieza con su prueba social, no con tu oferta", "p": "Demuestra desde la primera línea que miraste el negocio: menciona la ciudad, categoría, nota de Google y número de reseñas." },
-          { "h": "Nombra una única brecha", "p": "Usa la frase principal de la auditoría: una web lenta, inexistente o sin botón de WhatsApp." },
-          { "h": "Ofrece la demo antes que el precio", "p": "En WhatsApp ofrece primero la demo gratuita de 30 segundos. Deja el precio único de ₹15,000 para cuando hayan visto la propuesta." },
-          { "h": "Pide una respuesta simple", "p": "Termina pidiendo un sí o no sencillo en lugar de una reunión larga desde el primer contacto." },
-          { "h": "Seguimiento al día 3", "p": "Recuerda la demo anterior, repite la brecha y menciona la estimación mensual como referencia aproximada." },
-          { "h": "Envíalo tú mismo", "p": "Reemplaza [your-demo-link] y abre WhatsApp o tu correo manualmente." }
+          {
+            "h": "Empieza con su prueba social, no con tu oferta",
+            "p": "Demuestra desde la primera línea que miraste el negocio: menciona la ciudad, categoría, nota de Google y número de reseñas."
+          },
+          {
+            "h": "Nombra una única brecha",
+            "p": "Usa la frase principal de la auditoría: una web lenta, inexistente o sin botón de WhatsApp."
+          },
+          {
+            "h": "Ofrece la demo antes que el precio",
+            "p": "En WhatsApp ofrece primero la demo gratuita de 30 segundos. Deja tu precio único configurado para cuando hayan visto la propuesta."
+          },
+          {
+            "h": "Pide una respuesta simple",
+            "p": "Termina pidiendo un sí o no sencillo en lugar de una reunión larga desde el primer contacto."
+          },
+          {
+            "h": "Seguimiento al día 3",
+            "p": "Recuerda la demo anterior, repite la brecha y menciona la estimación mensual como referencia aproximada."
+          },
+          {
+            "h": "Envíalo tú mismo",
+            "p": "Reemplaza [your-demo-link] y abre WhatsApp o tu correo manualmente."
+          }
         ]
       },
       "picking-a-niche-and-city": {
@@ -450,25 +568,61 @@
         "description": "Cómo seleccionar sector y zona antes de extraer fichas.",
         "alt": "Mapa de comercios marcados por nicho y ciudad",
         "sections": [
-          { "h": "Elige un nicho que conozcas", "p": "Sectores como dentistas, salones, clínicas o restaurantes venden confianza y citas." },
-          { "h": "Usa un barrio concreto, no todo el país", "p": "Un barrio específico mantiene la lista manejable y permite personalizar cada nota." },
-          { "h": "Empieza con 12 a 25 fichas", "p": "Es suficiente para auditar, ordenar y contactar sin desperdiciar créditos." },
-          { "h": "Busca reseñas altas y web ausente", "p": "Negocios con 4 estrellas o más y sin web son los mejores candidatos." },
-          { "h": "Comprueba canales de contacto", "p": "Prioriza fichas con teléfono o WhatsApp activo." },
-          { "h": "Repite el mismo nicho en zonas vecinas", "p": "Mantener el sector acelera la creación de tus siguientes demos." }
+          {
+            "h": "Elige un nicho que conozcas",
+            "p": "Sectores como dentistas, salones, clínicas o restaurantes venden confianza y citas."
+          },
+          {
+            "h": "Usa un barrio concreto, no todo el país",
+            "p": "Un barrio específico mantiene la lista manejable y permite personalizar cada nota."
+          },
+          {
+            "h": "Empieza con 12 a 25 fichas",
+            "p": "Es suficiente para auditar, ordenar y contactar sin desperdiciar créditos."
+          },
+          {
+            "h": "Busca reseñas altas y web ausente",
+            "p": "Negocios con 4 estrellas o más y sin web son los mejores candidatos."
+          },
+          {
+            "h": "Comprueba canales de contacto",
+            "p": "Prioriza fichas con teléfono o WhatsApp activo."
+          },
+          {
+            "h": "Repite el mismo nicho en zonas vecinas",
+            "p": "Mantener el sector acelera la creación de tus siguientes demos."
+          }
         ]
       },
       "pricing-the-website-offer": {
-        "title": "Cómo presentar la oferta de ₹15,000",
+        "title": "Cómo presentar tu oferta web",
         "description": "Cómo separar el precio de tu servicio del coste de la herramienta.",
         "alt": "Etiqueta de precio y monedas junto a un comercio local",
         "sections": [
-          { "h": "Dos precios distintos", "p": "Los planes de Slingif corresponden al software; ₹15,000 es la oferta única que presentas al comercio local." },
-          { "h": "Menciona el precio tras la demo", "p": "El primer mensaje por WhatsApp busca interés en la demo, no cerrar el precio en frío." },
-          { "h": "Pago único sin cuotas mensuales", "p": "Destaca que no hay cuota mensual obligatoria por el lanzamiento básico." },
-          { "h": "Usa las estimaciones con honestidad", "p": "Explica que el cálculo mensual es una referencia estimada basada en reseñas y presencia web." },
-          { "h": "Ajusta el alcance al precio", "p": "Una web local enfocada incluye diseño móvil, reservas por WhatsApp, servicios, reseñas y mapa." },
-          { "h": "Consigue primero un sí pequeño", "p": "Tras el interés inicial, revisa la demo y acuerda fotos, horarios y pago fuera de la herramienta." }
+          {
+            "h": "Dos precios distintos",
+            "p": "Los planes de Slingif corresponden al software; tu oferta única en Configuración es el precio que presentas al comercio local."
+          },
+          {
+            "h": "Menciona el precio tras la demo",
+            "p": "El primer mensaje por WhatsApp busca interés en la demo, no cerrar el precio en frío."
+          },
+          {
+            "h": "Pago único sin cuotas mensuales",
+            "p": "Destaca que no hay cuota mensual obligatoria por el lanzamiento básico."
+          },
+          {
+            "h": "Usa las estimaciones con honestidad",
+            "p": "Explica que el cálculo mensual es una referencia estimada basada en reseñas y presencia web."
+          },
+          {
+            "h": "Ajusta el alcance al precio",
+            "p": "Una web local enfocada incluye diseño móvil, reservas por WhatsApp, servicios, reseñas y mapa."
+          },
+          {
+            "h": "Consigue primero un sí pequeño",
+            "p": "Tras el interés inicial, revisa la demo y acuerda fotos, horarios y pago fuera de la herramienta."
+          }
         ]
       }
     }
@@ -480,9 +634,24 @@
     "ctaBody": "Puedes revisar una web, estimar una cifra o redactar un mensaje antes de ejecutar una búsqueda completa en tu espacio.",
     "startFree": "Empezar gratis →",
     "cards": [
-      { "slug": "website-audit", "title": "Auditoría web", "body": "Introduce una URL y comprueba las reglas de auditoría al instante.", "alt": "Ventana de navegador con lupa y medidor" },
-      { "slug": "lost-revenue-calculator", "title": "Calculadora de ingresos perdidos", "body": "Estima las rupias mensuales según reseñas y presencia web.", "alt": "Calculadora junto a monedas y una tienda" },
-      { "slug": "pitch-generator", "title": "Generador de pitch", "body": "Convierte nombre, nota, reseñas y brecha en un mensaje de WhatsApp.", "alt": "Resortera, lápiz y burbuja de mensaje" }
+      {
+        "slug": "website-audit",
+        "title": "Auditoría web",
+        "body": "Introduce una URL y comprueba las reglas de auditoría al instante.",
+        "alt": "Ventana de navegador con lupa y medidor"
+      },
+      {
+        "slug": "lost-revenue-calculator",
+        "title": "Calculadora de ingresos perdidos",
+        "body": "Estima las rupias mensuales según reseñas y presencia web.",
+        "alt": "Calculadora junto a monedas y una tienda"
+      },
+      {
+        "slug": "pitch-generator",
+        "title": "Generador de pitch",
+        "body": "Convierte nombre, nota, reseñas y brecha en un mensaje de WhatsApp.",
+        "alt": "Resortera, lápiz y burbuja de mensaje"
+      }
     ],
     "audit": {
       "title": "Auditoría web",
@@ -495,23 +664,34 @@
       "pageSpeed": "PageSpeed:",
       "loadTime": "Tiempo de carga:",
       "notMeasured": "No medido",
-      "estPrefix": "Estimado ₹",
+      "estPrefix": "Estimado",
       "estSuffix": "/ mes",
       "disclaimer": "Estimación comercial, no ingresos medidos.",
       "startFree": "Empezar gratis →"
     },
     "calculator": {
       "title": "Calculadora de ingresos perdidos",
-      "body": "Usa la fórmula de auditoría: mínimo ₹20,000 + reseñas × 400 + ₹30,000 si no hay sitio web.",
+      "body": "Usa la fórmula de auditoría: base 20,000 + reseñas × 400 + 30,000 sin sitio web, en la moneda elegida.",
       "alt": "Calculadora junto a monedas y un comercio local",
       "reviewsLabel": "Reseñas",
       "hasWebsiteLabel": "Tiene sitio web",
       "nicheLabel": "Nicho",
       "nicheNote": "El nicho se guarda para tu nota; la estimación depende de reseñas y existencia de web.",
-      "estPrefix": "Estimado ₹ / mes ·",
+      "estPrefix": "Estimado / mes ·",
       "disclaimer": "Estimación comercial, no ingresos reales.",
       "startFree": "Empezar gratis →",
-      "niches": ["Dentista", "Salón", "Clínica", "Spa", "Gimnasio", "Restaurante", "Cafetería", "Abogado", "Médico", "Academia"]
+      "niches": [
+        "Dentista",
+        "Salón",
+        "Clínica",
+        "Spa",
+        "Gimnasio",
+        "Restaurante",
+        "Cafetería",
+        "Abogado",
+        "Médico",
+        "Academia"
+      ]
     },
     "pitch": {
       "title": "Generador de pitch",
@@ -534,7 +714,13 @@
     "alt": "Tiendas locales junto a vista previa web",
     "banner": "Datos de ejemplo — regístrate para buscar tu propio nicho y ciudad.",
     "startFree": "Empezar gratis →",
-    "steps": ["Buscar", "Auditar", "Ordenar", "Crear", "Contacto"],
+    "steps": [
+      "Buscar",
+      "Auditar",
+      "Ordenar",
+      "Crear",
+      "Contacto"
+    ],
     "hasSite": "Tiene web",
     "noSite": "Sin web",
     "reviewsSuffix": "reseñas",
@@ -580,30 +766,72 @@
   },
   "privacyPage": {
     "title": "Política de privacidad",
-    "updated": "Última actualización: 12 de diciembre de 2026",
+    "updated": "Última actualización: 23 de diciembre de 2026",
     "alt": "Tienda con candado, escudo y llave",
     "sections": [
-      { "h": "1. Qué guarda esta versión", "p": "Guarda tus respuestas iniciales, preferencias y la ejecución actual de tu cuenta autenticada." },
-      { "h": "2. Datos públicos de negocios", "p": "Las búsquedas leen fichas públicas: nombre, categoría, dirección, teléfono, web, nota y reseñas." },
-      { "h": "3. Claves API", "p": "Las claves de servidor permanecen en el entorno de ejecución; el navegador nunca almacena claves secretas." },
-      { "h": "4. Contraseñas", "p": "La autenticación se gestiona mediante el proveedor de acceso; las sesiones demo no almacenan contraseñas." },
-      { "h": "5. Mensajes", "p": "Los textos son borradores. Tú decides si los envías y eres responsable de cada contacto." },
-      { "h": "6. Estimaciones", "p": "Las cifras en rupias son estimaciones comerciales, no ingresos verificados." },
-      { "h": "7. Pagos", "p": "Esta versión no procesa pagos." }
+      {
+        "h": "1. Qué guarda esta versión",
+        "p": "Guarda tus respuestas iniciales, preferencias y la ejecución actual de tu cuenta autenticada."
+      },
+      {
+        "h": "2. Datos públicos de negocios",
+        "p": "Las búsquedas leen fichas públicas: nombre, categoría, dirección, teléfono, web, nota y reseñas."
+      },
+      {
+        "h": "3. Claves API",
+        "p": "Las claves de servidor permanecen en el entorno de ejecución; el navegador nunca almacena claves secretas."
+      },
+      {
+        "h": "4. Contraseñas",
+        "p": "La autenticación se gestiona mediante el proveedor de acceso; las sesiones demo no almacenan contraseñas."
+      },
+      {
+        "h": "5. Mensajes",
+        "p": "Los textos son borradores. Tú decides si los envías y eres responsable de cada contacto."
+      },
+      {
+        "h": "6. Estimaciones",
+        "p": "Las cifras en rupias son estimaciones comerciales, no ingresos verificados."
+      },
+      {
+        "h": "7. Pagos",
+        "p": "Las suscripciones de pago (Pro y Studio) se procesan a través de Dodo Payments como Merchant of Record. Dodo gestiona datos de pago, impuestos VAT/GST, facturas y contracargos. Slingif solo almacena el ID de suscripción, plan y estado. Soporte: hello@slingif.com."
+      }
     ]
   },
   "termsPage": {
     "title": "Términos y condiciones",
-    "updated": "Última actualización: 12 de diciembre de 2026",
+    "updated": "Última actualización: 23 de diciembre de 2026",
     "alt": "Pergamino junto a tienda local y pluma",
     "sections": [
-      { "h": "1. La herramienta", "p": "Slingif ayuda a encontrar fichas públicas de negocios, auditar webs, ordenar leads y redactar borradores." },
-      { "h": "2. Directorios públicos", "p": "Debes respetar las normas del canal que utilices al contactar con cada empresa." },
-      { "h": "3. Responsabilidad de envío", "p": "La herramienta no envía mensajes automáticamente; tú gestionas consentimiento, frecuencia y contenido." },
-      { "h": "4. Estimaciones", "p": "Las puntuaciones y cálculos son ayudas de prospección, no asesoramiento financiero." },
-      { "h": "5. Alojamiento de demos", "p": "La generación y el hosting web ocurren en herramientas externas." },
-      { "h": "6. Pagos", "p": "Esta versión no procesa pagos, suscripciones ni la tarifa de ₹15,000." },
-      { "h": "7. Acceso", "p": "El acceso autenticado y la demo están sujetos a disponibilidad del servicio." }
+      {
+        "h": "1. La herramienta",
+        "p": "Slingif ayuda a encontrar fichas públicas de negocios, auditar webs, ordenar leads y redactar borradores."
+      },
+      {
+        "h": "2. Directorios públicos",
+        "p": "Debes respetar las normas del canal que utilices al contactar con cada empresa."
+      },
+      {
+        "h": "3. Responsabilidad de envío",
+        "p": "La herramienta no envía mensajes automáticamente; tú gestionas consentimiento, frecuencia y contenido."
+      },
+      {
+        "h": "4. Estimaciones",
+        "p": "Las puntuaciones y cálculos son ayudas de prospección, no asesoramiento financiero."
+      },
+      {
+        "h": "5. Alojamiento de demos",
+        "p": "La generación y el hosting web ocurren en herramientas externas."
+      },
+      {
+        "h": "6. Pagos",
+        "p": "Los planes de pago de Slingif (Pro: $19/mes o $190/año; Studio: $39/mes o $390/año) se facturan mediante Dodo Payments (Merchant of Record). Puedes cancelar en cualquier momento desde Configuración → Facturación; mantendrás acceso hasta el final del periodo pagado. Consulta /refund-policy. Soporte: hello@slingif.com."
+      },
+      {
+        "h": "7. Acceso",
+        "p": "El acceso autenticado y la demo están sujetos a disponibilidad del servicio."
+      }
     ]
   }
 }

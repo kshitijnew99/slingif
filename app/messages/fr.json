@@ -229,7 +229,7 @@
     },
     "pricing": {
       "heading": "Commencez avec la démo gratuite.",
-      "sub": "Ces tarifs concernent l'outil Slingif uniquement, indépendamment du forfait de ₹15,000 proposé au commerce local.",
+      "sub": "Ces tarifs concernent l'outil Slingif uniquement, indépendamment de votre propre tarif forfaitaire proposé au commerce local.",
       "featuresLabel": "Fonctionnalités",
       "mostPopular": "Le plus populaire",
       "choose": "Choisir →",
@@ -239,17 +239,17 @@
       "columns": {
         "free": {
           "name": "Démo gratuite",
-          "price": "Gratuit",
+          "price": "$0",
           "blurb": "Jeu d'essai Bandra, sans clé requise."
         },
         "pro": {
           "name": "Pro",
-          "price": "Bientôt",
+          "price": "$19/mo",
           "blurb": "Votre propre niche et ville."
         },
         "studio": {
           "name": "Studio",
-          "price": "Bientôt",
+          "price": "$39/mo",
           "blurb": "Pour un petit studio. Détails à venir."
         }
       },
@@ -425,11 +425,11 @@
     "yes": "Oui",
     "noSiteAtAll": "Aucun site",
     "avgPageSpeed": "PageSpeed moyen",
-    "estLostPerMo": "Est. ₹ / mois",
+    "estLostPerMo": "Est. / mois (ex.)",
     "rankPrefix": "Rang ·",
     "perMo": "/mois",
     "allRanked": "Tous classés",
-    "lostPerMo": "Est. ₹ perdus / mois",
+    "lostPerMo": "Est. perdus / mois",
     "select": "Choisir",
     "selected": "Choisi",
     "none": "Aucun",
@@ -445,7 +445,7 @@
   "samplePlaybooks": {
     "sampleKicker": "Résultat exemple · démo",
     "reviewsLabel": "avis",
-    "estPrefix": "Estimé ₹",
+    "estPrefix": "Estimation (ex.)",
     "estSuffix": "/ mois",
     "draftTitle": "Brouillon WhatsApp",
     "draftBadge": "Hinglish",
@@ -591,13 +591,13 @@
         ]
       },
       "pricing-the-website-offer": {
-        "title": "Présenter l'offre à ₹15,000",
+        "title": "Présenter votre offre web",
         "description": "Distinguer le prix du site de celui de l'outil.",
         "alt": "Étiquette de prix à côté d'une boutique locale",
         "sections": [
           {
             "h": "Deux tarifs distincts",
-            "p": "₹15,000 est votre prestation unique facturée au client final."
+            "p": "Le tarif configuré dans vos paramètres est votre prestation unique facturée au client final."
           },
           {
             "h": "Annoncez le prix après la démo",
@@ -660,20 +660,20 @@
       "pageSpeed": "PageSpeed :",
       "loadTime": "Temps de chargement :",
       "notMeasured": "Non mesuré",
-      "estPrefix": "Estimé ₹",
+      "estPrefix": "Estimé",
       "estSuffix": "/ mois",
       "disclaimer": "Estimation commerciale, non mesurée.",
       "startFree": "Essai gratuit →"
     },
     "calculator": {
       "title": "Calculateur de manque à gagner",
-      "body": "Utilise la règle d'audit : minimum ₹20,000 + avis × 400 + ₹30,000 sans site internet.",
+      "body": "Utilise la règle d'audit : base 20,000 + avis × 400 + 30,000 sans site internet, dans votre devise.",
       "alt": "Calculatrice et boutique locale",
       "reviewsLabel": "Avis",
       "hasWebsiteLabel": "Possède un site internet",
       "nicheLabel": "Niche",
       "nicheNote": "La niche est notée pour référence ; l'estimation repose sur les avis et le site.",
-      "estPrefix": "Estimé ₹ / mois ·",
+      "estPrefix": "Estimé / mois ·",
       "disclaimer": "Estimation commerciale, non mesurée.",
       "startFree": "Essai gratuit →",
       "niches": [
@@ -762,7 +762,7 @@
   },
   "privacyPage": {
     "title": "Politique de confidentialité",
-    "updated": "Dernière mise à jour : 12 décembre 2026",
+    "updated": "Dernière mise à jour : 23 décembre 2026",
     "alt": "Boutique avec cadenas, bouclier et clé",
     "sections": [
       {
@@ -791,13 +791,13 @@
       },
       {
         "h": "7. Paiements",
-        "p": "Cette version ne traite aucun paiement."
+        "p": "Les abonnements payants (Pro et Studio) sont traités par Dodo Payments en tant que Merchant of Record (taxes, factures, fraude et litiges). Slingif ne conserve pas vos données bancaires, uniquement l'identifiant et le statut de l'abonnement. Support : hello@slingif.com."
       }
     ]
   },
   "termsPage": {
     "title": "Conditions d'utilisation",
-    "updated": "Dernière mise à jour : 12 décembre 2026",
+    "updated": "Dernière mise à jour : 23 décembre 2026",
     "alt": "Parchemin vérifié près d'une boutique locale",
     "sections": [
       {
@@ -822,7 +822,7 @@
       },
       {
         "h": "6. Paiements",
-        "p": "Aucun paiement n'est encaissé dans cette version."
+        "p": "Les abonnements Slingif (Pro : 19 $/mois ou 190 $/an ; Studio : 39 $/mois ou 390 $/an) sont facturés par Dodo Payments (Merchant of Record). Résiliation à tout moment dans Paramètres → Facturation ; l'accès reste actif jusqu'à la fin de la période payée. Voir /refund-policy. Support : hello@slingif.com."
       },
       {
         "h": "7. Connexion",

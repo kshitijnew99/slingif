@@ -7,6 +7,8 @@ import { usePipeline, type LeadStatus } from "@/components/dashboard/pipeline-co
 import { PageHead } from "@/components/dashboard/PageHead";
 import { scoreLead } from "@/lib/scoring";
 import { buildOutreach } from "@/lib/outreach";
+import { formatLeadEstimate } from "@/lib/currency";
+import { readPrefs } from "@/lib/session";
 
 const STATUSES: LeadStatus[] = ["New", "Contacted", "Replied", "Won", "Lost"];
 
@@ -29,7 +31,14 @@ export default function LeadDetailPage() {
     );
   }
 
-  const draft = ranked ? buildOutreach(ranked, "whatsapp", "hinglish").first.replace("[your-demo-link]", meta.demoUrl || "[your-demo-link]") : "";
+  const prefs = readPrefs();
+  const draft = ranked
+    ? buildOutreach(ranked, "whatsapp", prefs.language, {
+        offerPrice: prefs.offerPrice,
+        offerCurrency: prefs.offerCurrency,
+        senderName: prefs.name,
+      }).first.replace("[your-demo-link]", meta.demoUrl || "[your-demo-link]")
+    : "";
 
   return (
     <div>
@@ -48,7 +57,7 @@ export default function LeadDetailPage() {
             <>
               <p>PageSpeed {audit.pageSpeedScore || "—"}</p>
               <p className="mt-2">{audit.biggestGap}</p>
-              <p className="mt-2 font-semibold">₹{audit.estLostRevenuePerMonth.toLocaleString("en-IN")} / month estimate</p>
+              <p className="mt-2 font-semibold">{formatLeadEstimate(audit.estLostRevenuePerMonth, lead, prefs.offerCurrency)} / month estimate</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 {audit.gaps.map((g) => <span key={g} className="rounded-full bg-[var(--cream)] px-2 py-0.5 text-xs">{g}</span>)}
               </div>

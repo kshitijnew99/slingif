@@ -11,6 +11,7 @@ import { IncompleteState } from "./IncompleteState";
 import { MessageCircle, Mail, Camera, Copy, ExternalLink, Sparkles } from "lucide-react";
 import type { RankedLead, OutreachChannel, OutreachLanguage } from "@/lib/types";
 import { buildOutreach } from "@/lib/outreach";
+import { readPrefs } from "@/lib/session";
 import { toast } from "sonner";
 
 export function Phase5Outreach({
@@ -23,13 +24,18 @@ export function Phase5Outreach({
   embedded?: boolean;
 }) {
   const [channel, setChannel] = useState<OutreachChannel>("whatsapp");
-  const [lang, setLang] = useState<OutreachLanguage>("hinglish");
+  const [lang, setLang] = useState<OutreachLanguage>(() => readPrefs().language);
   const [message, setMessage] = useState("");
   const [followUp, setFollowUp] = useState("");
 
   useEffect(() => {
     if (!selected) return;
-    const m = buildOutreach(selected, channel, lang);
+    const prefs = readPrefs();
+    const m = buildOutreach(selected, channel, lang, {
+      offerPrice: prefs.offerPrice,
+      offerCurrency: prefs.offerCurrency,
+      senderName: prefs.name,
+    });
     // eslint-disable-next-line react-hooks/set-state-in-effect -- drafts follow the selected lead, channel, and language
     setMessage(m.first);
     setFollowUp(m.followUp);

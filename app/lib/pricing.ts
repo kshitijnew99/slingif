@@ -1,31 +1,211 @@
 import { brand } from "@/lib/brand";
 
-/** TODO(pricing): tool prices are undecided. These labels are placeholders, not final prices. */
+export type PlanId = "free" | "pro" | "studio";
+export type PaidPlanId = Exclude<PlanId, "free">;
+export type BillingInterval = "month" | "year";
+
+export type PlanLimits = {
+  liveScrapeRunsPerMonth: number;
+  maxLeadsPerRun: number;
+  maxSavedLeads: number;
+  maxSavedRuns: number;
+  launchVideo: boolean;
+  aeoGeoSeo: boolean;
+  supportTier: string;
+};
+
+export type PlanDefinition = {
+  id: PlanId;
+  name: string;
+  tagline: string;
+  popular?: boolean;
+  monthlyUsd: number;
+  yearlyUsd: number;
+  limits: PlanLimits;
+  highlights: string[];
+};
+
+export const PLANS: readonly PlanDefinition[] = [
+  {
+    id: "free",
+    name: "Free",
+    tagline: "Explore the seeded demo run with zero API keys.",
+    monthlyUsd: 0,
+    yearlyUsd: 0,
+    limits: {
+      liveScrapeRunsPerMonth: 0,
+      maxLeadsPerRun: 12,
+      maxSavedLeads: 25,
+      maxSavedRuns: 1,
+      launchVideo: false,
+      aeoGeoSeo: false,
+      supportTier: "Community & FAQ",
+    },
+    highlights: [
+      "Seeded Bandra demo walkthrough",
+      "Audit, Rank, Build & Outreach previews",
+      "Up to 12 demo leads & 1 project",
+      "70 design styles + 8 layout archetypes",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    tagline: "For freelancers running live local outreach every week.",
+    popular: true,
+    monthlyUsd: 19,
+    yearlyUsd: 190,
+    limits: {
+      liveScrapeRunsPerMonth: 25,
+      maxLeadsPerRun: 25,
+      maxSavedLeads: 500,
+      maxSavedRuns: 20,
+      launchVideo: false,
+      aeoGeoSeo: true,
+      supportTier: "Standard email support",
+    },
+    highlights: [
+      "25 live niche & city searches / month",
+      "Up to 25 leads per search",
+      "500 saved leads across 20 projects",
+      "AEO, GEO & SEO checklists",
+      "Standard email support",
+    ],
+  },
+  {
+    id: "studio",
+    name: "Studio",
+    tagline: "For small studios scaling multi-city client pipelines.",
+    monthlyUsd: 39,
+    yearlyUsd: 390,
+    limits: {
+      liveScrapeRunsPerMonth: 100,
+      maxLeadsPerRun: 50,
+      maxSavedLeads: 2500,
+      maxSavedRuns: 100,
+      launchVideo: true,
+      aeoGeoSeo: true,
+      supportTier: "Priority email support",
+    },
+    highlights: [
+      "Everything in Pro",
+      "Launch video workflow included",
+      "100 live searches / month (4× Pro)",
+      "Up to 50 leads per search & 2,500 saved leads",
+      "Priority email support",
+    ],
+  },
+] as const;
+
+export const PLAN_BY_ID: Record<PlanId, PlanDefinition> = {
+  free: PLANS[0],
+  pro: PLANS[1],
+  studio: PLANS[2],
+};
+
+export const ANNUAL_BADGE = "2 months free";
+
+export const PRICING_FAQ = [
+  {
+    q: "Is my client website price the same as my Slingif subscription?",
+    a: "No. Free, Pro, and Studio cover the Slingif software subscription. Whatever one-time fee you charge a local business for a website is set by you in Settings and paid directly between you and your client.",
+  },
+  {
+    q: "Which currencies and payment methods are supported?",
+    a: "Global subscription pricing is listed in USD. Checkout is processed by Dodo Payments (Merchant of Record), which supports major cards and local payment methods including INR and UPI for Indian customers.",
+  },
+  {
+    q: "How does annual billing work?",
+    a: "Annual plans are billed once per year and include 2 months free compared to monthly billing: Pro is $190/year (instead of $228) and Studio is $390/year (instead of $468).",
+  },
+  {
+    q: "What happens if I cancel?",
+    a: "You can cancel anytime from Billing settings. Your paid features remain active until the end of your current billing period, and you will not be charged again.",
+  },
+  {
+    q: "Who issues my invoice and handles taxes?",
+    a: "Dodo Payments acts as Merchant of Record and handles global VAT, GST, sales tax, invoices, receipts, and payment security on every subscription order.",
+  },
+] as const;
+
+export type CheckoutAvailability = {
+  pro: { month: boolean; year: boolean };
+  studio: { month: boolean; year: boolean };
+};
+
+/** Server-side only helper: resolves the Dodo Payments product ID from env vars. */
+export function getDodoProductId(plan: PaidPlanId, interval: BillingInterval): string | null {
+  const map: Record<PaidPlanId, Record<BillingInterval, string | undefined>> = {
+    pro: {
+      month: process.env.DODO_PRO_MONTHLY_PRODUCT_ID,
+      year: process.env.DODO_PRO_YEARLY_PRODUCT_ID,
+    },
+    studio: {
+      month: process.env.DODO_STUDIO_MONTHLY_PRODUCT_ID,
+      year: process.env.DODO_STUDIO_YEARLY_PRODUCT_ID,
+    },
+  };
+  const val = map[plan][interval]?.trim();
+  return val ? val : null;
+}
+
+/** Server-side only helper: checks which paid plan+interval checkouts have product IDs configured. */
+export function getCheckoutAvailability(): CheckoutAvailability {
+  const apiReady = Boolean(process.env.DODO_API_KEY?.trim());
+  return {
+    pro: {
+      month: apiReady && Boolean(getDodoProductId("pro", "month")),
+      year: apiReady && Boolean(getDodoProductId("pro", "year")),
+    },
+    studio: {
+      month: apiReady && Boolean(getDodoProductId("studio", "month")),
+      year: apiReady && Boolean(getDodoProductId("studio", "year")),
+    },
+  };
+}
+
+/** Server-side only helper: maps a Dodo product ID back to { plan, interval }. */
+export function resolvePlanFromProductId(
+  productId: string | null | undefined,
+): { plan: PaidPlanId; interval: BillingInterval } | null {
+  if (!productId) return null;
+  const trimmed = productId.trim();
+  for (const plan of ["pro", "studio"] as const) {
+    for (const interval of ["month", "year"] as const) {
+      if (getDodoProductId(plan, interval) === trimmed) {
+        return { plan, interval };
+      }
+    }
+  }
+  return null;
+}
+
+/** Compatibility export derived from the single source of truth PLANS config. */
 export const TOOL_PRICING = {
-  note: `These prices are for the ${brand.name} tool itself. They are separate from the ₹15,000 website offer a freelancer makes to a local business.`,
+  note: `These prices are for the ${brand.name} software subscription (billed via Dodo Payments, Merchant of Record). They are separate from the one-time website offer you set for a local business.`,
   columns: [
-    { id: "free", name: "Free demo run", price: "Free", blurb: "Seeded Bandra run, no keys required." },
-    { id: "pro", name: "Pro", price: "Coming soon", blurb: "Your own niche and city.", popular: true },
-    { id: "studio", name: "Studio", price: "Coming soon", blurb: "For a small studio. Details later." },
+    { id: "free", name: "Free", price: "$0", blurb: PLAN_BY_ID.free.tagline },
+    { id: "pro", name: "Pro", price: "$19/mo", blurb: PLAN_BY_ID.pro.tagline, popular: true },
+    { id: "studio", name: "Studio", price: "$39/mo", blurb: PLAN_BY_ID.studio.tagline },
   ],
   groups: [
     {
-      name: "Features",
+      name: "Pipeline & limits",
       rows: [
-        { label: "Scraping", free: true, pro: true, studio: true },
-        { label: "Auditing", free: true, pro: true, studio: true },
-        { label: "Ranking", free: true, pro: true, studio: true },
-        { label: "Building", free: true, pro: true, studio: true },
-        { label: "Outreach", free: true, pro: true, studio: true },
+        { label: "Seeded demo run", free: true, pro: true, studio: true },
+        { label: "Live searches / month", free: "0", pro: "25", studio: "100" },
+        { label: "Leads per search", free: "12 demo", pro: "25", studio: "50" },
+        { label: "Saved leads", free: "25", pro: "500", studio: "2,500" },
+        { label: "Saved projects", free: "1", pro: "20", studio: "100" },
       ],
     },
     {
-      name: "Platform",
+      name: "Platform & support",
       rows: [
-        { label: "AEO", free: false, pro: true, studio: true },
-        { label: "GEO", free: false, pro: true, studio: true },
-        { label: "SEO", free: false, pro: true, studio: true },
+        { label: "Audit, Rank, Build & Outreach", free: true, pro: true, studio: true },
+        { label: "AEO, GEO & SEO checklists", free: false, pro: true, studio: true },
         { label: "Launch video", free: false, pro: false, studio: true },
+        { label: "Priority support", free: false, pro: false, studio: true },
       ],
     },
   ],

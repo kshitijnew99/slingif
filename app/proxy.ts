@@ -10,6 +10,8 @@ const NON_LOCALIZED_EXACT = new Set([
   "/signup",
   "/onboarding",
   "/verify-error",
+  "/pricing",
+  "/refund-policy",
   "/small-business-lead-generation",
   "/local-business-leads",
   "/tools/businesses-near-me-without-website",

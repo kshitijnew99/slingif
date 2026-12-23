@@ -18,8 +18,8 @@ const FAQ = [
     a: "Instead of exporting a raw spreadsheet, Slingif separates Audit and Ranking, writes one biggest-gap sentence per listing, drafts a demo prompt for Lovable, Bolt, Claude Code, or Codex, and prepares editable WhatsApp, email, or Instagram outreach that you send manually.",
   },
   {
-    q: "Are the rupee figures on leads real measured revenue?",
-    a: "No. Every rupee figure is a sales estimate calculated from review count and whether a website exists—meant purely as a pitch conversation aid, never as audited revenue.",
+    q: "Are the monthly revenue figures on leads real measured revenue?",
+    a: "No. Every figure (shown in your selected currency, or INR in the Bandra demo) is a sales estimate calculated from review count and whether a website exists—meant purely as a pitch conversation aid, never as audited revenue.",
   },
 ] as const;
 
@@ -75,7 +75,7 @@ export default function SmallBusinessLeadGenerationPage() {
             , gyms) and a single neighbourhood so the list stays personal and easy to review.
           </li>
           <li>
-            <strong>Audit:</strong> Record one biggest-gap sentence per business—missing site, broken SSL warning, slow mobile load, or no WhatsApp booking—alongside a clearly labelled monthly rupee estimate.
+            <strong>Audit:</strong> Record one biggest-gap sentence per business—missing site, broken SSL warning, slow mobile load, or no WhatsApp booking—alongside a clearly labelled monthly sales estimate in your currency.
           </li>
           <li>
             <strong>Ranking:</strong> Score each prospect from 0 to 100 based on website gap, review count, star rating, contact availability, and category fit so the strongest web design leads sit at the top.
@@ -84,7 +84,7 @@ export default function SmallBusinessLeadGenerationPage() {
             <strong>Build Demo:</strong> Turn the top prospect into a structured prompt for Lovable, Bolt, Claude Code, or Codex, and preview it before messaging. Hosting stays with you.
           </li>
           <li>
-            <strong>Outreach:</strong> Draft an editable Hinglish or English first message for WhatsApp (demo-first, no price up front), plus a day-3 follow-up and optional email draft mentioning the ₹15,000 one-time build.
+            <strong>Outreach:</strong> Draft an editable Hinglish or English first message for WhatsApp (demo-first, no price up front), plus a day-3 follow-up and optional email draft using your configured one-time build price (or price-free if unset).
           </li>
         </ol>
 

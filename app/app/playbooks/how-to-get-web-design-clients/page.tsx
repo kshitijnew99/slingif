@@ -10,8 +10,8 @@ const FAQ = [
     a: "Local business owners rarely browse freelancer portfolios. When they open a 30-second preview built around their own name, reviews, and neighbourhood, they immediately see what customers are missing today.",
   },
   {
-    q: "When should I mention the ₹15,000 one-time price?",
-    a: "Keep the first WhatsApp note focused on their rating, one specific gap, and the free demo link—ask only for a YES/NO reply. Save the ₹15,000 one-time (zero monthly fee) offer for your email draft or after they view the demo.",
+    q: "When should I mention my one-time website price?",
+    a: "Keep the first WhatsApp note focused on their rating, one specific gap, and the free demo link—ask only for a YES/NO reply. Save your configured one-time (zero monthly fee) offer for your email draft or after they view the demo.",
   },
   {
     q: "How do I generate a demo quickly for a prospect?",
@@ -72,7 +72,7 @@ export default function HowToGetWebDesignClientsPlaybook() {
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">Step 3: Keep pricing clean after interest</h2>
         <p className="mt-3">
-          Once an owner sees the preview and replies positively, present a focused ₹15,000 one-time website launch with zero monthly tool confusion—mobile layout, WhatsApp CTA, services, reviews, and map pin—keeping hosting and final payments directly under your agreement.
+          Once an owner sees the preview and replies positively, present your focused one-time website launch price with zero monthly tool confusion—mobile layout, WhatsApp CTA, services, reviews, and map pin—keeping hosting and final payments directly under your agreement.
         </p>
 
         <SeoFaqSection items={FAQ} />

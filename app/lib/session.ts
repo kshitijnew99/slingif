@@ -1,3 +1,5 @@
+import { defaultCurrencyForLanguage, normalizeOfferCurrency, type OfferCurrency } from "./currency";
+
 export const SESSION_KEY = "slingif:demo-session";
 export const ONBOARDING_KEY = "slingif:onboarding";
 export const PREFS_KEY = "slingif:prefs";
@@ -46,6 +48,7 @@ export type Prefs = {
   email: string;
   whatsapp: string;
   offerPrice: number;
+  offerCurrency: OfferCurrency;
   language: "hinglish" | "english";
   dailyLimit: number;
   platform: string;
@@ -60,7 +63,8 @@ export const DEFAULT_PREFS: Prefs = {
   name: "",
   email: "",
   whatsapp: "",
-  offerPrice: 15000,
+  offerPrice: 0,
+  offerCurrency: "USD",
   language: "hinglish",
   dailyLimit: 10,
   platform: "lovable",
@@ -142,7 +146,16 @@ export function readPrefs(): Prefs {
   if (!key) return DEFAULT_PREFS;
   try {
     const raw = localStorage.getItem(key);
-    return raw ? { ...DEFAULT_PREFS, ...(JSON.parse(raw) as Partial<Prefs>) } : DEFAULT_PREFS;
+    if (!raw) return DEFAULT_PREFS;
+    const parsed = JSON.parse(raw) as Partial<Prefs>;
+    const language = parsed.language === "english" ? "english" : DEFAULT_PREFS.language;
+    return {
+      ...DEFAULT_PREFS,
+      ...parsed,
+      language,
+      offerPrice: typeof parsed.offerPrice === "number" && Number.isFinite(parsed.offerPrice) && parsed.offerPrice > 0 ? parsed.offerPrice : 0,
+      offerCurrency: normalizeOfferCurrency(parsed.offerCurrency, language ?? defaultCurrencyForLanguage(language)),
+    };
   } catch {
     return DEFAULT_PREFS;
   }

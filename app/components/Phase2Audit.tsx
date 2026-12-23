@@ -9,8 +9,10 @@ import { Progress } from "@/components/ui/progress";
 import { Checkbox } from "@/components/ui/checkbox";
 import { PhaseShell } from "./PhaseShell";
 import { IncompleteState } from "./IncompleteState";
-import { Loader2, AlertTriangle, IndianRupee, Gauge, Star, Phone, MessageCircle, Globe } from "lucide-react";
+import { Loader2, AlertTriangle, Gauge, Star, Phone, MessageCircle, Globe } from "lucide-react";
 import type { Lead, AuditResult } from "@/lib/types";
+import { convertInrEstimate, formatLeadEstimate, formatMoney, inferLeadCurrency } from "@/lib/currency";
+import { readPrefs } from "@/lib/session";
 import { toast } from "sonner";
 
 export function Phase2Audit({
@@ -31,6 +33,7 @@ export function Phase2Audit({
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState(0);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const { offerCurrency } = readPrefs();
 
   // Default-select all leads on mount or when leads change
   useEffect(() => {
@@ -93,7 +96,12 @@ export function Phase2Audit({
   }
 
   const auditedCount = Object.keys(audits).length;
-  const totalLost = Object.values(audits).reduce((s, a) => s + (a?.estLostRevenuePerMonth ?? 0), 0);
+  const displayCurrency = leads[0] ? inferLeadCurrency(leads[0], offerCurrency) : offerCurrency;
+  const totalLost = leads.reduce((sum, l) => {
+    const a = audits[l.id];
+    if (!a) return sum;
+    return sum + convertInrEstimate(a.estLostRevenuePerMonth, displayCurrency);
+  }, 0);
 
   // Incomplete state: Phase 1 not run yet
   if (leads.length === 0) {
@@ -152,9 +160,9 @@ export function Phase2Audit({
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground">Est. ₹ lost / month</div>
+            <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground">Est. lost / month</div>
             <div className="font-display text-3xl tabular-nums flex items-center mt-2">
-              <IndianRupee className="h-6 w-6" strokeWidth={1.5} />{totalLost.toLocaleString("en-IN")}
+              {formatMoney(totalLost, displayCurrency)}
             </div>
           </CardContent>
         </Card>
@@ -256,7 +264,7 @@ export function Phase2Audit({
                         <div className="flex-1 min-w-0">
                           <div className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">Est. lost / mo</div>
                           <div className="font-display text-lg tabular-nums flex items-center mt-0.5">
-                            <IndianRupee className="h-3.5 w-3.5" strokeWidth={1.5} />{a.estLostRevenuePerMonth.toLocaleString("en-IN")}
+                            {formatLeadEstimate(a.estLostRevenuePerMonth, lead, offerCurrency)}
                           </div>
                         </div>
                       </div>

@@ -13,7 +13,7 @@ import { FooterLanguageLinks, LanguageSwitcher } from "@/components/marketing/La
 const LINKS = [
   { href: "/#features", key: "features" },
   { href: "/tools", key: "tools" },
-  { href: "/#pricing", key: "pricing" },
+  { href: "/pricing", key: "pricing" },
   { href: "/#playbooks", key: "playbooks" },
 ] as const;
 
@@ -29,9 +29,15 @@ export function PublicHeader() {
         </IntlLink>
         <nav className="hidden min-w-0 items-center gap-4 text-sm font-medium text-[var(--body)] lg:flex xl:gap-5" aria-label="Primary">
           {LINKS.map((l) => (
-            <IntlLink key={l.href} href={l.href} className="whitespace-nowrap hover:text-[var(--blue)]">
-              {t(l.key)}
-            </IntlLink>
+            l.href === "/pricing" ? (
+              <Link key={l.href} href={l.href} className="whitespace-nowrap hover:text-[var(--blue)]">
+                {t(l.key)}
+              </Link>
+            ) : (
+              <IntlLink key={l.href} href={l.href} className="whitespace-nowrap hover:text-[var(--blue)]">
+                {t(l.key)}
+              </IntlLink>
+            )
           ))}
         </nav>
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
@@ -68,9 +74,15 @@ export function PublicHeader() {
         <div className="mx-auto mt-2 max-w-[1160px] rounded-3xl border border-[var(--line)] bg-white p-4 lg:hidden">
           <div className="flex flex-col gap-3 text-sm font-medium">
             {LINKS.map((l) => (
-              <IntlLink key={l.href} href={l.href} onClick={() => setOpen(false)}>
-                {t(l.key)}
-              </IntlLink>
+              l.href === "/pricing" ? (
+                <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
+                  {t(l.key)}
+                </Link>
+              ) : (
+                <IntlLink key={l.href} href={l.href} onClick={() => setOpen(false)}>
+                  {t(l.key)}
+                </IntlLink>
+              )
             ))}
             <Show when="signed-out">
               <Link href="/login">{t("signIn")}</Link>
@@ -115,7 +127,7 @@ export function PublicFooter() {
               <div className="slingif-footer-heading">{t("product")}</div>
               <div className="slingif-footer-links">
                 <IntlLink href="/#features">{t("features")}</IntlLink>
-                <IntlLink href="/#pricing">{t("pricing")}</IntlLink>
+                <Link href="/pricing">{t("pricing")}</Link>
                 <IntlLink href="/demo">{t("demo")}</IntlLink>
                 <IntlLink href="/tools/website-audit">{t("websiteAudit")}</IntlLink>
                 <IntlLink href="/tools/pitch-generator">{t("pitchGenerator")}</IntlLink>
@@ -140,6 +152,7 @@ export function PublicFooter() {
                 <IntlLink href="/contact">{t("contactUs")}</IntlLink>
                 <IntlLink href="/privacy">{t("privacyPolicy")}</IntlLink>
                 <IntlLink href="/terms">{t("terms")}</IntlLink>
+                <Link href="/refund-policy">Refund policy</Link>
               </div>
             </div>
             <div>

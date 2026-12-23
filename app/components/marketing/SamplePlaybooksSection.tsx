@@ -95,7 +95,7 @@ function SampleStage({ sample }: { sample: Sample }) {
                 </div>
                 <p className="sample-gap">{sample.audit.biggestGap}</p>
                 <div className="sample-estimate">
-                  <span>{t("estPrefix")}{amount} {t("estSuffix")}</span>
+                  <span>{t("estPrefix")} ₹{amount} {t("estSuffix")}</span>
                   <span className="sample-note">{tCalc("disclaimer")}</span>
                 </div>
                 <div className="sample-preview">

@@ -1,4 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
+import { countMonthlyScrapeRuns, getUserEntitlements } from "@/lib/billing-db";
 import { databaseConfigured, ensureAccount, recordScrapeRun } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
@@ -196,7 +197,7 @@ export async function POST(req: Request) {
   }
   const input = (await req.json()) as ScrapeInput;
 
-  // No token = serve cached seed (matches user's input where possible)
+  // No token = serve cached seed (zero-key demo mode stays available on all plans)
   if (!APIFY_TOKEN) {
     const { leads } = await loadSeed();
     const sliced = leads.slice(0, Math.max(1, Math.min(input.count, leads.length)));
@@ -207,6 +208,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ leads: sliced });
   }
 
+  // Server-side entitlement gate for live scraping
+  const entitlements = await getUserEntitlements(userId);
+  if (!entitlements.isPro || entitlements.limits.liveScrapeRunsPerMonth <= 0) {
+    return NextResponse.json(
+      { error: "Live searches require a Pro or Studio plan.", code: "upgrade_required", plan: entitlements.plan },
+      { status: 403 },
+    );
+  }
+  const usedRuns = await countMonthlyScrapeRuns(userId);
+  if (usedRuns >= entitlements.limits.liveScrapeRunsPerMonth) {
+    return NextResponse.json(
+      {
+        error: `Monthly live search limit reached (${entitlements.limits.liveScrapeRunsPerMonth} on ${entitlements.plan}).`,
+        code: "limit_reached",
+      },
+      { status: 429 },
+    );
+  }
+  const cappedCount = Math.max(1, Math.min(Number(input.count) || 12, entitlements.limits.maxLeadsPerRun));
+
   try {
     const runRes = await fetch(
       `https://api.apify.com/v2/acts/${APIFY_ACTOR}/run-sync-get-dataset-items?token=${APIFY_TOKEN}`,
@@ -215,7 +236,7 @@ export async function POST(req: Request) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           searchStringsArray: [`${input.niche} in ${input.city}`],
-          maxCrawledPlacesPerSearch: input.count,
+          maxCrawledPlacesPerSearch: cappedCount,
           language: "en",
         }),
       },
@@ -223,7 +244,7 @@ export async function POST(req: Request) {
     if (!runRes.ok) throw new Error("Search failed");
     const items = (await runRes.json()) as Array<Record<string, unknown>>;
 
-    const leads: Lead[] = items.slice(0, input.count).map((it, i) => {
+    const leads: Lead[] = items.slice(0, cappedCount).map((it, i) => {
       const category = String(it.categoryName ?? input.niche);
       return {
         id: `live-${String(i + 1).padStart(2, "0")}`,

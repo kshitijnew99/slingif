@@ -145,7 +145,12 @@ export function buildPrompt(
         ? "OUTPUT: Next.js 15 app with App Router, Tailwind, and shadcn. Single landing page route with clean semantic sections and Suspense boundaries."
         : "OUTPUT: Static HTML + Tailwind CDN. Single index.html, self-contained.";
 
-  return `You are building a high-converting local-business website for an Indian ${l.category}.
+  const isIndianMarket =
+    /\+91|\bindia\b|mumbai|delhi|bengaluru|bangalore|hyderabad|pune|chennai|kolkata|ahmedabad|jaipur|bandra/i.test(
+      `${l.phone ?? ""} ${l.whatsapp ?? ""} ${l.city} ${l.address}`,
+    );
+
+  return `You are building a high-converting local-business website for a ${l.category} in ${l.city}.
 
 # BUSINESS (SOURCED FACTS ONLY)
 ${factLines.join("\n")}
@@ -153,7 +158,7 @@ ${factLines.join("\n")}
 STRICT NO-INVENTION RULE: Use ONLY the sourced facts above. Do NOT invent missing years in business, prices, awards, opening hours, fake testimonials, or reviewer names.
 
 # DESIGN & MOBILE CONVERSION
-- Mobile-first (90% of Indian traffic is mobile). Hero H1 + primary CTA ("${recipe.ctaPrimary}") visible above the fold at 375px width.
+- Mobile-first. Hero H1 + primary CTA ("${recipe.ctaPrimary}") visible above the fold at 375px width.
 - Sticky mobile bottom booking bar on <640px viewports with ${waDigits.length >= 7 ? `WhatsApp (${waLine})` : "primary enquiry"} and Call (${telLine}).
 - Large display H1 (48-64px desktop, 30-36px mobile), generous whitespace, and clear visual hierarchy.
 - Primary WhatsApp CTA: ${waLine} | Click-to-call header link: ${telLine}.
@@ -180,14 +185,14 @@ ${orderedSectionLines.join("\n")}
 9. Footer: (${activeArchetype.footerKind}) — ${l.name}, ${l.address}, direct contact links, and quick section anchors.
 
 # SEO & TECHNICAL
-- HTML lang="en-IN"
+- HTML lang="${isIndianMarket ? "en-IN" : "en"}"
 - Meta: "${l.name} | ${l.category} in ${l.city} | ${recipe.ctaPrimary}"
 - JSON-LD structured data with \`"@type": "${recipe.schemaType}"\`: name, address, geo (${l.lat}, ${l.lng})${telDigits.length >= 7 ? `, telephone (${telDigits})` : ""}${copy.availability.hasHours ? ", openingHours" : ""}${copy.availability.hasRating ? ", aggregateRating" : ""}.
 - All images \`<img loading="lazy" alt="...">\`.
 - Lighthouse mobile 90+: minify, no blocking JS, fast first paint, accessible color contrast.
 
 # COPY TONE
-Warm, calm, confident, and specific to ${recipe.label.toLowerCase()}. Hindi/Hinglish allowed for trust phrases ("zaroorat padne pe call kariye"). Address common hesitations directly without filler.
+${isIndianMarket ? 'Warm, calm, confident, and specific to ' + recipe.label.toLowerCase() + '. Hindi/Hinglish allowed for trust phrases ("zaroorat padne pe call kariye"). Address common hesitations directly without filler.' : 'Warm, calm, confident, and specific to ' + recipe.label.toLowerCase() + '. Keep copy natural for local customers and address common hesitations directly without filler.'}
 
 # CTA HIERARCHY
 Primary: ${recipe.ctaPrimary} (WhatsApp). Secondary: ${recipe.ctaSecondary}. Tertiary: Google Maps directions.

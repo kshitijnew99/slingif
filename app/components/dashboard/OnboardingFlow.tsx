@@ -5,6 +5,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { useWorkspaceReady } from "@/components/AccountScope";
+import {
+  CURRENCY_OPTIONS,
+  currencyExample,
+  defaultCurrencyForLanguage,
+  formatOfferPrice,
+  type OfferCurrency,
+} from "@/lib/currency";
 import { DEFAULT_PREFS, readPrefs, writePrefs, type Prefs } from "@/lib/session";
 import { NICHES } from "@/lib/niches";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
@@ -41,6 +48,7 @@ export function OnboardingFlow() {
   const [cityText, setCityText] = useState("");
   const [countText, setCountText] = useState("");
   const [offerText, setOfferText] = useState("");
+  const [currencyTouched, setCurrencyTouched] = useState(false);
   const [languageChoice, setLanguageChoice] = useState<"" | Prefs["language"]>("");
   const [nicheChoice, setNicheChoice] = useState("");
   const [customNiche, setCustomNiche] = useState("");
@@ -103,7 +111,8 @@ export function OnboardingFlow() {
       count: Number(countText) || prefs.count,
       name: prefs.name.trim(),
       whatsapp: prefs.whatsapp,
-      offerPrice: offerText === "" ? prefs.offerPrice : Number(offerText),
+      offerPrice: offerText === "" ? 0 : Number(offerText),
+      offerCurrency: prefs.offerCurrency,
       language: languageChoice || prefs.language,
       onboardingDone: true,
       applyOnboardingTarget: true,
@@ -275,28 +284,6 @@ export function OnboardingFlow() {
               </div>
             </div>
             <div className="onboarding-row">
-              <label className="onboarding-label" htmlFor="onboarding-offer">Default website offer ($) <span className="onboarding-optional">Optional</span></label>
-              <div>
-                <input
-                  id="onboarding-offer"
-                  className="onboarding-input w-full rounded-xl border border-[var(--line-cool)] px-3 py-2"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  name="onboarding-offer"
-                  placeholder="Offer amount"
-                  value={offerText}
-                  onChange={(e) => {
-                    const raw = e.target.value;
-                    setOfferWarning(hasLetter(raw) ? "Default website offer accepts numbers only." : "");
-                    const next = digitsOnly(raw).slice(0, 8);
-                    setOfferText(next);
-                    setPrefs({ ...prefs, offerPrice: next === "" ? 0 : Number(next) });
-                  }}
-                />
-                {offerWarning ? <p className="onboarding-error" role="alert">{offerWarning}</p> : null}
-              </div>
-            </div>
-            <div className="onboarding-row">
               <label className="onboarding-label" htmlFor="onboarding-language">Language <span className="onboarding-required" aria-hidden="true">*</span></label>
               <select
                 id="onboarding-language"
@@ -306,13 +293,57 @@ export function OnboardingFlow() {
                 onChange={(e) => {
                   const next = e.target.value as "" | Prefs["language"];
                   setLanguageChoice(next);
-                  if (next) setPrefs({ ...prefs, language: next });
+                  if (next) {
+                    setPrefs((cur) => ({
+                      ...cur,
+                      language: next,
+                      offerCurrency: currencyTouched ? cur.offerCurrency : defaultCurrencyForLanguage(next),
+                    }));
+                  }
                 }}
               >
                 <option value="">Select a language</option>
-                <option value="hinglish">Hinglish</option>
-                <option value="english">English</option>
+                <option value="hinglish">Hinglish (India)</option>
+                <option value="english">English (Global)</option>
               </select>
+            </div>
+            <div className="onboarding-row">
+              <label className="onboarding-label" htmlFor="onboarding-offer">Default website offer <span className="onboarding-optional">Optional</span></label>
+              <div>
+                <div className="grid grid-cols-[140px_1fr] gap-2">
+                  <select
+                    id="onboarding-currency"
+                    aria-label="Offer currency"
+                    className="onboarding-input onboarding-select rounded-xl border border-[var(--line-cool)] bg-white px-3 py-2"
+                    value={prefs.offerCurrency}
+                    onChange={(e) => {
+                      setCurrencyTouched(true);
+                      setPrefs({ ...prefs, offerCurrency: e.target.value as OfferCurrency });
+                    }}
+                  >
+                    {CURRENCY_OPTIONS.map((c) => (
+                      <option key={c.code} value={c.code}>{c.label}</option>
+                    ))}
+                  </select>
+                  <input
+                    id="onboarding-offer"
+                    className="onboarding-input w-full rounded-xl border border-[var(--line-cool)] px-3 py-2"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    name="onboarding-offer"
+                    placeholder={`Leave blank or e.g. ${currencyExample(prefs.offerCurrency)}`}
+                    value={offerText}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setOfferWarning(hasLetter(raw) ? "Default website offer accepts numbers only." : "");
+                      const next = digitsOnly(raw).slice(0, 8);
+                      setOfferText(next);
+                      setPrefs({ ...prefs, offerPrice: next === "" ? 0 : Number(next) });
+                    }}
+                  />
+                </div>
+                {offerWarning ? <p className="onboarding-error" role="alert">{offerWarning}</p> : null}
+              </div>
             </div>
             <p className="onboarding-note mt-3">PageSpeed keys are optional. Demo mode works without them.</p>
           </div>
@@ -323,7 +354,7 @@ export function OnboardingFlow() {
             <ul className="onboarding-copy mt-4 space-y-2">
               <li>Target: {(nicheChoice === "Other" ? customNiche.trim() : prefs.niches[0]) || "Any"} in {cityText || "your city"}</li>
               <li>Lead count: {countText || "Not set"}</li>
-              <li>Offer: {offerText ? `$${offerText}` : "Not set"}</li>
+              <li>Offer: {formatOfferPrice(offerText ? Number(offerText) : 0, prefs.offerCurrency) ?? "Not set (price-free drafts)"}</li>
               <li>Language: {languageChoice === "hinglish" ? "Hinglish" : languageChoice === "english" ? "English" : "Not set"}</li>
               <li>Top prospects are queued after the first scrape.</li>
               <li>Day 0: first message</li>

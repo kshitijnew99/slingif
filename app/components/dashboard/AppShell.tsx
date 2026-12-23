@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   ClipboardCheck,
+  CreditCard,
   Hammer,
   History,
   Home,
@@ -53,6 +54,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   const [palette, setPalette] = useState(false);
   const [query, setQuery] = useState("");
   const [allowed, setAllowed] = useState(false);
+  const [billingWarning, setBillingWarning] = useState<string | null>(null);
   const prefs = typeof window !== "undefined" ? readPrefs() : null;
 
   useEffect(() => {
@@ -69,6 +71,20 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Clerk session is known after the client loads
     setAllowed(true);
   }, [isLoaded, isSignedIn, userId, router, pathname, workspaceReady]);
+
+  useEffect(() => {
+    if (!allowed || !isSignedIn) return;
+    let active = true;
+    void fetch("/api/billing/status", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<{ entitlements?: { billingWarning?: string | null } }>) : null))
+      .then((data) => {
+        if (active) setBillingWarning(data?.entitlements?.billingWarning ?? null);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [allowed, isSignedIn, pathname]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -152,9 +168,17 @@ function ShellInner({ children }: { children: React.ReactNode }) {
           <Settings className="h-4 w-4" />
         </Link>
       </div>
+      <Link
+        href="/app/settings/billing"
+        onClick={() => setOpen(false)}
+        className="mt-2.5 flex items-center gap-2 px-1 text-[13px] text-[var(--muted-ink)] hover:text-[var(--ink)]"
+      >
+        <CreditCard className="h-4 w-4" />
+        Billing
+      </Link>
       <button
         type="button"
-        className="mt-3 flex items-center gap-2 px-1 text-[13px] text-[var(--muted-ink)] hover:text-[var(--ink)]"
+        className="mt-2 flex items-center gap-2 px-1 text-[13px] text-[var(--muted-ink)] hover:text-[var(--ink)]"
         onClick={() => {
           void signOutToHome(signOut);
         }}
@@ -207,7 +231,17 @@ function ShellInner({ children }: { children: React.ReactNode }) {
             {account}
           </div>
         )}
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8">{children}</main>
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8">
+          {billingWarning ? (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#fcd34d] bg-[#fffbeb] px-4 py-3 text-sm text-[#92400e]">
+              <span>{billingWarning}</span>
+              <Link href="/app/settings/billing" className="rounded-full bg-[#92400e] px-3 py-1 text-xs font-semibold text-white">
+                Update payment
+              </Link>
+            </div>
+          ) : null}
+          {children}
+        </main>
       </div>
 
       {palette && (

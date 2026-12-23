@@ -20,37 +20,58 @@
     "about": {
       "title": "Chi siamo",
       "description": "Slingif aiuta i freelance a trovare attività locali senza sito web e a preparare un pitch con demo.",
-      "keywords": ["chi è Slingif", "strumento lead web design"]
+      "keywords": [
+        "chi è Slingif",
+        "strumento lead web design"
+      ]
     },
     "contact": {
       "title": "Contatti",
       "description": "Contatta Slingif per domande sul prodotto o sul tuo account.",
-      "keywords": ["contatti Slingif", "supporto Slingif"]
+      "keywords": [
+        "contatti Slingif",
+        "supporto Slingif"
+      ]
     },
     "demo": {
       "title": "Demo",
       "description": "Esplora l'esempio precaricato sui dentisti di Bandra.",
-      "keywords": ["demo Slingif", "esempio lead locali"]
+      "keywords": [
+        "demo Slingif",
+        "esempio lead locali"
+      ]
     },
     "tools": {
       "title": "Strumenti gratuiti",
       "description": "Audit sito web, calcolatore di ricavi persi e generatore di messaggi WhatsApp.",
-      "keywords": ["audit sito web gratis", "generatore messaggi WhatsApp"]
+      "keywords": [
+        "audit sito web gratis",
+        "generatore messaggi WhatsApp"
+      ]
     },
     "websiteAudit": {
       "title": "Audit sito web",
       "description": "Analizza un sito aziendale con le stesse regole della pipeline.",
-      "keywords": ["audit sito web", "controllo PageSpeed"]
+      "keywords": [
+        "audit sito web",
+        "controllo PageSpeed"
+      ]
     },
     "calculator": {
       "title": "Calcolatore ricavi persi",
       "description": "Stima le rupie mensili perse in base alle recensioni e alla presenza del sito.",
-      "keywords": ["calcolatore ricavi persi", "stima senza sito web"]
+      "keywords": [
+        "calcolatore ricavi persi",
+        "stima senza sito web"
+      ]
     },
     "pitchGenerator": {
       "title": "Generatore di pitch",
       "description": "Scrivi il primo messaggio WhatsApp partendo da nome, voto, recensioni e lacuna principale.",
-      "keywords": ["generatore pitch WhatsApp", "modello outreach web design"]
+      "keywords": [
+        "generatore pitch WhatsApp",
+        "modello outreach web design"
+      ]
     },
     "privacy": {
       "title": "Privacy",
@@ -157,41 +178,56 @@
           "heading": "Cerca nicchia e città e conserva le schede utili",
           "body": "Parti da attività locali con recensioni e verifica telefono, mappa e presenza di un sito.",
           "alt": "Binocolo su una mappa cittadina con negozi",
-          "bullets": ["Cerca per nicchia e città.", "Mappa, telefono, recensioni e stato del sito."]
+          "bullets": [
+            "Cerca per nicchia e città.",
+            "Mappa, telefono, recensioni e stato del sito."
+          ]
         },
         {
           "title": "Audit",
           "heading": "Riassumi la lacuna principale di ogni azienda",
           "body": "Una sola frase registra il sito mancante o lento per personalizzare il contatto.",
           "alt": "Audit con indicatore di velocità e lista",
-          "bullets": ["Una frase chiave per ciascuna attività.", "Verifica se il sito manca, è debole o completo."]
+          "bullets": [
+            "Una frase chiave per ciascuna attività.",
+            "Verifica se il sito manca, è debole o completo."
+          ]
         },
         {
           "title": "Classifica",
           "heading": "Metti i migliori potenziali clienti in cima",
           "body": "Un punteggio 0–100 ordina la lista in base all'opportunità.",
           "alt": "Podio di classifica con un negozio al primo posto",
-          "bullets": ["Punteggio 0–100 per dare priorità ai migliori lead.", "I siti deboli o assenti salgono in alto."]
+          "bullets": [
+            "Punteggio 0–100 per dare priorità ai migliori lead.",
+            "I siti deboli o assenti salgono in alto."
+          ]
         },
         {
           "title": "Crea demo",
           "heading": "Trasforma la lacuna in una demo da mostrare",
           "body": "Ottieni un prompt per Lovable, Bolt, Claude Code o Codex con anteprima in-app.",
           "alt": "Blocchi che assemblano una demo web",
-          "bullets": ["Prompt per Lovable, Bolt, Claude Code o Codex.", "Anteprima in-app con hosting gestito da te."]
+          "bullets": [
+            "Prompt per Lovable, Bolt, Claude Code o Codex.",
+            "Anteprima in-app con hosting gestito da te."
+          ]
         },
         {
           "title": "Contatto",
           "heading": "Scrivi la bozza e inviala tu stesso",
           "body": "Prepara il primo messaggio WhatsApp, email o Instagram e il follow-up al giorno 3.",
           "alt": "Fionda che invia un messaggio verso un telefono",
-          "bullets": ["Hinglish o inglese per WhatsApp, email o Instagram.", "Nessun invio automatico: decidi sempre tu."]
+          "bullets": [
+            "Hinglish o inglese per WhatsApp, email o Instagram.",
+            "Nessun invio automatico: decidi sempre tu."
+          ]
         }
       ]
     },
     "pricing": {
       "heading": "Inizia con la demo gratuita.",
-      "sub": "Questi prezzi riguardano solo lo strumento Slingif e sono separati dall'offerta una tantum di ₹15,000 al cliente.",
+      "sub": "Questi prezzi riguardano solo lo strumento Slingif e sono separati dal tuo prezzo una tantum configurato per il cliente.",
       "featuresLabel": "Funzionalità",
       "mostPopular": "Più scelto",
       "choose": "Scegli →",
@@ -199,28 +235,87 @@
       "notIncluded": "Non incluso",
       "ariaLabel": "Piani tariffari",
       "columns": {
-        "free": { "name": "Demo gratuita", "price": "Gratis", "blurb": "Dati Bandra inclusi, senza chiavi." },
-        "pro": { "name": "Pro", "price": "Prossimamente", "blurb": "La tua nicchia e città." },
-        "studio": { "name": "Studio", "price": "Prossimamente", "blurb": "Per piccoli studi." }
+        "free": {
+          "name": "Demo gratuita",
+          "price": "$0",
+          "blurb": "Dati Bandra inclusi, senza chiavi."
+        },
+        "pro": {
+          "name": "Pro",
+          "price": "$19/mo",
+          "blurb": "La tua nicchia e città."
+        },
+        "studio": {
+          "name": "Studio",
+          "price": "$39/mo",
+          "blurb": "Per piccoli studi."
+        }
       },
       "groups": [
-        { "name": "Funzionalità", "rows": ["Ricerca", "Audit", "Classifica", "Creazione", "Contatto"] },
-        { "name": "Piattaforma", "rows": ["AEO", "GEO", "SEO", "Video lancio"] }
+        {
+          "name": "Funzionalità",
+          "rows": [
+            "Ricerca",
+            "Audit",
+            "Classifica",
+            "Creazione",
+            "Contatto"
+          ]
+        },
+        {
+          "name": "Piattaforma",
+          "rows": [
+            "AEO",
+            "GEO",
+            "SEO",
+            "Video lancio"
+          ]
+        }
       ]
     },
     "faq": {
       "heading": "Domande frequenti",
       "items": [
-        { "q": "Come trovare aziende senza sito web?", "a": "Cerca una nicchia e una città e seleziona le schede senza link al sito." },
-        { "q": "Come trovare attività locali senza sito?", "a": "Indica un quartiere specifico come Bandra, Mumbai per rendere il messaggio personale." },
-        { "q": "Posso provarlo gratis?", "a": "Sì, la demo dei dentisti di Bandra mostra gratis tutti i passaggi." },
-        { "q": "Come funziona la ricerca su Google Maps?", "a": "Slingif legge le schede pubbliche per categoria e località." },
-        { "q": "Come trovo attività senza sito vicino a me?", "a": "Inserisci la tua località nel campo città." },
-        { "q": "Esiste una lista unica di aziende senza sito?", "a": "No, generi elenchi mirati per settore e città." },
-        { "q": "Come lavorano audit e punteggio?", "a": "Valutano assenza sito, recensioni, voto e contatti su scala 0–100." },
-        { "q": "Quali contatti ottengo incluso WhatsApp?", "a": "Telefono, indirizzo e recensioni. L'app apre WhatsApp senza inviare automaticamente." },
-        { "q": "Posso creare una demo prima del contatto?", "a": "Sì, Build genera prompt e anteprima." },
-        { "q": "I valori mostrati sono ricavi reali?", "a": "No, sono stime commerciali basate su recensioni e sito." }
+        {
+          "q": "Come trovare aziende senza sito web?",
+          "a": "Cerca una nicchia e una città e seleziona le schede senza link al sito."
+        },
+        {
+          "q": "Come trovare attività locali senza sito?",
+          "a": "Indica un quartiere specifico come Bandra, Mumbai per rendere il messaggio personale."
+        },
+        {
+          "q": "Posso provarlo gratis?",
+          "a": "Sì, la demo dei dentisti di Bandra mostra gratis tutti i passaggi."
+        },
+        {
+          "q": "Come funziona la ricerca su Google Maps?",
+          "a": "Slingif legge le schede pubbliche per categoria e località."
+        },
+        {
+          "q": "Come trovo attività senza sito vicino a me?",
+          "a": "Inserisci la tua località nel campo città."
+        },
+        {
+          "q": "Esiste una lista unica di aziende senza sito?",
+          "a": "No, generi elenchi mirati per settore e città."
+        },
+        {
+          "q": "Come lavorano audit e punteggio?",
+          "a": "Valutano assenza sito, recensioni, voto e contatti su scala 0–100."
+        },
+        {
+          "q": "Quali contatti ottengo incluso WhatsApp?",
+          "a": "Telefono, indirizzo e recensioni. L'app apre WhatsApp senza inviare automaticamente."
+        },
+        {
+          "q": "Posso creare una demo prima del contatto?",
+          "a": "Sì, Build genera prompt e anteprima."
+        },
+        {
+          "q": "I valori mostrati sono ricavi reali?",
+          "a": "No, sono stime commerciali basate su recensioni e sito."
+        }
       ]
     },
     "cta": {
@@ -238,7 +333,11 @@
     "heroSub": "Siti assenti o deboli salgono in cima.",
     "windowTitle": "Lead ordinati",
     "noSite": "Senza sito",
-    "places": ["Linking Road", "Pali Hill", "SV Road"],
+    "places": [
+      "Linking Road",
+      "Pali Hill",
+      "SV Road"
+    ],
     "statLead": "Esempio",
     "statUnit": "lead",
     "statLabel": "Dentisti di Bandra nel set demo, ordinati prima del contatto.",
@@ -256,14 +355,30 @@
     "auditNote": "Stima commerciale, non ricavo misurato.",
     "nichesBold": "Nicchie locali.",
     "nichesSub": "La stessa ricerca dai saloni alle cliniche.",
-    "niches": ["Salone", "Clinica", "Spa", "Palestra", "Ristorante", "Bar", "Avvocato", "Medico"]
+    "niches": [
+      "Salone",
+      "Clinica",
+      "Spa",
+      "Palestra",
+      "Ristorante",
+      "Bar",
+      "Avvocato",
+      "Medico"
+    ]
   },
   "preview": {
     "navAria": "Sezioni anteprima",
     "tabsAria": "Schede anteprima",
     "workspaceCity": "Dentisti Bandra",
     "workspaceStatus": "Spazio demo · Attivo",
-    "tabs": { "Home": "Home", "Scrape": "Cerca", "Audit": "Audit", "Rank": "Ordina", "Build": "Crea", "Outreach": "Contatto" },
+    "tabs": {
+      "Home": "Home",
+      "Scrape": "Cerca",
+      "Audit": "Audit",
+      "Rank": "Ordina",
+      "Build": "Crea",
+      "Outreach": "Contatto"
+    },
     "tabCopy": {
       "Home": "Esempio dentisti a Bandra ordinati per opportunità.",
       "Scrape": "Dentisti locali trovati a Bandra con stato sito.",
@@ -308,11 +423,11 @@
     "yes": "Sì",
     "noSiteAtAll": "Nessun sito",
     "avgPageSpeed": "PageSpeed medio",
-    "estLostPerMo": "Stima ₹ persi / mese",
+    "estLostPerMo": "Stima persi / mese (es.)",
     "rankPrefix": "Pos. ·",
     "perMo": "/mese",
     "allRanked": "Tutti ordinati",
-    "lostPerMo": "Stima ₹ persi / mese",
+    "lostPerMo": "Stima persi / mese",
     "select": "Seleziona",
     "selected": "Selezionato",
     "none": "Nessuno",
@@ -328,15 +443,24 @@
   "samplePlaybooks": {
     "sampleKicker": "Risultato esempio · demo",
     "reviewsLabel": "recensioni",
-    "estPrefix": "Stimato ₹",
+    "estPrefix": "Stima esempio",
     "estSuffix": "/ mese",
     "draftTitle": "Bozza WhatsApp",
     "draftBadge": "Hinglish",
     "builtFor": "Pensato per",
     "audience": [
-      { "title": "Web designer freelance", "body": "Trova il prossimo cliente locale tra un progetto e l'altro." },
-      { "title": "Piccolo studio", "body": "Lista breve e ordinata per puntare subito alle migliori opportunità." },
-      { "title": "Prima offerta sito web", "body": "Demo e bozza prima di parlare di prezzi." }
+      {
+        "title": "Web designer freelance",
+        "body": "Trova il prossimo cliente locale tra un progetto e l'altro."
+      },
+      {
+        "title": "Piccolo studio",
+        "body": "Lista breve e ordinata per puntare subito alle migliori opportunità."
+      },
+      {
+        "title": "Prima offerta sito web",
+        "body": "Demo e bozza prima di parlare di prezzi."
+      }
     ],
     "playbooksTitle": "Guide"
   },
@@ -355,16 +479,46 @@
     "nichesHeading": "Trovare clienti per ogni nicchia",
     "nichesIntro": "Lo stesso flusso funziona per le attività locali basate su fiducia e appuntamenti.",
     "niches": [
-      { "name": "Dentisti", "body": "Studi con ottime recensioni senza sito apprezzano una demo con prenotazioni." },
-      { "name": "Saloni", "body": "I saloni vivono di appuntamenti ricorrenti." },
-      { "name": "Cliniche", "body": "Le cliniche locali guadagnano fiducia con pagine informative chiare." },
-      { "name": "Spa", "body": "Centri benessere con buone recensioni ma senza sito." },
-      { "name": "Palestre", "body": "Attività sportive locali facilmente raggiungibili." },
-      { "name": "Ristoranti", "body": "Locali con tante recensioni ma senza pagina dedicata." },
-      { "name": "Bar e caffetterie", "body": "Perfetti per messaggi brevi su WhatsApp." },
-      { "name": "Avvocati", "body": "Studi che necessitano di autorevolezza online." },
-      { "name": "Medici", "body": "Pazienti che cercano orari e recapiti." },
-      { "name": "Centri formazione", "body": "Studenti e genitori cercano corsi e recensioni." }
+      {
+        "name": "Dentisti",
+        "body": "Studi con ottime recensioni senza sito apprezzano una demo con prenotazioni."
+      },
+      {
+        "name": "Saloni",
+        "body": "I saloni vivono di appuntamenti ricorrenti."
+      },
+      {
+        "name": "Cliniche",
+        "body": "Le cliniche locali guadagnano fiducia con pagine informative chiare."
+      },
+      {
+        "name": "Spa",
+        "body": "Centri benessere con buone recensioni ma senza sito."
+      },
+      {
+        "name": "Palestre",
+        "body": "Attività sportive locali facilmente raggiungibili."
+      },
+      {
+        "name": "Ristoranti",
+        "body": "Locali con tante recensioni ma senza pagina dedicata."
+      },
+      {
+        "name": "Bar e caffetterie",
+        "body": "Perfetti per messaggi brevi su WhatsApp."
+      },
+      {
+        "name": "Avvocati",
+        "body": "Studi che necessitano di autorevolezza online."
+      },
+      {
+        "name": "Medici",
+        "body": "Pazienti che cercano orari e recapiti."
+      },
+      {
+        "name": "Centri formazione",
+        "body": "Studenti e genitori cercano corsi e recensioni."
+      }
     ],
     "closingHeading": "Dalla ricerca locale al messaggio inviato",
     "closingBody": "Scegli una nicchia, un quartiere e mostra la demo gratuita prima del prezzo."
@@ -377,12 +531,30 @@
         "description": "Come usare nome, recensioni e una lacuna nel primo messaggio.",
         "alt": "Telefono con messaggi e mappa",
         "sections": [
-          { "h": "Inizia dai loro risultati", "p": "Cita città, voto e numero di recensioni." },
-          { "h": "Nomina una sola lacuna", "p": "Usa la frase chiave dell'audit." },
-          { "h": "Offri la demo prima del prezzo", "p": "Mostra la demo gratuita prima di parlare di ₹15,000." },
-          { "h": "Chiedi un sì o un no", "p": "Una domanda semplice ottiene più risposte." },
-          { "h": "Follow-up al giorno 3", "p": "Richiama la demo e la stima mensile." },
-          { "h": "Invia manualmente", "p": "Sostituisci [your-demo-link] e apri WhatsApp o email." }
+          {
+            "h": "Inizia dai loro risultati",
+            "p": "Cita città, voto e numero di recensioni."
+          },
+          {
+            "h": "Nomina una sola lacuna",
+            "p": "Usa la frase chiave dell'audit."
+          },
+          {
+            "h": "Offri la demo prima del prezzo",
+            "p": "Mostra prima la demo gratuita e lascia il tuo prezzo una tantum configurato per il follow-up via email."
+          },
+          {
+            "h": "Chiedi un sì o un no",
+            "p": "Una domanda semplice ottiene più risposte."
+          },
+          {
+            "h": "Follow-up al giorno 3",
+            "p": "Richiama la demo e la stima mensile."
+          },
+          {
+            "h": "Invia manualmente",
+            "p": "Sostituisci [your-demo-link] e apri WhatsApp o email."
+          }
         ]
       },
       "picking-a-niche-and-city": {
@@ -390,25 +562,61 @@
         "description": "Come selezionare settore e quartiere prima della ricerca.",
         "alt": "Mappa locale con segnalini",
         "sections": [
-          { "h": "Parti da un settore chiaro", "p": "Dentisti, saloni, cliniche e ristoranti." },
-          { "h": "Usa un quartiere preciso", "p": "Migliora la personalizzazione." },
-          { "h": "12–25 schede bastano", "p": "Punta sulla qualità dei contatti." },
-          { "h": "Ottime recensioni senza sito", "p": "I candidati più forti." },
-          { "h": "Controlla il telefono", "p": "Dai priorità ai profili con WhatsApp." },
-          { "h": "Ripeti nei quartieri vicini", "p": "Riutilizza la stessa struttura di demo." }
+          {
+            "h": "Parti da un settore chiaro",
+            "p": "Dentisti, saloni, cliniche e ristoranti."
+          },
+          {
+            "h": "Usa un quartiere preciso",
+            "p": "Migliora la personalizzazione."
+          },
+          {
+            "h": "12–25 schede bastano",
+            "p": "Punta sulla qualità dei contatti."
+          },
+          {
+            "h": "Ottime recensioni senza sito",
+            "p": "I candidati più forti."
+          },
+          {
+            "h": "Controlla il telefono",
+            "p": "Dai priorità ai profili con WhatsApp."
+          },
+          {
+            "h": "Ripeti nei quartieri vicini",
+            "p": "Riutilizza la stessa struttura di demo."
+          }
         ]
       },
       "pricing-the-website-offer": {
-        "title": "Impostare l'offerta da ₹15,000",
+        "title": "Impostare la tua offerta web",
         "description": "Tenere separato il prezzo dello strumento dal servizio al cliente.",
         "alt": "Cartellino del prezzo accanto a un negozio",
         "sections": [
-          { "h": "Due prezzi separati", "p": "₹15,000 è la tariffa una tantum proposta al cliente." },
-          { "h": "Cita il prezzo dopo la demo", "p": "Mostra il risultato prima dell'offerta." },
-          { "h": "Una tantum senza canoni", "p": "Riduce le esitazioni dei titolari." },
-          { "h": "Usa le stime con onestà", "p": "Specifica che si tratta di una stima." },
-          { "h": "Adatta il perimetro", "p": "Layout mobile, WhatsApp, servizi, recensioni e mappa." },
-          { "h": "Ottieni un primo sì", "p": "Poi concorda foto, orari e pagamento fuori dall'app." }
+          {
+            "h": "Due prezzi separati",
+            "p": "Il prezzo salvato nelle impostazioni è la tariffa una tantum proposta al cliente."
+          },
+          {
+            "h": "Cita il prezzo dopo la demo",
+            "p": "Mostra il risultato prima dell'offerta."
+          },
+          {
+            "h": "Una tantum senza canoni",
+            "p": "Riduce le esitazioni dei titolari."
+          },
+          {
+            "h": "Usa le stime con onestà",
+            "p": "Specifica che si tratta di una stima."
+          },
+          {
+            "h": "Adatta il perimetro",
+            "p": "Layout mobile, WhatsApp, servizi, recensioni e mappa."
+          },
+          {
+            "h": "Ottieni un primo sì",
+            "p": "Poi concorda foto, orari e pagamento fuori dall'app."
+          }
         ]
       }
     }
@@ -420,9 +628,24 @@
     "ctaBody": "Testa un sito, stima i ricavi persi o scrivi un pitch prima della ricerca completa.",
     "startFree": "Inizia gratis →",
     "cards": [
-      { "slug": "website-audit", "title": "Audit sito web", "body": "Inserisci un URL e applica le regole di audit.", "alt": "Browser con indicatore" },
-      { "slug": "lost-revenue-calculator", "title": "Calcolatore ricavi persi", "body": "Stima il valore mensile da recensioni e sito.", "alt": "Calcolatrice e negozio" },
-      { "slug": "pitch-generator", "title": "Generatore pitch", "body": "Genera il primo messaggio WhatsApp.", "alt": "Matita e fumetto" }
+      {
+        "slug": "website-audit",
+        "title": "Audit sito web",
+        "body": "Inserisci un URL e applica le regole di audit.",
+        "alt": "Browser con indicatore"
+      },
+      {
+        "slug": "lost-revenue-calculator",
+        "title": "Calcolatore ricavi persi",
+        "body": "Stima il valore mensile da recensioni e sito.",
+        "alt": "Calcolatrice e negozio"
+      },
+      {
+        "slug": "pitch-generator",
+        "title": "Generatore pitch",
+        "body": "Genera il primo messaggio WhatsApp.",
+        "alt": "Matita e fumetto"
+      }
     ],
     "audit": {
       "title": "Audit sito web",
@@ -435,23 +658,34 @@
       "pageSpeed": "PageSpeed:",
       "loadTime": "Tempo di caricamento:",
       "notMeasured": "Non misurato",
-      "estPrefix": "Stimato ₹",
+      "estPrefix": "Stimato",
       "estSuffix": "/ mese",
       "disclaimer": "Stima commerciale, non ricavo misurato.",
       "startFree": "Inizia gratis →"
     },
     "calculator": {
       "title": "Calcolatore ricavi persi",
-      "body": "Usa la formula live: minimo ₹20,000 + recensioni × 400 + ₹30,000 senza sito.",
+      "body": "Usa la formula live: base 20,000 + recensioni × 400 + 30,000 senza sito, nella valuta scelta.",
       "alt": "Calcolatrice e monete",
       "reviewsLabel": "Recensioni",
       "hasWebsiteLabel": "Ha un sito web",
       "nicheLabel": "Nicchia",
       "nicheNote": "La nicchia è annotata per riferimento; la stima usa recensioni e sito.",
-      "estPrefix": "Stimato ₹ / mese ·",
+      "estPrefix": "Stimato / mese ·",
       "disclaimer": "Stima commerciale, non ricavo reale.",
       "startFree": "Inizia gratis →",
-      "niches": ["Dentista", "Salone", "Clinica", "Spa", "Palestra", "Ristorante", "Bar", "Avvocato", "Medico", "Formazione"]
+      "niches": [
+        "Dentista",
+        "Salone",
+        "Clinica",
+        "Spa",
+        "Palestra",
+        "Ristorante",
+        "Bar",
+        "Avvocato",
+        "Medico",
+        "Formazione"
+      ]
     },
     "pitch": {
       "title": "Generatore di pitch",
@@ -474,7 +708,13 @@
     "alt": "Negozi locali e anteprima sito",
     "banner": "Dati demo — registrati per cercare la tua nicchia e città.",
     "startFree": "Inizia gratis →",
-    "steps": ["Cerca", "Audit", "Ordina", "Crea", "Contatto"],
+    "steps": [
+      "Cerca",
+      "Audit",
+      "Ordina",
+      "Crea",
+      "Contatto"
+    ],
     "hasSite": "Ha sito",
     "noSite": "Senza sito",
     "reviewsSuffix": "recensioni",
@@ -520,30 +760,72 @@
   },
   "privacyPage": {
     "title": "Informativa sulla privacy",
-    "updated": "Ultimo aggiornamento: 12 dicembre 2026",
+    "updated": "Ultimo aggiornamento: 23 dicembre 2026",
     "alt": "Negozio con lucchetto, scudo e chiave",
     "sections": [
-      { "h": "1. Dati salvati", "p": "Preferenze e stato dell'account restano associati al profilo autenticato." },
-      { "h": "2. Dati pubblici", "p": "Le ricerche leggono solo schede aziendali pubbliche." },
-      { "h": "3. Chiavi API", "p": "Le chiavi restano nell'ambiente server." },
-      { "h": "4. Password", "p": "L'accesso è gestito dal provider di autenticazione." },
-      { "h": "5. Messaggi", "p": "Le bozze vengono inviate solo da te." },
-      { "h": "6. Stime", "p": "Le cifre sono stime commerciali." },
-      { "h": "7. Pagamenti", "p": "Questa versione non gestisce pagamenti." }
+      {
+        "h": "1. Dati salvati",
+        "p": "Preferenze e stato dell'account restano associati al profilo autenticato."
+      },
+      {
+        "h": "2. Dati pubblici",
+        "p": "Le ricerche leggono solo schede aziendali pubbliche."
+      },
+      {
+        "h": "3. Chiavi API",
+        "p": "Le chiavi restano nell'ambiente server."
+      },
+      {
+        "h": "4. Password",
+        "p": "L'accesso è gestito dal provider di autenticazione."
+      },
+      {
+        "h": "5. Messaggi",
+        "p": "Le bozze vengono inviate solo da te."
+      },
+      {
+        "h": "6. Stime",
+        "p": "Le cifre sono stime commerciali."
+      },
+      {
+        "h": "7. Pagamenti",
+        "p": "Gli abbonamenti a pagamento (Pro e Studio) sono gestiti da Dodo Payments come Merchant of Record (tasse, fatture e contestazioni). Slingif conserva solo ID abbonamento, piano e stato. Supporto: hello@slingif.com."
+      }
     ]
   },
   "termsPage": {
     "title": "Termini e condizioni",
-    "updated": "Ultimo aggiornamento: 12 dicembre 2026",
+    "updated": "Ultimo aggiornamento: 23 dicembre 2026",
     "alt": "Documento controllato vicino a un negozio",
     "sections": [
-      { "h": "1. Lo strumento", "p": "Slingif supporta ricerca locale, audit e preparazione di bozze." },
-      { "h": "2. Schede pubbliche", "p": "Rispetta le regole dei canali usati per contattare le aziende." },
-      { "h": "3. Responsabilità", "p": "Nessun invio automatico di messaggi." },
-      { "h": "4. Stime", "p": "Punteggi e stime sono supporti commerciali." },
-      { "h": "5. Hosting demo", "p": "L'hosting avviene al di fuori dell'app." },
-      { "h": "6. Pagamenti", "p": "Nessun pagamento elaborato in questa versione." },
-      { "h": "7. Accesso", "p": "Soggetto ai termini dell'account." }
+      {
+        "h": "1. Lo strumento",
+        "p": "Slingif supporta ricerca locale, audit e preparazione di bozze."
+      },
+      {
+        "h": "2. Schede pubbliche",
+        "p": "Rispetta le regole dei canali usati per contattare le aziende."
+      },
+      {
+        "h": "3. Responsabilità",
+        "p": "Nessun invio automatico di messaggi."
+      },
+      {
+        "h": "4. Stime",
+        "p": "Punteggi e stime sono supporti commerciali."
+      },
+      {
+        "h": "5. Hosting demo",
+        "p": "L'hosting avviene al di fuori dell'app."
+      },
+      {
+        "h": "6. Pagamenti",
+        "p": "I piani a pagamento Slingif (Pro: $19/mese o $190/anno; Studio: $39/mese o $390/anno) sono venduti tramite Dodo Payments (Merchant of Record). Puoi disdire quando vuoi da Impostazioni → Fatturazione; l'accesso resta attivo fino a fine periodo. Vedi /refund-policy. Supporto: hello@slingif.com."
+      },
+      {
+        "h": "7. Accesso",
+        "p": "Soggetto ai termini dell'account."
+      }
     ]
   }
 }

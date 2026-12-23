@@ -50,7 +50,7 @@ export function DemoWalkthrough() {
             <article key={l.id} className="rounded-[16px] border border-[var(--line)] bg-white p-4 text-sm">
               <div className="font-semibold">{l.name}</div>
               <p className="mt-2 text-[var(--body)]">{audits[l.id]?.biggestGap}</p>
-              <p className="mt-2 font-semibold">₹{audits[l.id]?.estLostRevenuePerMonth.toLocaleString("en-IN")} {t("estSuffix")}</p>
+              <p className="mt-2 font-semibold">₹{audits[l.id]?.estLostRevenuePerMonth.toLocaleString("en-IN")} {t("estSuffix")} (Bandra sample)</p>
             </article>
           ))}
         </div>

@@ -1,11 +1,28 @@
+import { convertInrEstimate, formatMoney, formatOfferPrice, inferLeadCurrency, normalizeOfferCurrency } from "./currency";
 import type { RankedLead, OutreachChannel, OutreachLanguage } from "./types";
 
-export function buildOutreach(l: RankedLead, channel: OutreachChannel, lang: OutreachLanguage): { first: string; followUp: string } {
+export type OutreachOptions = {
+  offerPrice?: number | null;
+  offerCurrency?: string | null;
+  senderName?: string | null;
+};
+
+export function buildOutreach(
+  l: RankedLead,
+  channel: OutreachChannel,
+  lang: OutreachLanguage,
+  options?: OutreachOptions,
+): { first: string; followUp: string } {
   const ownerName = l.name.includes("Dr.") ? l.name.split(",")[0].replace(/['s].*/, "").trim() : "there";
   const niche = l.category.toLowerCase();
   const reviews = l.reviewsCount ?? 0;
   const rating = l.rating ?? 4.5;
   const demoUrl = `[your-demo-link]`;
+  const fallbackCurrency = normalizeOfferCurrency(options?.offerCurrency, lang);
+  const estCurrency = inferLeadCurrency(l, fallbackCurrency);
+  const formattedOffer = formatOfferPrice(options?.offerPrice, fallbackCurrency);
+  const estImpact = formatMoney(convertInrEstimate(l.audit.estLostRevenuePerMonth, estCurrency), estCurrency);
+  const senderSignOff = options?.senderName?.trim() || "[Your Name]";
 
   if (lang === "hinglish") {
     if (channel === "whatsapp") {
@@ -28,7 +45,7 @@ Reply karein "YES" agar interested?`,
 
 Quick recap: ${l.audit.biggestGap.split(".")[0]}.
 
-Iska monthly impact roughly ₹${l.audit.estLostRevenuePerMonth.toLocaleString("en-IN")} hai (Google search volume ke basis pe).
+Iska monthly impact roughly ${estImpact} hai (sales estimate, Google review count ke basis pe).
 
 Demo abhi bhi live hai:
 ${demoUrl}
@@ -37,6 +54,9 @@ ${demoUrl}
       };
     }
     if (channel === "email") {
+      const offerLine = formattedOffer
+        ? `30 seconds lagega dekhne mein. Pasand aaye toh launch karwa denge — full price ${formattedOffer} (one-time), zero monthly fees.`
+        : `30 seconds lagega dekhne mein. Pasand aaye toh launch karwa denge — simple one-time price, zero monthly fees.`;
       return {
         first: `Subject: Aapki ${l.name} ke liye ek website demo (free, 30 sec dekhiye)
 
@@ -50,24 +70,24 @@ Aapke business ke liye ek live website demo banayi hai. Saari information alread
 
 Demo: ${demoUrl}
 
-30 seconds lagega dekhne mein. Pasand aaye toh launch karwa denge — full price ₹15,000 (one-time), zero monthly fees.
+${offerLine}
 
 Reply with "YES" agar interested ho, ya "NO" agar relevant nahi — dono works.
 
 Best,
-[Your Name]`,
+${senderSignOff}`,
         followUp: `Subject: Re: ${l.name} website demo
 
 Hi ${ownerName},
 
 Pichli email pe quick check-in. Demo abhi bhi live hai: ${demoUrl}
 
-Conservative estimate: ${l.audit.biggestGap.split(".")[0].toLowerCase()} costs around ₹${l.audit.estLostRevenuePerMonth.toLocaleString("en-IN")}/month in missed bookings.
+Conservative sales estimate: ${l.audit.biggestGap.split(".")[0].toLowerCase()} costs around ${estImpact}/month in missed bookings.
 
 Worth a 5-min call?
 
 Best,
-[Your Name]`,
+${senderSignOff}`,
       };
     }
     return {
@@ -93,12 +113,15 @@ If you like it, we launch it. If not, the demo is yours to keep — free.
 Reply "YES" if interested?`,
       followUp: `Hi ${ownerName}, following up on the demo from a couple of days ago: ${demoUrl}
 
-The biggest gap I shared (${l.audit.biggestGap.split(".")[0]}) is costing roughly ₹${l.audit.estLostRevenuePerMonth.toLocaleString("en-IN")}/month in missed bookings.
+The biggest gap I shared (${l.audit.biggestGap.split(".")[0]}) is a conservative estimate of roughly ${estImpact}/month in missed bookings.
 
 Worth a quick 5-min call to walk through?`,
     };
   }
   if (channel === "email") {
+    const offerLine = formattedOffer
+      ? `If you like it, launch is ${formattedOffer} one-time, zero monthly. If not, demo is yours.`
+      : `If you like it, we can launch it for a simple one-time price with no monthly fee. If not, the demo is yours.`;
     return {
       first: `Subject: Built ${l.name} a website demo — 30 sec preview
 
@@ -112,24 +135,24 @@ So I built a free demo website for your business, pre-filled with services, loca
 
 Demo: ${demoUrl}
 
-If you like it, launch is ₹15,000 one-time, zero monthly. If not, demo is yours.
+${offerLine}
 
 Reply "YES" or "NO" — both work.
 
 Best,
-[Your Name]`,
+${senderSignOff}`,
       followUp: `Subject: Re: ${l.name} website demo
 
 Hi ${ownerName},
 
 Quick check-in. Demo still live: ${demoUrl}
 
-Conservative estimate: the gap above costs around ₹${l.audit.estLostRevenuePerMonth.toLocaleString("en-IN")}/month.
+Conservative sales estimate: the gap above costs around ${estImpact}/month.
 
 5-min call?
 
 Best,
-[Your Name]`,
+${senderSignOff}`,
     };
   }
   return {

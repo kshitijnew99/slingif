@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { usePipeline } from "@/components/dashboard/pipeline-context";
 import { EmptyState, PageHead } from "@/components/dashboard/PageHead";
 import { scoreLead } from "@/lib/scoring";
+import { formatMoney } from "@/lib/currency";
 import { readPrefs } from "@/lib/session";
 
 export default function HomeHubPage() {
@@ -45,7 +46,7 @@ export default function HomeHubPage() {
           ["Demos built", demos],
           ["Contacted", contacted],
           ["Replied", replied],
-          ["Won ₹", won * (prefs.offerPrice || 15000)],
+          ["Won", prefs.offerPrice > 0 ? formatMoney(won * prefs.offerPrice, prefs.offerCurrency) : `${won} deals`],
         ].map(([label, value]) => (
           <div key={String(label)} className="rounded-[16px] border border-[var(--line)] bg-white p-3">
             <div className="text-[11px] uppercase tracking-wide text-[var(--muted-ink)]">{label}</div>

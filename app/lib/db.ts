@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { currentUser } from "@clerk/nextjs/server";
+import { normalizeOfferCurrency } from "@/lib/currency";
 import type { Prefs } from "@/lib/session";
 import type { Lead } from "@/lib/types";
 
@@ -28,6 +29,15 @@ export async function ensureAccount(clerkUserId: string) {
   `;
 }
 
+let ensuredCurrencyColumn = false;
+
+async function ensureOfferCurrencyColumn() {
+  if (ensuredCurrencyColumn) return;
+  const db = sql();
+  await db`ALTER TABLE account_prefs ADD COLUMN IF NOT EXISTS offer_currency text NOT NULL DEFAULT 'USD'`;
+  ensuredCurrencyColumn = true;
+}
+
 type PrefsRow = {
   niches: string[] | null;
   city: string;
@@ -36,6 +46,7 @@ type PrefsRow = {
   email: string;
   whatsapp: string;
   offer_price: number;
+  offer_currency?: string | null;
   language: string;
   daily_limit: number;
   platform: string;
@@ -44,6 +55,7 @@ type PrefsRow = {
 };
 
 export function prefsFromRow(row: PrefsRow): Prefs {
+  const language = row.language === "english" ? "english" : "hinglish";
   return {
     niches: row.niches ?? [],
     city: row.city,
@@ -51,8 +63,9 @@ export function prefsFromRow(row: PrefsRow): Prefs {
     name: row.name,
     email: row.email,
     whatsapp: row.whatsapp,
-    offerPrice: row.offer_price,
-    language: row.language === "english" ? "english" : "hinglish",
+    offerPrice: typeof row.offer_price === "number" && row.offer_price > 0 ? row.offer_price : 0,
+    offerCurrency: normalizeOfferCurrency(row.offer_currency, language),
+    language,
     dailyLimit: row.daily_limit,
     platform: row.platform,
     onboardingDone: row.onboarding_done,
@@ -61,19 +74,21 @@ export function prefsFromRow(row: PrefsRow): Prefs {
 }
 
 export async function readPrefsForUser(clerkUserId: string) {
+  await ensureOfferCurrencyColumn();
   const db = sql();
-  const rows = await db`SELECT niches, city, count, name, email, whatsapp, offer_price, language, daily_limit, platform, onboarding_done, apply_onboarding_target FROM account_prefs WHERE clerk_user_id = ${clerkUserId}`;
+  const rows = await db`SELECT niches, city, count, name, email, whatsapp, offer_price, offer_currency, language, daily_limit, platform, onboarding_done, apply_onboarding_target FROM account_prefs WHERE clerk_user_id = ${clerkUserId}`;
   const row = rows[0] as PrefsRow | undefined;
   return row ? prefsFromRow(row) : null;
 }
 
 export async function writePrefsForUser(clerkUserId: string, prefs: Prefs) {
+  await ensureOfferCurrencyColumn();
   const db = sql();
   await db`
     INSERT INTO account_prefs (
-      clerk_user_id, niches, city, count, name, email, whatsapp, offer_price, language, daily_limit, platform, onboarding_done, apply_onboarding_target, updated_at
+      clerk_user_id, niches, city, count, name, email, whatsapp, offer_price, offer_currency, language, daily_limit, platform, onboarding_done, apply_onboarding_target, updated_at
     ) VALUES (
-      ${clerkUserId}, ${prefs.niches}, ${prefs.city}, ${prefs.count}, ${prefs.name}, ${prefs.email}, ${prefs.whatsapp}, ${prefs.offerPrice}, ${prefs.language}, ${prefs.dailyLimit}, ${prefs.platform}, ${prefs.onboardingDone}, ${Boolean(prefs.applyOnboardingTarget)}, now()
+      ${clerkUserId}, ${prefs.niches}, ${prefs.city}, ${prefs.count}, ${prefs.name}, ${prefs.email}, ${prefs.whatsapp}, ${prefs.offerPrice}, ${prefs.offerCurrency}, ${prefs.language}, ${prefs.dailyLimit}, ${prefs.platform}, ${prefs.onboardingDone}, ${Boolean(prefs.applyOnboardingTarget)}, now()
     )
     ON CONFLICT (clerk_user_id) DO UPDATE SET
       niches = EXCLUDED.niches,
@@ -83,6 +98,7 @@ export async function writePrefsForUser(clerkUserId: string, prefs: Prefs) {
       email = EXCLUDED.email,
       whatsapp = EXCLUDED.whatsapp,
       offer_price = EXCLUDED.offer_price,
+      offer_currency = EXCLUDED.offer_currency,
       language = EXCLUDED.language,
       daily_limit = EXCLUDED.daily_limit,
       platform = EXCLUDED.platform,

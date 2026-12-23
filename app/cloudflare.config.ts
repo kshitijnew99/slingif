@@ -26,6 +26,13 @@ export default defineConfig({
       NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL: bindings.secret(),
       CLERK_SECRET_KEY: bindings.secret(),
       DATABASE_URL: bindings.secret(),
+      DODO_API_KEY: bindings.secret(),
+      DODO_WEBHOOK_SECRET: bindings.secret(),
+      DODO_ENVIRONMENT: bindings.secret(),
+      DODO_PRO_MONTHLY_PRODUCT_ID: bindings.secret(),
+      DODO_PRO_YEARLY_PRODUCT_ID: bindings.secret(),
+      DODO_STUDIO_MONTHLY_PRODUCT_ID: bindings.secret(),
+      DODO_STUDIO_YEARLY_PRODUCT_ID: bindings.secret(),
       CONTACT_EMAIL: bindings.sendEmail({
         destinationAddress: "kshitijraoranjannew99@gmail.com",
       }),

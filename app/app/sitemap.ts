@@ -5,6 +5,8 @@ import { brand } from "@/lib/brand";
 import { hreflangLanguages } from "@/lib/page-meta";
 
 const ENGLISH_ONLY_PATHS = [
+  "/pricing",
+  "/refund-policy",
   "/small-business-lead-generation",
   "/local-business-leads",
   "/tools/businesses-near-me-without-website",
