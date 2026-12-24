@@ -46,16 +46,32 @@ export function Phase5Outreach({
     toast.success("Copied to clipboard");
   }
 
+  function sanitizeEmail(raw: string): string {
+    let out = "";
+    for (let i = 0; i < raw.length; i++) {
+      const code = raw.charCodeAt(i);
+      const ch = raw[i];
+      if (code <= 0x20 || (code >= 0x7f && code <= 0x9f) || ch === "?" || ch === "&" || ch === "#") continue;
+      out += ch;
+    }
+    return out;
+  }
+
   function openChannel() {
     if (!selected) return;
     if (channel === "whatsapp" && selected.whatsapp) {
       const num = selected.whatsapp.replace(/\D/g, "");
-      window.open(`https://wa.me/${num}?text=${encodeURIComponent(message)}`, "_blank");
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     } else if (channel === "email" && selected.email) {
+      const email = sanitizeEmail(selected.email);
+      if (!email || !email.includes("@")) {
+        toast.error("Invalid email address");
+        return;
+      }
       const subject = lang === "hinglish" ? "Aapke business ke liye ek website demo banayi hai" : "Built a website demo for your business";
-      window.open(`mailto:${selected.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`, "_blank");
+      window.open(`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     } else if (channel === "instagram") {
-      window.open(`https://instagram.com/`, "_blank");
+      window.open("https://instagram.com/", "_blank", "noopener,noreferrer");
     } else {
       toast.error("No contact for this channel");
     }

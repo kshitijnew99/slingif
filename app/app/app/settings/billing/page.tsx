@@ -36,6 +36,15 @@ type StatusResponse = {
   checkoutAvailability: CheckoutAvailability;
 };
 
+function isSafeHttpsUrl(value: string | null): value is string {
+  if (!value) return false;
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 function formatDate(iso: string | null): string {
   if (!iso) return "—";
   const ms = Date.parse(iso);
@@ -265,7 +274,7 @@ function BillingSettingsInner() {
                 <TextStateSwap text={busy === "portal" ? "Opening portal…" : "Manage billing & invoices"} />
               </button>
             ) : null}
-            {data.lastInvoiceUrl ? (
+            {isSafeHttpsUrl(data.lastInvoiceUrl) ? (
               <a
                 href={data.lastInvoiceUrl}
                 target="_blank"

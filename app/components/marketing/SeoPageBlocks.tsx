@@ -37,7 +37,7 @@ export function SeoStructuredData({
               })),
             },
           ],
-        }),
+        }).replace(/</g, "\\u003c"),
       }}
     />
   );

@@ -4,6 +4,8 @@ import { getBillingRecord } from "@/lib/billing-db";
 import { createDodoClient, isDodoConfigured } from "@/lib/dodo";
 import { getDodoProductId, type BillingInterval, type PaidPlanId } from "@/lib/pricing";
 
+const PLAN_CHANGE_ELIGIBLE_STATUSES = new Set(["active", "trialing", "past_due", "on_hold"]);
+
 export async function POST(req: Request) {
   const { userId } = await auth();
   if (!userId) {
@@ -30,6 +32,12 @@ export async function POST(req: Request) {
   if (!record?.dodoSubscriptionId) {
     return NextResponse.json({ error: "No active subscription to change." }, { status: 404 });
   }
+  if (!PLAN_CHANGE_ELIGIBLE_STATUSES.has(record.status)) {
+    return NextResponse.json(
+      { error: "Your subscription must be active to change plans." },
+      { status: 409 },
+    );
+  }
 
   try {
     const client = createDodoClient();
@@ -41,7 +49,10 @@ export async function POST(req: Request) {
     // Webhook subscription.plan_changed updates DB entitlements once confirmed.
     return NextResponse.json({ ok: true, pendingWebhook: true, plan, interval });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Failed to change plan";
-    return NextResponse.json({ error: msg }, { status: 502 });
+    console.error("[billing/change-plan] failed", {
+      name: err instanceof Error ? err.name : typeof err,
+      message: err instanceof Error ? err.message : "unknown",
+    });
+    return NextResponse.json({ error: "Unable to change your plan right now. Please try again." }, { status: 502 });
   }
 }

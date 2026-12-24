@@ -34,7 +34,10 @@ export async function POST() {
       currentPeriodEnd: updated.next_billing_date ?? record.currentPeriodEnd,
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Failed to cancel subscription";
-    return NextResponse.json({ error: msg }, { status: 502 });
+    console.error("[billing/cancel] failed", {
+      name: err instanceof Error ? err.name : typeof err,
+      message: err instanceof Error ? err.message : "unknown",
+    });
+    return NextResponse.json({ error: "Unable to cancel your subscription right now. Please try again." }, { status: 502 });
   }
 }

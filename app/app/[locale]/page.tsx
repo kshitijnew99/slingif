@@ -92,7 +92,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 })),
               },
             ],
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
       <section className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]">

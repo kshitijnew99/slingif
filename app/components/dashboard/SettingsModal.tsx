@@ -54,6 +54,15 @@ const TABS: { id: SettingsTab; label: string; icon: LucideIcon }[] = [
   { id: "help", label: "Help & legal", icon: HelpCircle },
 ];
 
+function isSafeHttpsUrl(value: string | null): value is string {
+  if (!value) return false;
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 function formatDate(iso: string | null): string {
   if (!iso) return "—";
   const ms = Date.parse(iso);
@@ -518,7 +527,7 @@ export function SettingsModal({
                               Portal
                             </button>
                           ) : null}
-                          {billing.lastInvoiceUrl ? (
+                          {isSafeHttpsUrl(billing.lastInvoiceUrl) ? (
                             <a href={billing.lastInvoiceUrl} target="_blank" rel="noopener noreferrer" className="dash-btn dash-btn-secondary py-1.5 text-xs">
                               Receipt <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </a>

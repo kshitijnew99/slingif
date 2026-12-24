@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { databaseConfigured } from "@/lib/db";
+import { databaseConfigured, ensureScrapeRunsModeColumn } from "@/lib/db";
 import { computeEntitlements, type BillingRecord, type BillingStatus, type Entitlements } from "@/lib/entitlements";
 import type { BillingInterval, PlanId } from "@/lib/pricing";
 
@@ -12,7 +12,7 @@ function sql() {
 let billingTablesReady = false;
 
 export async function ensureBillingTables() {
-  if (billingTablesReady) return;
+  if (billingTablesReady || process.env.SKIP_RUNTIME_DDL === "true") return;
   const db = sql();
   await db`
     CREATE TABLE IF NOT EXISTS billing_subscriptions (
@@ -168,6 +168,8 @@ export async function upsertBillingRecord(record: BillingRecord): Promise<Billin
       last_event_at = EXCLUDED.last_event_at,
       last_invoice_url = COALESCE(EXCLUDED.last_invoice_url, billing_subscriptions.last_invoice_url),
       updated_at = now()
+    WHERE billing_subscriptions.last_event_at IS NULL
+       OR EXCLUDED.last_event_at >= billing_subscriptions.last_event_at
   `;
   return record;
 }
@@ -184,6 +186,15 @@ export async function claimWebhookEvent(eventId: string, eventType: string): Pro
   return inserted.length > 0;
 }
 
+export async function unclaimWebhookEvent(eventId: string): Promise<void> {
+  await ensureBillingTables();
+  const db = sql();
+  await db`
+    DELETE FROM billing_webhook_events
+    WHERE event_id = ${eventId}
+  `;
+}
+
 export async function getUserEntitlements(clerkUserId: string): Promise<Entitlements> {
   const record = await getBillingRecord(clerkUserId);
   return computeEntitlements(record);
@@ -191,6 +202,7 @@ export async function getUserEntitlements(clerkUserId: string): Promise<Entitlem
 
 export async function countMonthlyScrapeRuns(clerkUserId: string): Promise<number> {
   if (!databaseConfigured()) return 0;
+  await ensureScrapeRunsModeColumn();
   const db = sql();
   const startOfMonth = new Date();
   startOfMonth.setUTCDate(1);
@@ -198,7 +210,9 @@ export async function countMonthlyScrapeRuns(clerkUserId: string): Promise<numbe
   const rows = await db`
     SELECT COUNT(*)::int AS cnt
     FROM scrape_runs
-    WHERE clerk_user_id = ${clerkUserId} AND created_at >= ${startOfMonth.toISOString()}
+    WHERE clerk_user_id = ${clerkUserId}
+      AND created_at >= ${startOfMonth.toISOString()}
+      AND mode IN ('live', 'live-pending')
   `;
   const row = rows[0] as { cnt?: number } | undefined;
   return Number(row?.cnt ?? 0);

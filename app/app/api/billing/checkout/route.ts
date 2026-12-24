@@ -57,6 +57,7 @@ export async function POST(req: Request) {
       customer: { email, name },
       return_url: `${origin}/app/settings/billing?checkout=return&plan=${plan}&interval=${interval}`,
       cancel_url: `${origin}/app/settings/billing?checkout=cancelled`,
+      feature_flags: { allow_discount_code: false },
       metadata: {
         userId,
         workspaceId: userId,
@@ -73,7 +74,10 @@ export async function POST(req: Request) {
       sessionId: session.session_id,
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Failed to create checkout session";
-    return NextResponse.json({ error: msg }, { status: 502 });
+    console.error("[billing/checkout] failed", {
+      name: err instanceof Error ? err.name : typeof err,
+      message: err instanceof Error ? err.message : "unknown",
+    });
+    return NextResponse.json({ error: "Unable to start checkout right now. Please try again." }, { status: 502 });
   }
 }

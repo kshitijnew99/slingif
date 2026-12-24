@@ -16,6 +16,8 @@ function sql() {
 
 export async function ensureAccount(clerkUserId: string) {
   const db = sql();
+  const existing = await db`SELECT 1 FROM accounts WHERE clerk_user_id = ${clerkUserId} LIMIT 1`;
+  if (existing.length > 0) return;
   const user = await currentUser();
   const email = user?.primaryEmailAddress?.emailAddress ?? user?.emailAddresses[0]?.emailAddress ?? null;
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ") || user?.username || null;
@@ -29,10 +31,19 @@ export async function ensureAccount(clerkUserId: string) {
   `;
 }
 
+let ensuredScrapeModeColumn = false;
+
+export async function ensureScrapeRunsModeColumn() {
+  if (ensuredScrapeModeColumn || process.env.SKIP_RUNTIME_DDL === "true") return;
+  const db = sql();
+  await db`ALTER TABLE scrape_runs ADD COLUMN IF NOT EXISTS mode text NOT NULL DEFAULT 'live'`;
+  ensuredScrapeModeColumn = true;
+}
+
 let ensuredCurrencyColumn = false;
 
 async function ensureOfferCurrencyColumn() {
-  if (ensuredCurrencyColumn) return;
+  if (ensuredCurrencyColumn || process.env.SKIP_RUNTIME_DDL === "true") return;
   const db = sql();
   await db`ALTER TABLE account_prefs ADD COLUMN IF NOT EXISTS offer_currency text NOT NULL DEFAULT 'USD'`;
   ensuredCurrencyColumn = true;
@@ -125,11 +136,79 @@ export async function writeStateForUser(clerkUserId: string, state: unknown) {
   `;
 }
 
-export async function recordScrapeRun(clerkUserId: string, niche: string, city: string, leads: Lead[]) {
+export async function recordScrapeRun(
+  clerkUserId: string,
+  niche: string,
+  city: string,
+  leads: Lead[],
+  mode: "live" | "demo" = "live",
+) {
+  await ensureScrapeRunsModeColumn();
   const db = sql();
-  const id = `run-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const id = `run-${crypto.randomUUID()}`;
   await db`
-    INSERT INTO scrape_runs (id, clerk_user_id, niche, city, lead_count, leads)
-    VALUES (${id}, ${clerkUserId}, ${niche}, ${city}, ${leads.length}, ${JSON.stringify(leads)}::jsonb)
+    INSERT INTO scrape_runs (id, clerk_user_id, niche, city, lead_count, leads, mode)
+    VALUES (${id}, ${clerkUserId}, ${niche}, ${city}, ${leads.length}, ${JSON.stringify(leads)}::jsonb, ${mode})
+  `;
+}
+
+export async function reserveLiveScrapeRun(
+  clerkUserId: string,
+  niche: string,
+  city: string,
+  maxPerMonth: number,
+): Promise<string | null> {
+  const limit = Number.isFinite(maxPerMonth) ? Math.max(0, Math.trunc(maxPerMonth)) : 0;
+  if (limit <= 0) return null;
+  await ensureScrapeRunsModeColumn();
+  const db = sql();
+  const id = `run-${crypto.randomUUID()}`;
+  const startOfMonth = new Date();
+  startOfMonth.setUTCDate(1);
+  startOfMonth.setUTCHours(0, 0, 0, 0);
+  const [, inserted] = await db.transaction([
+    db`SELECT pg_advisory_xact_lock(hashtext(${`scrape:${clerkUserId}`}))`,
+    db`
+      INSERT INTO scrape_runs (id, clerk_user_id, niche, city, lead_count, leads, mode)
+      SELECT ${id}, ${clerkUserId}, ${niche}, ${city}, 0, '[]'::jsonb, 'live-pending'
+      WHERE (
+        SELECT COUNT(*)::int
+        FROM scrape_runs
+        WHERE clerk_user_id = ${clerkUserId}
+          AND created_at >= ${startOfMonth.toISOString()}
+          AND mode IN ('live', 'live-pending')
+      ) < ${limit}
+      RETURNING id
+    `,
+  ]);
+  const row = (inserted as Array<{ id: string }>)[0];
+  return row?.id ?? null;
+}
+
+export async function finalizeScrapeRun(id: string, leadCount: number, leads?: Lead[]) {
+  await ensureScrapeRunsModeColumn();
+  const db = sql();
+  const safeCount = Number.isFinite(leadCount) ? Math.max(0, Math.trunc(leadCount)) : 0;
+  if (leads !== undefined) {
+    await db`
+      UPDATE scrape_runs
+      SET lead_count = ${safeCount}, leads = ${JSON.stringify(leads)}::jsonb, mode = 'live'
+      WHERE id = ${id} AND mode = 'live-pending'
+    `;
+    return;
+  }
+  await db`
+    UPDATE scrape_runs
+    SET lead_count = ${safeCount}, mode = 'live'
+    WHERE id = ${id} AND mode = 'live-pending'
+  `;
+}
+
+export async function releaseScrapeRun(id: string) {
+  await ensureScrapeRunsModeColumn();
+  const db = sql();
+  await db`
+    DELETE FROM scrape_runs
+    WHERE id = ${id} AND mode = 'live-pending'
   `;
 }

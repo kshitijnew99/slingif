@@ -66,7 +66,7 @@ export function DemoWalkthrough() {
         </ol>
       )}
       {step === 3 && top && (
-        <iframe title={t("iframeTitle")} className="h-[480px] w-full rounded-[20px] border border-[var(--line)] bg-white" srcDoc={demoSiteHtml(top)} />
+        <iframe title={t("iframeTitle")} sandbox="allow-scripts" className="h-[480px] w-full rounded-[20px] border border-[var(--line)] bg-white" srcDoc={demoSiteHtml(top)} />
       )}
       {step === 4 && <pre className="whitespace-pre-wrap rounded-[20px] border border-[var(--line)] bg-white p-4 text-sm">{draft}</pre>}
     </div>

@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS scrape_runs (
   niche text NOT NULL,
   city text NOT NULL,
   lead_count integer NOT NULL DEFAULT 0,
+  mode text NOT NULL DEFAULT 'live',
   leads jsonb NOT NULL DEFAULT '[]'::jsonb,
   audits jsonb NOT NULL DEFAULT '{}'::jsonb,
   created_at timestamptz NOT NULL DEFAULT now()

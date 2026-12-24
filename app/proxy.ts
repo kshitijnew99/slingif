@@ -56,17 +56,151 @@ const handleAuthAndIntl = clerkMiddleware((_auth, req) => {
   }
 });
 
-export default function proxy(req: NextRequest, event: NextFetchEvent) {
-  const rawHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? req.nextUrl.host).toLowerCase();
-  const hostname = rawHost.split(":")[0];
-  const proto = (req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "")).toLowerCase();
+const PRODUCTION_ORIGIN = "https://slingif.com";
+const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+const JSON_API_PATHS = new Set([
+  "/api/audit",
+  "/api/scrape",
+  "/api/workspace",
+  "/api/contact",
+  "/api/billing/checkout",
+  "/api/billing/change-plan",
+]);
 
-  if (hostname === "www.slingif.com" || (hostname === "slingif.com" && proto === "http")) {
-    const target = new URL(`${req.nextUrl.pathname}${req.nextUrl.search}`, "https://slingif.com");
-    return NextResponse.redirect(target, 301);
+// Enforce clickjacking/base/object protections immediately; keep the full
+// directive policy report-only until unknown GTM container tags are verified.
+const ENFORCED_CSP = "frame-ancestors 'none'; base-uri 'self'; object-src 'none';";
+const REPORT_ONLY_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://challenges.cloudflare.com https://cdn.tailwindcss.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+  "img-src 'self' https: data: blob:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://clerk-telemetry.com https://*.basemaps.cartocdn.com https://www.google.com",
+  "frame-src 'self' https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://challenges.cloudflare.com https://maps.google.com https://www.google.com",
+  "worker-src 'self' blob:",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ");
+
+function isAllowedOrigin(rawOrigin: string, reqHostname: string): boolean {
+  try {
+    const parsed = new URL(rawOrigin);
+    if (parsed.origin === PRODUCTION_ORIGIN) return true;
+    const isLocalReq = reqHostname === "localhost" || reqHostname === "127.0.0.1";
+    return (
+      isLocalReq &&
+      parsed.protocol === "http:" &&
+      (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+    );
+  } catch {
+    return false;
+  }
+}
+
+function guardApiMutation(req: NextRequest): NextResponse | null {
+  const { pathname } = req.nextUrl;
+  if (!STATE_CHANGING_METHODS.has(req.method.toUpperCase())) return null;
+  if (!pathname.startsWith("/api/")) return null;
+  if (pathname === "/api/webhooks" || pathname.startsWith("/api/webhooks/")) return null;
+
+  const reqHostname = req.nextUrl.hostname.toLowerCase();
+  const origin = req.headers.get("origin");
+  const referer = req.headers.get("referer");
+  const secFetchSite = req.headers.get("sec-fetch-site")?.toLowerCase();
+
+  if (origin !== null) {
+    if (!isAllowedOrigin(origin, reqHostname)) {
+      return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
+    }
+  } else if (referer !== null) {
+    if (!isAllowedOrigin(referer, reqHostname)) {
+      return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
+    }
+  } else if (secFetchSite === "cross-site") {
+    return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
   }
 
-  return handleAuthAndIntl(req, event);
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (JSON_API_PATHS.has(normalizedPath)) {
+    const contentType = req.headers.get("content-type")?.trim() ?? "";
+    if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
+      return NextResponse.json({ error: "Content-Type must be application/json" }, { status: 415 });
+    }
+  }
+
+  return null;
+}
+
+function secureNextLocaleCookie(headers: Headers): void {
+  const setCookies = headers.getSetCookie();
+  if (setCookies.length === 0) return;
+
+  let changed = false;
+  const updated = setCookies.map((cookie) => {
+    if (/^NEXT_LOCALE=/i.test(cookie) && !/;\s*secure\b/i.test(cookie)) {
+      changed = true;
+      return `${cookie}; Secure`;
+    }
+    return cookie;
+  });
+
+  if (changed) {
+    headers.delete("set-cookie");
+    for (const cookie of updated) {
+      headers.append("set-cookie", cookie);
+    }
+  }
+}
+
+function setSecurityHeaders(headers: Headers, isHttps: boolean): void {
+  if (isHttps) {
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    secureNextLocaleCookie(headers);
+  }
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("Content-Security-Policy", ENFORCED_CSP);
+  headers.set("Content-Security-Policy-Report-Only", REPORT_ONLY_CSP);
+}
+
+function applySecurityHeaders(res: Response, isHttps: boolean): Response {
+  try {
+    setSecurityHeaders(res.headers, isHttps);
+    return res;
+  } catch {
+    const headers = new Headers(res.headers);
+    setSecurityHeaders(headers, isHttps);
+    return new Response(res.body, {
+      status: res.status,
+      statusText: res.statusText,
+      headers,
+    });
+  }
+}
+
+export default async function proxy(req: NextRequest, event: NextFetchEvent) {
+  const rawHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? req.nextUrl.host).toLowerCase();
+  const hostname = rawHost.split(":")[0];
+  const rawProto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
+  const proto = rawProto.split(",")[0].trim().toLowerCase();
+  const isHttps = proto === "https";
+
+  if (hostname === "www.slingif.com" || (hostname === "slingif.com" && proto === "http")) {
+    const target = new URL(`${req.nextUrl.pathname}${req.nextUrl.search}`, PRODUCTION_ORIGIN);
+    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps);
+  }
+
+  const blocked = guardApiMutation(req);
+  if (blocked) {
+    return applySecurityHeaders(blocked, isHttps);
+  }
+
+  const res = await handleAuthAndIntl(req, event);
+  return applySecurityHeaders(res ?? NextResponse.next(), isHttps);
 }
 
 export const config = {

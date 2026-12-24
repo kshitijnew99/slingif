@@ -78,7 +78,7 @@ export function computeEntitlements(record: BillingRecord | null, nowMs: number 
   const pastDueEndMs = parseTime(record.pastDueEndsAt);
   const lastEventMs = parseTime(record.lastEventAt);
 
-  const periodStillValid = periodEndMs === null || periodEndMs > nowMs;
+  const periodStillValid = periodEndMs !== null && periodEndMs > nowMs;
   const graceDeadlineMs = pastDueEndMs ?? (periodEndMs !== null ? periodEndMs + DEFAULT_GRACE_MS : (lastEventMs ?? nowMs) + DEFAULT_GRACE_MS);
   const withinGrace = graceDeadlineMs > nowMs;
 

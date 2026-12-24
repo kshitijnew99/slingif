@@ -193,7 +193,7 @@ export function Phase4Build({
 
   function openPlatform() {
     const url = PLATFORMS.find((p) => p.id === platform)?.url;
-    if (url) window.open(url, "_blank");
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
   }
 
   function simulateBuild() {
@@ -436,6 +436,7 @@ export function Phase4Build({
               <iframe
                 key={`${selected.id}-${activeStyle.id}-${activeArchetype.id}`}
                 title="Live demo preview"
+                sandbox="allow-scripts"
                 srcDoc={previewHtml}
                 className="h-full w-full border-0"
                 style={{ backgroundColor: activeStyle.tokens.bg }}

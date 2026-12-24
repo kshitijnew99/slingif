@@ -26,7 +26,10 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ url: portal.link });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Failed to open billing portal";
-    return NextResponse.json({ error: msg }, { status: 502 });
+    console.error("[billing/portal] failed", {
+      name: err instanceof Error ? err.name : typeof err,
+      message: err instanceof Error ? err.message : "unknown",
+    });
+    return NextResponse.json({ error: "Unable to open the billing portal right now. Please try again." }, { status: 502 });
   }
 }

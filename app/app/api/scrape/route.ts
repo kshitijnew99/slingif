@@ -1,6 +1,12 @@
 import { auth } from "@clerk/nextjs/server";
-import { countMonthlyScrapeRuns, getUserEntitlements } from "@/lib/billing-db";
-import { databaseConfigured, ensureAccount, recordScrapeRun } from "@/lib/db";
+import { getUserEntitlements } from "@/lib/billing-db";
+import {
+  databaseConfigured,
+  ensureAccount,
+  finalizeScrapeRun,
+  releaseScrapeRun,
+  reserveLiveScrapeRun,
+} from "@/lib/db";
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -8,6 +14,43 @@ import type { Lead, LeadReview, ScrapeInput } from "@/lib/types";
 
 const APIFY_TOKEN = process.env.APIFY_TOKEN;
 const APIFY_ACTOR = process.env.APIFY_ACTOR ?? "compass~crawler-google-places";
+const MAX_TERM_LENGTH = 100;
+const DEMO_RATE_LIMIT = 20;
+const DEMO_RATE_WINDOW_MS = 60_000;
+
+// ponytail: isolate-local sliding window resets on cold start and isn't shared across PoPs;
+// upgrade to a Cloudflare Rate Limiting rule (or Durable Object) when traffic scales.
+const demoHits = new Map<string, number[]>();
+
+function clampInt(value: unknown, fallback: number, min: number, max: number): number {
+  const num = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(num)) return Math.max(min, Math.min(max, Math.trunc(fallback)));
+  return Math.max(min, Math.min(max, Math.trunc(num)));
+}
+
+function cleanTerm(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\s+/g, " ").trim().slice(0, MAX_TERM_LENGTH);
+}
+
+function checkDemoRateLimit(userId: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const cutoff = now - DEMO_RATE_WINDOW_MS;
+  if (demoHits.size > 1000) {
+    for (const [k, ts] of demoHits) {
+      if (ts.length === 0 || ts[ts.length - 1] <= cutoff) demoHits.delete(k);
+    }
+  }
+  const recent = (demoHits.get(userId) ?? []).filter((t) => t > cutoff);
+  if (recent.length >= DEMO_RATE_LIMIT) {
+    demoHits.set(userId, recent);
+    const retryAfterSec = Math.max(1, Math.ceil((recent[0] + DEMO_RATE_WINDOW_MS - now) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+  recent.push(now);
+  demoHits.set(userId, recent);
+  return { allowed: true, retryAfterSec: 0 };
+}
 
 const SHORT_DAYS: Record<string, string> = {
   monday: "Mon",
@@ -195,16 +238,36 @@ export async function POST(req: Request) {
   if (!isAuthenticated || !userId) {
     return NextResponse.json({ error: "Sign in required" }, { status: 401 });
   }
-  const input = (await req.json()) as ScrapeInput;
+
+  let rawInput: Partial<ScrapeInput>;
+  try {
+    const parsed: unknown = await req.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Invalid request payload" }, { status: 400 });
+    }
+    rawInput = parsed as Partial<ScrapeInput>;
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
+  }
+
+  const niche = cleanTerm(rawInput.niche);
+  const city = cleanTerm(rawInput.city);
+  if (!niche || !city) {
+    return NextResponse.json({ error: "Niche and city are required." }, { status: 400 });
+  }
 
   // No token = serve cached seed (zero-key demo mode stays available on all plans)
   if (!APIFY_TOKEN) {
-    const { leads } = await loadSeed();
-    const sliced = leads.slice(0, Math.max(1, Math.min(input.count, leads.length)));
-    if (databaseConfigured()) {
-      await ensureAccount(userId);
-      await recordScrapeRun(userId, input.niche, input.city, sliced);
+    const limit = checkDemoRateLimit(userId);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many demo searches. Please wait a minute.", code: "rate_limited" },
+        { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
+      );
     }
+    const { leads } = await loadSeed();
+    const maxSeed = Math.max(1, leads.length);
+    const sliced = leads.slice(0, clampInt(rawInput.count, maxSeed, 1, maxSeed));
     return NextResponse.json({ leads: sliced });
   }
 
@@ -216,26 +279,40 @@ export async function POST(req: Request) {
       { status: 403 },
     );
   }
-  const usedRuns = await countMonthlyScrapeRuns(userId);
-  if (usedRuns >= entitlements.limits.liveScrapeRunsPerMonth) {
-    return NextResponse.json(
-      {
-        error: `Monthly live search limit reached (${entitlements.limits.liveScrapeRunsPerMonth} on ${entitlements.plan}).`,
-        code: "limit_reached",
-      },
-      { status: 429 },
+  const cappedCount = clampInt(rawInput.count, 12, 1, Math.max(1, entitlements.limits.maxLeadsPerRun));
+
+  let reservationId: string | null = null;
+  if (databaseConfigured()) {
+    await ensureAccount(userId);
+    reservationId = await reserveLiveScrapeRun(
+      userId,
+      niche,
+      city,
+      entitlements.limits.liveScrapeRunsPerMonth,
     );
+    if (!reservationId) {
+      return NextResponse.json(
+        {
+          error: `Monthly live search limit reached (${entitlements.limits.liveScrapeRunsPerMonth} on ${entitlements.plan}).`,
+          code: "limit_reached",
+        },
+        { status: 429 },
+      );
+    }
   }
-  const cappedCount = Math.max(1, Math.min(Number(input.count) || 12, entitlements.limits.maxLeadsPerRun));
 
   try {
     const runRes = await fetch(
-      `https://api.apify.com/v2/acts/${APIFY_ACTOR}/run-sync-get-dataset-items?token=${APIFY_TOKEN}`,
+      `https://api.apify.com/v2/acts/${encodeURIComponent(APIFY_ACTOR)}/run-sync-get-dataset-items`,
       {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${APIFY_TOKEN}`,
+        },
+        signal: AbortSignal.timeout(25_000),
         body: JSON.stringify({
-          searchStringsArray: [`${input.niche} in ${input.city}`],
+          searchStringsArray: [`${niche} in ${city}`],
           maxCrawledPlacesPerSearch: cappedCount,
           language: "en",
         }),
@@ -245,13 +322,13 @@ export async function POST(req: Request) {
     const items = (await runRes.json()) as Array<Record<string, unknown>>;
 
     const leads: Lead[] = items.slice(0, cappedCount).map((it, i) => {
-      const category = String(it.categoryName ?? input.niche);
+      const category = String(it.categoryName ?? niche);
       return {
         id: `live-${String(i + 1).padStart(2, "0")}`,
         name: String(it.title ?? it.name ?? "Unknown"),
         category,
         address: String(it.address ?? ""),
-        city: input.city,
+        city,
         phone: it.phone ? String(it.phone) : undefined,
         whatsapp: it.phone ? String(it.phone) : undefined,
         email: undefined,
@@ -264,23 +341,22 @@ export async function POST(req: Request) {
         photos: extractPhotos(it),
         reviews: extractReviews(it),
         hours: extractHours(it),
-        attributes: extractAttributes(it, category, input.niche),
+        attributes: extractAttributes(it, category, niche),
         priceLevel: typeof it.price === "string" && it.price.trim() ? it.price.trim() : undefined,
       };
     });
 
-    if (databaseConfigured()) {
-      await ensureAccount(userId);
-      await recordScrapeRun(userId, input.niche, input.city, leads);
+    if (reservationId) {
+      await finalizeScrapeRun(reservationId, leads.length, leads);
     }
     return NextResponse.json({ leads });
   } catch {
-    const { leads } = await loadSeed();
-    const sliced = leads.slice(0, input.count);
-    if (databaseConfigured()) {
-      await ensureAccount(userId);
-      await recordScrapeRun(userId, input.niche, input.city, sliced);
+    if (reservationId) {
+      await releaseScrapeRun(reservationId).catch(() => {});
     }
+    const { leads } = await loadSeed();
+    const maxSeed = Math.max(1, leads.length);
+    const sliced = leads.slice(0, clampInt(cappedCount, 1, 1, maxSeed));
     return NextResponse.json({ leads: sliced });
   }
 }

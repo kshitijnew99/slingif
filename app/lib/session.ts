@@ -16,11 +16,32 @@ export function isSigningOutToHome() {
   return signingOutToHome;
 }
 
+function clearActiveAccountStorage() {
+  if (typeof window === "undefined") return;
+  try {
+    const userId = localStorage.getItem(ACTIVE_USER_KEY);
+    if (userId) {
+      localStorage.removeItem(`${PREFS_KEY}:${userId}`);
+      localStorage.removeItem(`${RUN_KEY}:${userId}`);
+      localStorage.removeItem(`${SESSION_KEY}:${userId}`);
+      localStorage.removeItem(`${ONBOARDING_KEY}:${userId}`);
+    }
+    localStorage.removeItem(ACTIVE_USER_KEY);
+    for (const key of [SESSION_KEY, ONBOARDING_KEY, PREFS_KEY, RUN_KEY, ...Object.keys(LEGACY_KEYS)]) {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    // Storage can be unavailable during sign-out.
+  }
+}
+
 export async function signOutToHome(signOut: (options: { redirectUrl: string }) => Promise<void>) {
   markSignOutToHome();
+  clearActiveAccountStorage();
   try {
     await signOut({ redirectUrl: "/" });
   } finally {
+    clearActiveAccountStorage();
     if (typeof window !== "undefined" && window.location.pathname !== "/") {
       window.location.replace("/");
     }
@@ -32,12 +53,6 @@ const LEGACY_KEYS: Record<string, string> = {
   "ltl-onboarding": ONBOARDING_KEY,
   "ltl-prefs": PREFS_KEY,
   "ltl-run": RUN_KEY,
-};
-
-export type DemoSession = {
-  email: string;
-  name?: string;
-  signedInAt: string;
 };
 
 export type Prefs = {
@@ -86,7 +101,7 @@ export function bindAccountStorage(userId: string | null) {
   if (typeof window === "undefined") return;
   migrateStorage();
   if (!userId) {
-    localStorage.removeItem(ACTIVE_USER_KEY);
+    clearActiveAccountStorage();
     return;
   }
   localStorage.setItem(ACTIVE_USER_KEY, userId);
@@ -109,34 +124,6 @@ export function migrateStorage() {
   } catch {
     // Storage can be unavailable; reads then fall back to defaults.
   }
-}
-
-export function readSession(): DemoSession | null {
-  if (typeof window === "undefined") return null;
-  migrateStorage();
-  const key = scopedKey(SESSION_KEY);
-  if (!key) return null;
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as DemoSession) : null;
-  } catch {
-    return null;
-  }
-}
-
-/** TODO(real-auth): replace this local demo flag with a real session. This is not secure. */
-export function writeSession(session: DemoSession) {
-  migrateStorage();
-  const key = scopedKey(SESSION_KEY);
-  if (!key) return;
-  localStorage.setItem(key, JSON.stringify(session));
-}
-
-export function clearSession() {
-  migrateStorage();
-  const key = scopedKey(SESSION_KEY);
-  if (!key) return;
-  localStorage.removeItem(key);
 }
 
 export function readPrefs(): Prefs {

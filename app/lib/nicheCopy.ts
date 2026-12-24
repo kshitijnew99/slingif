@@ -168,6 +168,14 @@ function buildStoryBody(
   }
 }
 
+function isSafeHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export function buildNicheCopy(lead: LeadContentLike, nicheKey: NicheKey): NicheCopy {
   const recipe = getNicheRecipe(nicheKey);
   const cityShort = (lead.city ?? "").split(",")[0]?.trim() || lead.city || "Local";
@@ -182,7 +190,10 @@ export function buildNicheCopy(lead: LeadContentLike, nicheKey: NicheKey): Niche
       : undefined;
 
   const photos = Array.isArray(lead.photos)
-    ? lead.photos.map((p) => p.trim()).filter(Boolean)
+    ? lead.photos
+        .filter((p): p is string => typeof p === "string")
+        .map((p) => p.trim())
+        .filter(isSafeHttpsUrl)
     : [];
   const reviews = Array.isArray(lead.reviews)
     ? lead.reviews.filter((r) => r && typeof r.text === "string" && r.text.trim().length > 0)
@@ -199,9 +210,10 @@ export function buildNicheCopy(lead: LeadContentLike, nicheKey: NicheKey): Niche
   const priceLevel = typeof lead.priceLevel === "string" && lead.priceLevel.trim() ? lead.priceLevel.trim() : undefined;
 
   const waDigits = (lead.whatsapp ?? lead.phone ?? "").replace(/\D/g, "");
-  const phoneDigits = (lead.phone ?? "").replace(/\s+/g, "");
+  const phoneSanitized = (lead.phone ?? "").replace(/[^0-9+()-]/g, "");
+  const phoneDigitCount = phoneSanitized.replace(/\D/g, "").length;
   const whatsappHref = waDigits.length >= 7 ? `https://wa.me/${waDigits}` : null;
-  const telHref = phoneDigits.length >= 7 ? `tel:${phoneDigits}` : null;
+  const telHref = phoneDigitCount >= 7 ? `tel:${phoneSanitized}` : null;
   const mapsQuery = encodeURIComponent([lead.name, lead.address || lead.city].filter(Boolean).join(", "));
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
 

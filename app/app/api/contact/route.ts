@@ -3,6 +3,39 @@ import { brand } from "@/lib/brand";
 
 const CONTACT_DESTINATION = "kshitijraoranjannew99@gmail.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_RATE_LIMIT = 5;
+const CONTACT_RATE_WINDOW_MS = 60_000;
+
+// ponytail: isolate-local sliding window resets on cold start and isn't shared across PoPs;
+// upgrade to a Cloudflare Rate Limiting rule and/or Turnstile challenge for distributed spam protection.
+const contactHits = new Map<string, number[]>();
+
+function getClientIp(req: Request): string {
+  return (
+    req.headers.get("cf-connecting-ip")?.trim() ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown"
+  );
+}
+
+function checkRateLimit(key: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const cutoff = now - CONTACT_RATE_WINDOW_MS;
+  if (contactHits.size > 1000) {
+    for (const [k, ts] of contactHits) {
+      if (ts.length === 0 || ts[ts.length - 1] <= cutoff) contactHits.delete(k);
+    }
+  }
+  const recent = (contactHits.get(key) ?? []).filter((t) => t > cutoff);
+  if (recent.length >= CONTACT_RATE_LIMIT) {
+    contactHits.set(key, recent);
+    const retryAfterSec = Math.max(1, Math.ceil((recent[0] + CONTACT_RATE_WINDOW_MS - now) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+  recent.push(now);
+  contactHits.set(key, recent);
+  return { allowed: true, retryAfterSec: 0 };
+}
 
 type ContactPayload = {
   name?: unknown;
@@ -30,6 +63,14 @@ async function getContactMailer(): Promise<SendEmail | undefined> {
 }
 
 export async function POST(req: Request) {
+  const limit = checkRateLimit(getClientIp(req));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Too many messages sent. Please wait a minute and try again." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
+    );
+  }
+
   let body: ContactPayload;
   try {
     body = (await req.json()) as ContactPayload;
@@ -86,7 +127,8 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("[contact] failed to send email", err);
+    const detail = err instanceof Error ? `${err.name}: ${err.message}` : "Unknown error";
+    console.error("[contact] failed to send email", detail);
     return NextResponse.json(
       { error: `Could not send your message right now. Please email ${brand.contactEmail} directly.` },
       { status: 502 },

@@ -58,13 +58,22 @@ export function verifyDodoWebhookSignature<T = unknown>(
   return { eventId: webhookId, payload };
 }
 
+const CANONICAL_ORIGIN = "https://slingif.com";
+
 export function getRequestOrigin(req: Request): string {
-  const proto = req.headers.get("x-forwarded-proto") ?? "https";
-  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-  if (host) {
-    const cleanHost = host.split(",")[0].trim();
-    const cleanProto = cleanHost.startsWith("localhost") || cleanHost.startsWith("127.0.0.1") ? "http" : proto.split(",")[0].trim();
-    return `${cleanProto}://${cleanHost}`;
+  if (process.env.NODE_ENV !== "production") {
+    try {
+      const url = new URL(req.url);
+      const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+      if (isLocal && url.protocol === "http:") {
+        const hostHeader = req.headers.get("host")?.trim().toLowerCase();
+        if (!hostHeader || hostHeader === url.host.toLowerCase()) {
+          return url.origin;
+        }
+      }
+    } catch {
+      // Fall through to canonical origin.
+    }
   }
-  return "https://slingif.com";
+  return CANONICAL_ORIGIN;
 }
