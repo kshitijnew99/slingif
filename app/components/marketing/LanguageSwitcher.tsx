@@ -13,6 +13,8 @@ const NON_LOCALIZED_PREFIXES = [
   "/onboarding",
   "/app",
   "/verify-error",
+  "/pricing",
+  "/refund-policy",
   "/small-business-lead-generation",
   "/local-business-leads",
   "/tools/businesses-near-me-without-website",

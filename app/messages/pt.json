@@ -75,11 +75,11 @@
     },
     "privacy": {
       "title": "Privacidade",
-      "description": "Como o Slingif trata seus dados nesta versão."
+      "description": "Como o Slingif trata dados da conta, cadastros públicos de empresas e o faturamento processado pela Dodo Payments como Merchant of Record."
     },
     "terms": {
       "title": "Termos e condições",
-      "description": "Termos de uso da plataforma Slingif."
+      "description": "Termos de uso do Slingif: conta, dados públicos de empresas, regras de contato e assinaturas cobradas via Dodo Payments (Merchant of Record)."
     }
   },
   "chrome": {
@@ -425,7 +425,7 @@
     "avgPageSpeed": "PageSpeed médio",
     "estLostPerMo": "Est. perda / mês (ex.)",
     "rankPrefix": "Pos. ·",
-    "perMo": "/mês",
+    "perMo": "por mês",
     "allRanked": "Todos ranqueados",
     "lostPerMo": "Est. perdido / mês",
     "select": "Selecionar",

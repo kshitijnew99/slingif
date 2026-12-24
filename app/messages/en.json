@@ -98,11 +98,11 @@
     },
     "privacy": {
       "title": "Privacy",
-      "description": "How Slingif handles local data in this version."
+      "description": "How Slingif handles account data, public business listings, and subscription billing processed by Dodo Payments as Merchant of Record."
     },
     "terms": {
       "title": "Terms",
-      "description": "Terms for using the Slingif demo."
+      "description": "Terms for using Slingif, including account responsibilities, outreach rules, and subscriptions billed via Dodo Payments (Merchant of Record)."
     }
   },
   "chrome": {
@@ -448,7 +448,7 @@
     "avgPageSpeed": "Avg PageSpeed",
     "estLostPerMo": "Est. lost / month (sample)",
     "rankPrefix": "Rank ·",
-    "perMo": "/mo",
+    "perMo": "per mo",
     "allRanked": "All ranked",
     "lostPerMo": "Est. lost / mo",
     "select": "Select",

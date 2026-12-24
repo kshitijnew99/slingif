@@ -28,10 +28,10 @@ const NON_LOCALIZED_EXACT = new Set([
   "/500",
 ]);
 
-const NON_LOCALIZED_PREFIXES = ["/api/", "/trpc/", "/__clerk/", "/app/", "/onboarding/", "/sign-in/", "/sign-up/"];
+const NON_LOCALIZED_PREFIXES = ["/api/", "/trpc/", "/__clerk/", "/app/", "/onboarding/", "/sign-in/", "/sign-up/", "/login/", "/signup/"];
 
 const NOINDEX_EXACT = new Set(["/login", "/signup", "/sign-in", "/sign-up", "/onboarding", "/app", "/verify-error"]);
-const NOINDEX_PREFIXES = ["/app/", "/onboarding/", "/sign-in/", "/sign-up/"];
+const NOINDEX_PREFIXES = ["/app/", "/onboarding/", "/sign-in/", "/sign-up/", "/login/", "/signup/"];
 
 function shouldLocalize(pathname: string): boolean {
   if (NON_LOCALIZED_EXACT.has(pathname) || pathname === "/app" || pathname === "/sign-in" || pathname === "/sign-up") {

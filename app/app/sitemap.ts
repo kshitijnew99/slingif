@@ -30,10 +30,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PLAYBOOKS.map((p) => `/playbooks/${p.slug}`),
   ];
 
-  const lastModified = new Date("2026-12-20");
+  const baseLastModified = new Date("2026-12-20");
+  const lastModifiedByPath: Record<string, Date> = {
+    "/terms": new Date("2026-12-23"),
+    "/privacy": new Date("2026-12-23"),
+    "/pricing": new Date("2026-12-23"),
+    "/refund-policy": new Date("2026-12-23"),
+  };
 
   const localizedEntries = localizedPaths.flatMap((path) => {
     const languages = hreflangLanguages(path);
+    const lastModified = lastModifiedByPath[path] ?? baseLastModified;
     return LOCALES.map((locale) => {
       const locPath = localizedPath(path, locale);
       return {
@@ -46,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const englishOnlyEntries = ENGLISH_ONLY_PATHS.map((path) => ({
     url: `${brand.url}${path}`,
-    lastModified,
+    lastModified: lastModifiedByPath[path] ?? baseLastModified,
     alternates: { languages: hreflangLanguages(path, true) },
   }));
 

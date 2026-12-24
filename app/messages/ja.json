@@ -74,11 +74,11 @@
     },
     "privacy": {
       "title": "プライバシーポリシー",
-      "description": "本バージョンにおけるデータ取り扱いについて。"
+      "description": "Slingifにおけるアカウント情報、公開ビジネスデータ、およびDodo Payments（Merchant of Record）が処理するサブスクリプション決済の取り扱いについて。"
     },
     "terms": {
       "title": "利用規約",
-      "description": "Slingifデモおよびツールの利用規約。"
+      "description": "Slingifの利用規約。アカウント管理、公開ビジネス情報の利用、連絡ルール、およびDodo Payments（Merchant of Record）による決済条件を定めています。"
     }
   },
   "chrome": {
@@ -424,7 +424,7 @@
     "avgPageSpeed": "平均 PageSpeed",
     "estLostPerMo": "推定損失 / 月（例）",
     "rankPrefix": "順位 ·",
-    "perMo": "/月",
+    "perMo": "月あたり",
     "allRanked": "ランキング一覧",
     "lostPerMo": "推定損失 / 月",
     "select": "選択",

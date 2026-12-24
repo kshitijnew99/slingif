@@ -308,7 +308,7 @@ export function DashboardPreview() {
                       </div>
                       <div className="mt-2 text-sm font-semibold text-[var(--ink)]">{lead.name}</div>
                       <div className="mt-0.5 text-xs text-[#7b8796]">{lead.address}</div>
-                      <div className="mt-2 text-xs text-[#5c6b7e]">₹{lead.audit.estLostRevenuePerMonth.toLocaleString("en-IN")}{t("perMo")} · {lead.reviewsCount} {t("reviewsLabel")}</div>
+                      <div className="mt-2 text-xs text-[#5c6b7e]">₹{lead.audit.estLostRevenuePerMonth.toLocaleString("en-IN")} {t("perMo")} · {lead.reviewsCount} {t("reviewsLabel")}</div>
                     </div>
                   ))}
                 </div>

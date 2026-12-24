@@ -74,11 +74,11 @@
     },
     "privacy": {
       "title": "Datenschutz",
-      "description": "Wie Slingif Daten in dieser Version verarbeitet."
+      "description": "Wie Slingif Kontodaten, öffentliche Firmeneinträge und über Dodo Payments als Merchant of Record abgewickelte Abonnements verarbeitet."
     },
     "terms": {
       "title": "Nutzungsbedingungen",
-      "description": "Nutzungsbedingungen für Slingif."
+      "description": "Nutzungsbedingungen für Slingif: Konto, öffentliche Geschäftsdaten, Outreach-Regeln und Abos über Dodo Payments (Merchant of Record)."
     }
   },
   "chrome": {
@@ -424,7 +424,7 @@
     "avgPageSpeed": "Ø PageSpeed",
     "estLostPerMo": "Gesch. Verlust / Mon. (Bsp.)",
     "rankPrefix": "Rang ·",
-    "perMo": "/Mon.",
+    "perMo": "pro Monat",
     "allRanked": "Alle sortiert",
     "lostPerMo": "Gesch. Verlust / Mon.",
     "select": "Wählen",

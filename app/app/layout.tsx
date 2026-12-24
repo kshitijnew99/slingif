@@ -120,7 +120,6 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     images: [brand.heroImage],
   },
-  robots: { index: true, follow: true },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
