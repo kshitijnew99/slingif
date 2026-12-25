@@ -34,10 +34,38 @@ export async function POST(req: Request) {
   try {
     verified = verifyDodoWebhookSignature<DodoEventEnvelope>(rawBody, req.headers);
   } catch {
+    console.warn(
+      JSON.stringify({
+        event: "dodo_webhook",
+        stage: "signature_rejected",
+        signatureVerified: false,
+        reason: "invalid_signature",
+      }),
+    );
     return NextResponse.json({ error: "Invalid webhook signature" }, { status: 401 });
   }
 
+  const eventType = String(verified.payload.type ?? "unknown");
+  console.info(
+    JSON.stringify({
+      event: "dodo_webhook",
+      stage: "received",
+      eventId: verified.eventId,
+      eventType,
+      signatureVerified: true,
+    }),
+  );
+
   if (!databaseConfigured()) {
+    console.error(
+      JSON.stringify({
+        event: "dodo_webhook",
+        outcome: "error",
+        eventId: verified.eventId,
+        eventType,
+        reason: "database_not_configured",
+      }),
+    );
     return NextResponse.json({ error: "Database is not configured" }, { status: 503 });
   }
 
@@ -55,5 +83,6 @@ export async function POST(req: Request) {
     duplicate: result.duplicate,
     handled: result.handled,
     eventType: result.eventType,
+    ...(result.reason ? { reason: result.reason } : {}),
   });
 }

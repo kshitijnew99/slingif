@@ -334,19 +334,280 @@ await processDodoWebhookEvent("evt_pay_after_expired", {
 }, store);
 assert.equal(records.get("user_1").status, "expired", "payment.succeeded must not revive expired");
 
-// 4e. Mismatched subscription_id via metadata.userId must NOT overwrite existing subscription
-const mismatchRes = await processDodoWebhookEvent("evt_mismatch_sub", {
+// 4e. Mismatched subscription_id via metadata.userId must NOT overwrite a live/active subscription
+await processDodoWebhookEvent("evt_live_seed", {
   type: "subscription.active",
-  timestamp: new Date(baseTime + 15_000).toISOString(),
+  timestamp: new Date(baseTime + 14_500).toISOString(),
   data: {
-    subscription_id: "sub_different",
-    product_id: "prod_studio_yr",
+    subscription_id: "sub_live",
+    customer_id: "cus_live",
+    product_id: "prod_pro_mo",
     next_billing_date: futurePeriod,
-    metadata: { userId: "user_1" },
+    metadata: { userId: "user_live" },
   },
 }, store);
-assert.equal(mismatchRes.handled, false);
-assert.equal(records.get("user_1").dodoSubscriptionId, "sub_pro_1", "Mismatched sub must not overwrite existing record");
+for (const [eid, etype] of [
+  ["evt_mismatch_pay_fail", "payment.failed"],
+  ["evt_mismatch_sub_fail", "subscription.failed"],
+  ["evt_mismatch_sub_active", "subscription.active"],
+]) {
+  const mismatchRes = await processDodoWebhookEvent(eid, {
+    type: etype,
+    timestamp: new Date(baseTime + 15_000).toISOString(),
+    data: {
+      subscription_id: "sub_other",
+      product_id: "prod_studio_yr",
+      next_billing_date: futurePeriod,
+      metadata: { userId: "user_live" },
+    },
+  }, store);
+  assert.equal(mismatchRes.handled, false, etype + " on mismatched sub must be blocked");
+  assert.equal(mismatchRes.reason, "subscription_mismatch");
+  assert.equal(records.get("user_live").dodoSubscriptionId, "sub_live", "Mismatched " + etype + " must not overwrite live sub");
+  assert.equal(records.get("user_live").status, "active", "Mismatched " + etype + " must preserve live status");
+  assert.equal(records.get("user_live").plan, "pro", "Mismatched " + etype + " must preserve live plan");
+}
+
+// 4e-reg. Replaceable rows (failed / expired / refunded / cancelled) MUST upgrade cleanly on a new subscription_id
+// 4e-reg-1: failed sub_old_failed -> subscription.active sub_new_studio (Studio Monthly)
+records.set("user_failed_upgrade", {
+  clerkUserId: "user_failed_upgrade",
+  workspaceId: "user_failed_upgrade",
+  dodoCustomerId: "cus_failed_up",
+  dodoSubscriptionId: "sub_old_failed",
+  plan: "free",
+  billingInterval: "month",
+  status: "failed",
+  currentPeriodEnd: new Date(baseTime - 2 * 86400_000).toISOString(),
+  pastDueEndsAt: null,
+  cancelAtPeriodEnd: false,
+  lastEventId: "evt_old_fail",
+  lastEventAt: new Date(baseTime - 2 * 86400_000).toISOString(),
+  lastInvoiceUrl: "https://test.dodopayments.com/old-inv",
+});
+const upgradeFromFailed = await processDodoWebhookEvent("evt_failed_to_studio", {
+  type: "subscription.active",
+  timestamp: new Date(baseTime + 15_100).toISOString(),
+  data: {
+    subscription_id: "sub_new_studio",
+    customer_id: "cus_failed_up",
+    product_id: "prod_studio_mo",
+    next_billing_date: futurePeriod,
+    metadata: { userId: "user_failed_upgrade", plan: "studio", interval: "month" },
+  },
+}, store);
+assert.equal(upgradeFromFailed.handled, true);
+assert.equal(records.get("user_failed_upgrade").dodoSubscriptionId, "sub_new_studio");
+assert.equal(records.get("user_failed_upgrade").plan, "studio");
+assert.equal(records.get("user_failed_upgrade").billingInterval, "month");
+assert.equal(records.get("user_failed_upgrade").status, "active");
+assert.equal(records.get("user_failed_upgrade").lastInvoiceUrl, null, "Old receipt URL must not leak onto new subscription");
+assert.equal(computeEntitlements(records.get("user_failed_upgrade")).isStudio, true);
+
+// 4e-reg-2: failed sub_old_failed -> payment.succeeded (before & after subscription.active) keeps studio / active
+records.set("user_pay_first", {
+  clerkUserId: "user_pay_first",
+  workspaceId: "user_pay_first",
+  dodoCustomerId: "cus_pf",
+  dodoSubscriptionId: "sub_old_failed",
+  plan: "free",
+  billingInterval: "month",
+  status: "failed",
+  currentPeriodEnd: new Date(baseTime - 86400_000).toISOString(),
+  pastDueEndsAt: null,
+  cancelAtPeriodEnd: false,
+  lastEventId: "evt_pf_old",
+  lastEventAt: new Date(baseTime - 86400_000).toISOString(),
+  lastInvoiceUrl: null,
+});
+// payment.succeeded without product_id for a new sub must unclaim and wait for subscription.active
+const pfNoProd = await processDodoWebhookEvent("evt_pf_no_prod", {
+  type: "payment.succeeded",
+  timestamp: new Date(baseTime + 15_200).toISOString(),
+  data: {
+    subscription_id: "sub_new_studio_pf",
+    customer_id: "cus_pf",
+    invoice_url: "https://test.dodopayments.com/inv_pf",
+    metadata: { userId: "user_pay_first" },
+  },
+}, store);
+assert.equal(pfNoProd.handled, false);
+assert.equal(seenEvents.has("evt_pf_no_prod"), false, "payment.succeeded without product on new sub must unclaim");
+// payment.succeeded WITH product_id before subscription.active activates studio / active
+const pfWithProd = await processDodoWebhookEvent("evt_pf_with_prod", {
+  type: "payment.succeeded",
+  timestamp: new Date(baseTime + 15_250).toISOString(),
+  data: {
+    subscription_id: "sub_new_studio_pf",
+    customer_id: "cus_pf",
+    product_id: "prod_studio_mo",
+    next_billing_date: futurePeriod,
+    invoice_url: "https://test.dodopayments.com/inv_pf",
+    metadata: { userId: "user_pay_first" },
+  },
+}, store);
+assert.equal(pfWithProd.handled, true);
+assert.equal(records.get("user_pay_first").plan, "studio");
+assert.equal(records.get("user_pay_first").status, "active");
+// followed by subscription.active
+await processDodoWebhookEvent("evt_pf_active_after", {
+  type: "subscription.active",
+  timestamp: new Date(baseTime + 15_300).toISOString(),
+  data: {
+    subscription_id: "sub_new_studio_pf",
+    customer_id: "cus_pf",
+    product_id: "prod_studio_mo",
+    next_billing_date: futurePeriod,
+    metadata: { userId: "user_pay_first" },
+  },
+}, store);
+assert.equal(records.get("user_pay_first").plan, "studio");
+assert.equal(records.get("user_pay_first").status, "active");
+assert.equal(records.get("user_pay_first").lastInvoiceUrl, "https://test.dodopayments.com/inv_pf");
+// preceded by subscription.active -> retry evt_pf_no_prod now attaches invoice & preserves studio/active
+const pfRetry = await processDodoWebhookEvent("evt_pf_no_prod", {
+  type: "payment.succeeded",
+  timestamp: new Date(baseTime + 15_350).toISOString(),
+  data: {
+    subscription_id: "sub_new_studio_pf",
+    customer_id: "cus_pf",
+    invoice_url: "https://test.dodopayments.com/inv_pf_2",
+    metadata: { userId: "user_pay_first" },
+  },
+}, store);
+assert.equal(pfRetry.handled, true);
+assert.equal(records.get("user_pay_first").plan, "studio");
+assert.equal(records.get("user_pay_first").status, "active");
+assert.equal(records.get("user_pay_first").lastInvoiceUrl, "https://test.dodopayments.com/inv_pf_2");
+
+// 4e-reg-3: expired / refunded / cancelled sub_old -> subscription.active sub_new_studio upgrades cleanly
+for (const oldStatus of ["expired", "refunded", "cancelled"]) {
+  const uid = "user_replace_" + oldStatus;
+  records.set(uid, {
+    clerkUserId: uid,
+    workspaceId: uid,
+    dodoCustomerId: "cus_" + oldStatus,
+    dodoSubscriptionId: "sub_old_" + oldStatus,
+    plan: "pro",
+    billingInterval: "month",
+    status: oldStatus,
+    currentPeriodEnd: futurePeriod,
+    pastDueEndsAt: null,
+    cancelAtPeriodEnd: oldStatus === "cancelled",
+    lastEventId: "evt_old_" + oldStatus,
+    lastEventAt: new Date(baseTime).toISOString(),
+    lastInvoiceUrl: "https://test.dodopayments.com/old_" + oldStatus,
+  });
+  // Unrelated failure must NOT overwrite cancelled / expired / refunded
+  const failRes = await processDodoWebhookEvent("evt_fail_other_" + oldStatus, {
+    type: "payment.failed",
+    timestamp: new Date(baseTime + 15_400).toISOString(),
+    data: { subscription_id: "sub_stray_fail_" + oldStatus, metadata: { userId: uid } },
+  }, store);
+  assert.equal(failRes.handled, false, "Stray failure must not overwrite " + oldStatus);
+  assert.equal(failRes.reason, "subscription_mismatch");
+  assert.equal(records.get(uid).status, oldStatus);
+
+  const actRes = await processDodoWebhookEvent("evt_act_new_" + oldStatus, {
+    type: "subscription.active",
+    timestamp: new Date(baseTime + 15_500).toISOString(),
+    data: {
+      subscription_id: "sub_new_studio_" + oldStatus,
+      customer_id: "cus_" + oldStatus,
+      product_id: "prod_studio_mo",
+      next_billing_date: futurePeriod,
+      metadata: { userId: uid },
+    },
+  }, store);
+  assert.equal(actRes.handled, true, oldStatus + " must allow new subscription.active");
+  assert.equal(records.get(uid).dodoSubscriptionId, "sub_new_studio_" + oldStatus);
+  assert.equal(records.get(uid).plan, "studio");
+  assert.equal(records.get(uid).billingInterval, "month");
+  assert.equal(records.get(uid).status, "active");
+  assert.equal(records.get(uid).cancelAtPeriodEnd, false);
+  assert.equal(computeEntitlements(records.get(uid)).isStudio, true);
+}
+
+// 4e-reg-4: Exact Dec 25 replay (Dec 23 failed sub_old_pro -> 17:59 failed sub_attempt_1 -> 18:03 Studio Monthly sub_attempt_2)
+records.set("user_dec25", {
+  clerkUserId: "user_dec25",
+  workspaceId: "user_dec25",
+  dodoCustomerId: "cus_dec25",
+  dodoSubscriptionId: "sub_old_pro",
+  plan: "free",
+  billingInterval: "month",
+  status: "failed",
+  currentPeriodEnd: "2026-12-23T21:49:39.003Z",
+  pastDueEndsAt: null,
+  cancelAtPeriodEnd: false,
+  lastEventId: "msg_dec23_fail",
+  lastEventAt: "2026-12-23T21:49:40.306Z",
+  lastInvoiceUrl: "https://test.dodopayments.com/dec23_inv",
+});
+const dec25Seq = [
+  ["msg_dec25_1", "subscription.updated", "2026-12-25T17:59:45.489Z", { subscription_id: "sub_attempt_1", customer_id: "cus_dec25", product_id: "prod_studio_mo", status: "failed" }],
+  ["msg_dec25_2", "payment.failed", "2026-12-25T17:59:45.600Z", { subscription_id: "sub_attempt_1", customer_id: "cus_dec25", product_id: "prod_studio_mo" }],
+  ["msg_dec25_3", "subscription.failed", "2026-12-25T17:59:45.764Z", { subscription_id: "sub_attempt_1", customer_id: "cus_dec25", product_id: "prod_studio_mo" }],
+  ["msg_dec25_4", "subscription.active", "2026-12-25T18:03:53.965Z", { subscription_id: "sub_attempt_2", customer_id: "cus_dec25", product_id: "prod_studio_mo", next_billing_date: "2027-01-25T18:03:27.000Z" }],
+  ["msg_dec25_5", "subscription.renewed", "2026-12-25T18:03:54.100Z", { subscription_id: "sub_attempt_2", customer_id: "cus_dec25", product_id: "prod_studio_mo", next_billing_date: "2027-01-25T18:03:27.000Z" }],
+  ["msg_dec25_6", "subscription.updated", "2026-12-25T18:03:54.300Z", { subscription_id: "sub_attempt_2", customer_id: "cus_dec25", product_id: "prod_studio_mo", status: "active", next_billing_date: "2027-01-25T18:03:27.000Z" }],
+  ["msg_dec25_7", "payment.succeeded", "2026-12-25T18:03:54.764Z", { subscription_id: "sub_attempt_2", customer_id: "cus_dec25", invoice_url: "https://test.dodopayments.com/dec25_inv" }],
+];
+for (const [eid, etype, ts, d] of dec25Seq) {
+  const res = await processDodoWebhookEvent(eid, {
+    type: etype,
+    timestamp: ts,
+    data: { ...d, metadata: { userId: "user_dec25", workspaceId: "user_dec25", plan: "studio", interval: "month" } },
+  }, store);
+  assert.equal(res.handled, true, eid + " (" + etype + ") must be handled");
+}
+const dec25Final = records.get("user_dec25");
+assert.equal(dec25Final.plan, "studio");
+assert.equal(dec25Final.billingInterval, "month");
+assert.equal(dec25Final.status, "active");
+assert.equal(dec25Final.dodoSubscriptionId, "sub_attempt_2");
+assert.equal(dec25Final.lastInvoiceUrl, "https://test.dodopayments.com/dec25_inv");
+assert.equal(computeEntitlements(dec25Final, Date.parse("2026-12-25T18:05:00.000Z")).isStudio, true);
+
+// 4e-reg-5: Out-of-order subscription.updated (active, no next_billing_date, newer ts) before older subscription.active
+records.set("user_case_c2", {
+  clerkUserId: "user_case_c2",
+  workspaceId: "user_case_c2",
+  dodoCustomerId: "cus_c2",
+  dodoSubscriptionId: "sub_c2_old",
+  plan: "free",
+  billingInterval: "month",
+  status: "failed",
+  currentPeriodEnd: "2026-12-23T21:49:39.003Z",
+  pastDueEndsAt: null,
+  cancelAtPeriodEnd: false,
+  lastEventId: "msg_c2_old",
+  lastEventAt: "2026-12-23T21:49:40.306Z",
+  lastInvoiceUrl: null,
+});
+const c2Upd = await processDodoWebhookEvent("msg_c2_upd", {
+  type: "subscription.updated",
+  timestamp: "2026-12-25T18:03:54.300Z",
+  data: { subscription_id: "sub_c2_new", customer_id: "cus_c2", product_id: "prod_studio_mo", status: "active", metadata: { userId: "user_case_c2" } },
+}, store);
+assert.equal(c2Upd.handled, false);
+assert.equal(c2Upd.reason, "missing_period_for_new_subscription");
+assert.equal(seenEvents.has("msg_c2_upd"), false, "subscription.updated without next_billing_date on new sub must unclaim");
+const c2Pay = await processDodoWebhookEvent("msg_c2_pay", {
+  type: "payment.succeeded",
+  timestamp: "2026-12-25T18:03:54.764Z",
+  data: { subscription_id: "sub_c2_new", customer_id: "cus_c2", product_id: "prod_studio_mo", metadata: { userId: "user_case_c2" } },
+}, store);
+assert.equal(c2Pay.handled, false);
+assert.equal(c2Pay.reason, "missing_period_for_new_subscription");
+assert.equal(seenEvents.has("msg_c2_pay"), false, "payment.succeeded without next_billing_date on new sub must unclaim");
+const c2Act = await processDodoWebhookEvent("msg_c2_act", {
+  type: "subscription.active",
+  timestamp: "2026-12-25T18:03:53.965Z",
+  data: { subscription_id: "sub_c2_new", customer_id: "cus_c2", product_id: "prod_studio_mo", next_billing_date: "2027-01-25T18:03:27.000Z", metadata: { userId: "user_case_c2" } },
+}, store);
+assert.equal(c2Act.handled, true);
+assert.equal(computeEntitlements(records.get("user_case_c2"), Date.parse("2026-12-25T18:05:00.000Z")).isStudio, true);
 
 // 4f. subscription.updated rejects invalid status values
 await processDodoWebhookEvent("evt_invalid_status", {

@@ -72,11 +72,11 @@ const JSON_API_PATHS = new Set([
 const ENFORCED_CSP = "frame-ancestors 'none'; base-uri 'self'; object-src 'none';";
 const REPORT_ONLY_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://challenges.cloudflare.com https://cdn.tailwindcss.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://challenges.cloudflare.com https://static.cloudflareinsights.com https://cdn.tailwindcss.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
   "img-src 'self' https: data: blob:",
   "font-src 'self' data: https://fonts.gstatic.com",
-  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://clerk-telemetry.com https://*.basemaps.cartocdn.com https://www.google.com",
+  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://clerk-telemetry.com https://*.basemaps.cartocdn.com https://www.google.com https://cloudflareinsights.com",
   "frame-src 'self' https://accounts.google.com https://*.clerk.accounts.dev https://clerk.slingif.com https://*.clerk.com https://challenges.cloudflare.com https://maps.google.com https://www.google.com",
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",

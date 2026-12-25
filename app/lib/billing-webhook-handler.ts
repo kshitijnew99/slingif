@@ -40,14 +40,83 @@ export type DodoEventEnvelope = {
   data?: Record<string, unknown>;
 };
 
+const REPLACEABLE_STATUSES = new Set<BillingStatus>([
+  "free",
+  "pending",
+  "failed",
+  "expired",
+  "refunded",
+]);
+
+const ACTIVATING_EVENTS = new Set([
+  "subscription.active",
+  "subscription.renewed",
+  "payment.succeeded",
+]);
+
+const REPLACEABLE_CHECKOUT_EVENTS = new Set([
+  ...ACTIVATING_EVENTS,
+  "subscription.updated",
+  "subscription.plan_changed",
+]);
+
+const FAILURE_EVENTS = new Set(["subscription.failed", "payment.failed"]);
+
+function canReplaceSubscription(existing: BillingRecord, eventType: string): boolean {
+  if (existing.status === "cancelled") {
+    return ACTIVATING_EVENTS.has(eventType);
+  }
+  if (!REPLACEABLE_STATUSES.has(existing.status)) {
+    return false;
+  }
+  if (REPLACEABLE_CHECKOUT_EVENTS.has(eventType)) {
+    return true;
+  }
+  return (
+    FAILURE_EVENTS.has(eventType) &&
+    (existing.status === "free" || existing.status === "pending" || existing.status === "failed")
+  );
+}
+
+export type WebhookOutcome =
+  | "updated"
+  | "duplicate"
+  | "ignored"
+  | "subscription_mismatch"
+  | "unresolved_user"
+  | "stale"
+  | "error";
+
 export type WebhookProcessResult = {
   duplicate: boolean;
   handled: boolean;
   eventType: string;
+  outcome?: WebhookOutcome;
+  reason?: string;
   updatedUserId?: string;
   status?: BillingStatus;
   plan?: PlanId;
 };
+
+type WebhookLogFields = {
+  outcome: WebhookOutcome;
+  eventId: string;
+  eventType: string;
+  userId?: string | null;
+  subId?: string | null;
+  fromPlan?: PlanId | null;
+  fromStatus?: BillingStatus | null;
+  toPlan?: PlanId | null;
+  toStatus?: BillingStatus | null;
+  reason?: string;
+};
+
+function logWebhook(level: "info" | "warn" | "error", fields: WebhookLogFields): void {
+  const payload = JSON.stringify({ event: "dodo_webhook", ...fields });
+  if (level === "error") console.error(payload);
+  else if (level === "warn") console.warn(payload);
+  else console.info(payload);
+}
 
 function readString(obj: Record<string, unknown> | undefined, key: string): string | null {
   if (!obj) return null;
@@ -90,15 +159,35 @@ function extractPlanAndInterval(
 
 async function resolveExistingRecord(
   data: Record<string, unknown>,
+  eventType: string,
   store: BillingStoreAdapter,
-): Promise<{ userId: string | null; existing: BillingRecord | null; subscriptionMismatch?: boolean }> {
+): Promise<{
+  userId: string | null;
+  existing: BillingRecord | null;
+  subscriptionMismatch?: boolean;
+  mismatchUserId?: string | null;
+  mismatchSubId?: string | null;
+  mismatchExisting?: BillingRecord | null;
+}> {
   const meta = readMeta(data);
   const subId = readString(data, "subscription_id");
   const metaUserId = readString(meta, "userId") ?? readString(meta, "user_id");
   if (metaUserId) {
     const existing = await store.getByUserId(metaUserId);
-    if (existing?.dodoSubscriptionId && subId && existing.dodoSubscriptionId !== subId) {
-      return { userId: null, existing: null, subscriptionMismatch: true };
+    if (
+      existing?.dodoSubscriptionId &&
+      subId &&
+      existing.dodoSubscriptionId !== subId &&
+      !canReplaceSubscription(existing, eventType)
+    ) {
+      return {
+        userId: null,
+        existing: null,
+        subscriptionMismatch: true,
+        mismatchUserId: metaUserId,
+        mismatchSubId: subId,
+        mismatchExisting: existing,
+      };
     }
     return { userId: metaUserId, existing };
   }
@@ -110,8 +199,20 @@ async function resolveExistingRecord(
   if (customerId) {
     const byCus = await store.getByCustomerId(customerId);
     if (byCus) {
-      if (byCus.dodoSubscriptionId && subId && byCus.dodoSubscriptionId !== subId) {
-        return { userId: null, existing: null, subscriptionMismatch: true };
+      if (
+        byCus.dodoSubscriptionId &&
+        subId &&
+        byCus.dodoSubscriptionId !== subId &&
+        !canReplaceSubscription(byCus, eventType)
+      ) {
+        return {
+          userId: null,
+          existing: null,
+          subscriptionMismatch: true,
+          mismatchUserId: byCus.clerkUserId,
+          mismatchSubId: subId,
+          mismatchExisting: byCus,
+        };
       }
       return { userId: byCus.clerkUserId, existing: byCus };
     }
@@ -131,21 +232,61 @@ export async function processDodoWebhookEvent(
   const eventType = String(event.type ?? "unknown");
   const claimed = await store.claimEvent(eventId, eventType);
   if (!claimed) {
-    return { duplicate: true, handled: false, eventType };
+    logWebhook("info", {
+      outcome: "duplicate",
+      eventId,
+      eventType,
+      reason: "duplicate",
+    });
+    return { duplicate: true, handled: false, eventType, outcome: "duplicate", reason: "duplicate" };
   }
 
   try {
     const data = event.data ?? {};
     const parsedEventAt = typeof event.timestamp === "string" ? Date.parse(event.timestamp) : NaN;
     const eventAt = Number.isFinite(parsedEventAt) ? new Date(parsedEventAt).toISOString() : new Date().toISOString();
-    const { userId, existing, subscriptionMismatch } = await resolveExistingRecord(data, store);
+    const { userId, existing, subscriptionMismatch, mismatchUserId, mismatchSubId, mismatchExisting } =
+      await resolveExistingRecord(data, eventType, store);
     if (!userId) {
-      if (!subscriptionMismatch && (eventType.startsWith("subscription.") || eventType.startsWith("payment."))) {
+      if (subscriptionMismatch) {
+        logWebhook("warn", {
+          outcome: "subscription_mismatch",
+          eventId,
+          eventType,
+          userId: mismatchUserId ?? null,
+          subId: mismatchSubId ?? null,
+          fromPlan: mismatchExisting?.plan ?? null,
+          fromStatus: mismatchExisting?.status ?? null,
+          reason: "subscription_mismatch",
+        });
+        return {
+          duplicate: false,
+          handled: false,
+          eventType,
+          outcome: "subscription_mismatch",
+          reason: "subscription_mismatch",
+        };
+      }
+      if (eventType.startsWith("subscription.") || eventType.startsWith("payment.")) {
         await store.unclaimEvent(eventId).catch(() => {});
       }
-      return { duplicate: false, handled: false, eventType };
+      logWebhook("warn", {
+        outcome: "unresolved_user",
+        eventId,
+        eventType,
+        subId: readString(data, "subscription_id"),
+        reason: "unresolved_user",
+      });
+      return {
+        duplicate: false,
+        handled: false,
+        eventType,
+        outcome: "unresolved_user",
+        reason: "unresolved_user",
+      };
     }
 
+    const incomingSubId = readString(data, "subscription_id");
     const eventAtMs = Date.parse(eventAt);
     const existingEventAtMs = existing?.lastEventAt ? Date.parse(existing.lastEventAt) : null;
     if (
@@ -153,21 +294,39 @@ export async function processDodoWebhookEvent(
       Number.isFinite(existingEventAtMs) &&
       (!Number.isFinite(eventAtMs) || eventAtMs < existingEventAtMs)
     ) {
-      return { duplicate: false, handled: false, eventType };
+      logWebhook("info", {
+        outcome: "stale",
+        eventId,
+        eventType,
+        userId,
+        subId: incomingSubId ?? existing?.dodoSubscriptionId ?? null,
+        fromPlan: existing?.plan ?? null,
+        fromStatus: existing?.status ?? null,
+        reason: "stale_event",
+      });
+      return { duplicate: false, handled: false, eventType, outcome: "stale", reason: "stale_event" };
     }
 
+    const replacingSubscription = Boolean(
+      existing?.dodoSubscriptionId && incomingSubId && existing.dodoSubscriptionId !== incomingSubId,
+    );
     const meta = readMeta(data);
     const workspaceId = readString(meta, "workspaceId") ?? existing?.workspaceId ?? userId;
     const customerId = extractCustomerId(data) ?? existing?.dodoCustomerId ?? null;
-    const subId = readString(data, "subscription_id") ?? existing?.dodoSubscriptionId ?? null;
-    const nextBillingDate = readString(data, "next_billing_date") ?? existing?.currentPeriodEnd ?? null;
+    const subId = incomingSubId ?? existing?.dodoSubscriptionId ?? null;
+    const nextBillingDate =
+      readString(data, "next_billing_date") ?? (replacingSubscription ? null : existing?.currentPeriodEnd ?? null);
     const pastDueEndsAt = readString(data, "past_due_ends_at");
-    const invoiceUrl = safeHttpsUrl(readString(data, "invoice_url")) ?? safeHttpsUrl(existing?.lastInvoiceUrl);
+    const invoiceUrl =
+      safeHttpsUrl(readString(data, "invoice_url")) ??
+      (replacingSubscription ? null : safeHttpsUrl(existing?.lastInvoiceUrl));
     const cancelAtPeriodEnd =
       typeof data.cancel_at_next_billing_date === "boolean"
         ? data.cancel_at_next_billing_date
-        : existing?.cancelAtPeriodEnd ?? false;
-    const { plan, interval } = extractPlanAndInterval(data, existing);
+        : replacingSubscription
+          ? false
+          : existing?.cancelAtPeriodEnd ?? false;
+    const { plan, interval } = extractPlanAndInterval(data, replacingSubscription ? null : existing);
 
     const base: BillingRecord = {
       clerkUserId: userId,
@@ -176,9 +335,9 @@ export async function processDodoWebhookEvent(
       dodoSubscriptionId: subId,
       plan,
       billingInterval: interval,
-      status: existing?.status ?? "free",
+      status: replacingSubscription ? "free" : existing?.status ?? "free",
       currentPeriodEnd: nextBillingDate,
-      pastDueEndsAt: existing?.pastDueEndsAt ?? null,
+      pastDueEndsAt: replacingSubscription ? null : existing?.pastDueEndsAt ?? null,
       cancelAtPeriodEnd,
       lastEventId: eventId,
       lastEventAt: eventAt,
@@ -197,21 +356,54 @@ export async function processDodoWebhookEvent(
           ...base,
           status: "active",
           pastDueEndsAt: null,
+          cancelAtPeriodEnd:
+            replacingSubscription || eventType === "subscription.active" || eventType === "subscription.renewed"
+              ? typeof data.cancel_at_next_billing_date === "boolean"
+                ? data.cancel_at_next_billing_date
+                : false
+              : base.cancelAtPeriodEnd,
         };
         break;
 
       case "subscription.updated": {
         const sameSub = !subId || !existing?.dodoSubscriptionId || existing.dodoSubscriptionId === subId;
-        if (!sameSub) {
-          return { duplicate: false, handled: false, eventType };
+        if (!sameSub && !(existing && canReplaceSubscription(existing, eventType))) {
+          logWebhook("warn", {
+            outcome: "subscription_mismatch",
+            eventId,
+            eventType,
+            userId,
+            subId,
+            fromPlan: existing?.plan ?? null,
+            fromStatus: existing?.status ?? null,
+            reason: "subscription_mismatch",
+          });
+          return {
+            duplicate: false,
+            handled: false,
+            eventType,
+            outcome: "subscription_mismatch",
+            reason: "subscription_mismatch",
+          };
         }
         const rawStatus = readString(data, "status");
         const incomingStatus: BillingStatus | null =
           rawStatus && VALID_BILLING_STATUSES.has(rawStatus as BillingStatus) ? (rawStatus as BillingStatus) : null;
         if (rawStatus && !incomingStatus) {
-          return { duplicate: false, handled: false, eventType };
+          logWebhook("warn", {
+            outcome: "ignored",
+            eventId,
+            eventType,
+            userId,
+            subId,
+            fromPlan: existing?.plan ?? null,
+            fromStatus: existing?.status ?? null,
+            reason: "invalid_status",
+          });
+          return { duplicate: false, handled: false, eventType, outcome: "ignored", reason: "invalid_status" };
         }
         const hadPaidAccess =
+          !replacingSubscription &&
           existing !== null &&
           (existing.status === "active" ||
             existing.status === "trialing" ||
@@ -227,6 +419,27 @@ export async function processDodoWebhookEvent(
           };
           break;
         }
+        if (replacingSubscription && incomingStatus === "active" && !nextBillingDate) {
+          // Wait for subscription.active to establish currentPeriodEnd before advancing lastEventAt.
+          await store.unclaimEvent(eventId).catch(() => {});
+          logWebhook("warn", {
+            outcome: "ignored",
+            eventId,
+            eventType,
+            userId,
+            subId,
+            fromPlan: existing?.plan ?? null,
+            fromStatus: existing?.status ?? null,
+            reason: "missing_period_for_new_subscription",
+          });
+          return {
+            duplicate: false,
+            handled: false,
+            eventType,
+            outcome: "ignored",
+            reason: "missing_period_for_new_subscription",
+          };
+        }
         next = {
           ...base,
           status: incomingStatus ?? base.status,
@@ -236,6 +449,42 @@ export async function processDodoWebhookEvent(
       }
 
       case "payment.succeeded": {
+        if (replacingSubscription) {
+          const fromProduct = resolvePlanFromProductId(readString(data, "product_id"));
+          if (!fromProduct || !nextBillingDate) {
+            // Wait for subscription.active to establish trusted plan & period for the new subscription.
+            const reason = !fromProduct
+              ? "missing_product_for_new_subscription"
+              : "missing_period_for_new_subscription";
+            await store.unclaimEvent(eventId).catch(() => {});
+            logWebhook("warn", {
+              outcome: "ignored",
+              eventId,
+              eventType,
+              userId,
+              subId,
+              fromPlan: existing?.plan ?? null,
+              fromStatus: existing?.status ?? null,
+              reason,
+            });
+            return {
+              duplicate: false,
+              handled: false,
+              eventType,
+              outcome: "ignored",
+              reason,
+            };
+          }
+          next = {
+            ...base,
+            plan: fromProduct.plan,
+            billingInterval: fromProduct.interval,
+            status: "active",
+            pastDueEndsAt: null,
+            cancelAtPeriodEnd: false,
+          };
+          break;
+        }
         const preserveStatus =
           existing?.status === "cancelled" ||
           existing?.status === "disputed" ||
@@ -263,7 +512,23 @@ export async function processDodoWebhookEvent(
         if (!hadPaidAccess || !sameSub) {
           if (hadPaidAccess && !sameSub) {
             // A separate failed checkout attempt must not downgrade an existing active subscription.
-            return { duplicate: false, handled: false, eventType };
+            logWebhook("warn", {
+              outcome: "subscription_mismatch",
+              eventId,
+              eventType,
+              userId,
+              subId,
+              fromPlan: existing?.plan ?? null,
+              fromStatus: existing?.status ?? null,
+              reason: "subscription_mismatch",
+            });
+            return {
+              duplicate: false,
+              handled: false,
+              eventType,
+              outcome: "subscription_mismatch",
+              reason: "subscription_mismatch",
+            };
           }
           next = {
             ...base,
@@ -288,7 +553,23 @@ export async function processDodoWebhookEvent(
           (existing.status === "active" || existing.status === "trialing") &&
           Boolean(subId && existing.dodoSubscriptionId && existing.dodoSubscriptionId !== subId);
         if (hadOtherActive) {
-          return { duplicate: false, handled: false, eventType };
+          logWebhook("warn", {
+            outcome: "subscription_mismatch",
+            eventId,
+            eventType,
+            userId,
+            subId,
+            fromPlan: existing?.plan ?? null,
+            fromStatus: existing?.status ?? null,
+            reason: "subscription_mismatch",
+          });
+          return {
+            duplicate: false,
+            handled: false,
+            eventType,
+            outcome: "subscription_mismatch",
+            reason: "subscription_mismatch",
+          };
         }
         next = {
           ...base,
@@ -349,20 +630,48 @@ export async function processDodoWebhookEvent(
         break;
 
       default:
-        return { duplicate: false, handled: false, eventType };
+        logWebhook("info", {
+          outcome: "ignored",
+          eventId,
+          eventType,
+          userId,
+          subId,
+          fromPlan: existing?.plan ?? null,
+          fromStatus: existing?.status ?? null,
+          reason: "unhandled_event_type",
+        });
+        return { duplicate: false, handled: false, eventType, outcome: "ignored", reason: "unhandled_event_type" };
     }
 
     await store.upsert(next);
+    logWebhook("info", {
+      outcome: "updated",
+      eventId,
+      eventType,
+      userId: next.clerkUserId,
+      subId: next.dodoSubscriptionId,
+      fromPlan: existing?.plan ?? null,
+      fromStatus: existing?.status ?? null,
+      toPlan: next.plan,
+      toStatus: next.status,
+    });
     return {
       duplicate: false,
       handled: true,
       eventType,
+      outcome: "updated",
       updatedUserId: next.clerkUserId,
       status: next.status,
       plan: next.plan,
     };
   } catch (err) {
     await store.unclaimEvent(eventId).catch(() => {});
+    logWebhook("error", {
+      outcome: "error",
+      eventId,
+      eventType,
+      reason: err instanceof Error ? err.name : "unknown_error",
+    });
     throw err;
   }
 }

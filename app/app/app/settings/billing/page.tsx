@@ -12,6 +12,7 @@ import {
   Clock,
   CreditCard,
   Loader2,
+  RefreshCw,
   XCircle,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -28,6 +29,9 @@ import {
   type CheckoutAvailability,
   type PaidPlanId,
 } from "@/lib/pricing";
+
+const POLL_INTERVAL_MS = 2500;
+const MAX_POLL_ATTEMPTS = 12;
 
 type StatusResponse = {
   entitlements: Entitlements;
@@ -61,9 +65,19 @@ function BillingSettingsInner() {
   const pipe = usePipeline();
   const checkoutState = params.get("checkout");
   const checkoutStatus = params.get("status");
+  const rawPlan = params.get("plan");
+  const expectedPlan: PaidPlanId | null = rawPlan === "pro" || rawPlan === "studio" ? rawPlan : null;
   const [data, setData] = useState<StatusResponse | null>(null);
   const [interval, setInterval] = useState<BillingInterval>("month");
   const [busy, setBusy] = useState<string | null>(null);
+  const [pollTimedOut, setPollTimedOut] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const isCheckoutReturnPending =
+    checkoutState === "return" && checkoutStatus !== "failed" && checkoutStatus !== "cancelled";
+  const isPlanActivated =
+    data !== null && (expectedPlan ? data.entitlements.plan === expectedPlan : data.entitlements.plan !== "free");
+  const isPollingForUpgrade = isCheckoutReturnPending && data !== null && !isPlanActivated && !pollTimedOut;
 
   const loadStatus = useCallback(async () => {
     const res = await fetch("/api/billing/status", { cache: "no-store" });
@@ -74,6 +88,15 @@ function BillingSettingsInner() {
       setInterval(json.entitlements.billingInterval);
     }
   }, []);
+
+  async function handleRefresh() {
+    setRefreshing(true);
+    try {
+      await loadStatus();
+    } finally {
+      setRefreshing(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -91,6 +114,49 @@ function BillingSettingsInner() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!isPollingForUpgrade) return;
+    let active = true;
+    let attempts = 0;
+    let timer: number | undefined;
+
+    const scheduleNext = () => {
+      timer = window.setTimeout(async () => {
+        if (!active) return;
+        attempts += 1;
+        try {
+          const res = await fetch("/api/billing/status", { cache: "no-store" });
+          if (res.ok) {
+            const json = (await res.json()) as StatusResponse;
+            if (!active) return;
+            setData(json);
+            if (json.entitlements.billingInterval) {
+              setInterval(json.entitlements.billingInterval);
+            }
+            const upgraded = expectedPlan
+              ? json.entitlements.plan === expectedPlan
+              : json.entitlements.plan !== "free";
+            if (upgraded) return;
+          }
+        } catch {
+          // Ignore transient network errors and retry until timeout.
+        }
+        if (!active) return;
+        if (attempts >= MAX_POLL_ATTEMPTS) {
+          setPollTimedOut(true);
+          return;
+        }
+        scheduleNext();
+      }, POLL_INTERVAL_MS);
+    };
+
+    scheduleNext();
+    return () => {
+      active = false;
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [isPollingForUpgrade, expectedPlan]);
 
   async function openPortal() {
     setBusy("portal");
@@ -191,19 +257,63 @@ function BillingSettingsInner() {
             </p>
           </div>
         </div>
-      ) : checkoutState === "return" ? (
-        <div role="status" className="flex items-start gap-3 rounded-[16px] border border-[#bfdbfe] bg-[#eff6ff] p-4 text-sm text-[#1e3a8a]">
-          <SuccessCheck show className="mt-0.5 h-5 w-5 shrink-0 text-[#1d4ed8]" />
-          <div>
-            <div className="font-semibold">Checkout submitted</div>
-            <p className="mt-0.5">
-              Paid access activates automatically as soon as Dodo Payments confirms your payment via webhook (usually a few seconds). Refresh if your plan still shows Free.
-            </p>
+      ) : isCheckoutReturnPending ? (
+        isPlanActivated ? (
+          <div role="status" className="flex items-start gap-3 rounded-[16px] border border-[#bfdbfe] bg-[#eff6ff] p-4 text-sm text-[#1e3a8a]">
+            <SuccessCheck show className="mt-0.5 h-5 w-5 shrink-0 text-[#1d4ed8]" />
+            <div>
+              <div className="font-semibold">Plan active</div>
+              <p className="mt-0.5">
+                Your {currentPlan.name} plan is now active and confirmed by Dodo Payments.
+              </p>
+            </div>
           </div>
-        </div>
+        ) : pollTimedOut ? (
+          <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#fcd34d] bg-[#fffbeb] p-4 text-sm text-[#92400e]">
+            <div className="flex items-start gap-3">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <div>
+                <div className="font-semibold">Confirmation still pending</div>
+                <p className="mt-0.5">
+                  Taking longer than usual — click Refresh to check again.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={refreshing}
+              onClick={() => void handleRefresh()}
+              className="dash-btn dash-btn-secondary px-3.5 py-1.5 text-xs disabled:opacity-60"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
+              Refresh
+            </button>
+          </div>
+        ) : (
+          <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#bfdbfe] bg-[#eff6ff] p-4 text-sm text-[#1e3a8a]">
+            <div className="flex items-start gap-3">
+              <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-[#1d4ed8]" aria-hidden="true" />
+              <div>
+                <div className="font-semibold">Confirming your payment with Dodo Payments...</div>
+                <p className="mt-0.5">
+                  Paid access activates automatically as soon as Dodo Payments confirms your payment via webhook (usually a few seconds).
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={refreshing}
+              onClick={() => void handleRefresh()}
+              className="dash-btn dash-btn-secondary px-3.5 py-1.5 text-xs disabled:opacity-60"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} aria-hidden="true" />
+              Refresh
+            </button>
+          </div>
+        )
       ) : null}
 
-      {checkoutState === "cancelled" ? (
+      {checkoutState === "cancelled" || (checkoutState === "return" && checkoutStatus === "cancelled") ? (
         <div role="status" className="dash-card p-4 text-sm text-[var(--body)]">
           Checkout was cancelled. No charges were made and your current plan has not changed.
         </div>
