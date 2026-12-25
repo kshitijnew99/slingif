@@ -352,7 +352,7 @@ export function SettingsModal({
                     />
                     <CapacityBar
                       label="Saved leads"
-                      value={pipe.leads.length}
+                      value={pipe.allLeads.length}
                       max={billing.entitlements.limits.maxSavedLeads}
                       tone="success"
                     />
@@ -541,7 +541,7 @@ export function SettingsModal({
                       </div>
                       <div className="mt-4 grid gap-3 sm:grid-cols-2">
                         <CapacityBar label="Live searches / mo" value={billing.usage.monthlyRuns} max={billing.usage.maxMonthlyRuns} />
-                        <CapacityBar label="Saved leads" value={pipe.leads.length} max={billing.entitlements.limits.maxSavedLeads} tone="success" />
+                        <CapacityBar label="Saved leads" value={pipe.allLeads.length} max={billing.entitlements.limits.maxSavedLeads} tone="success" />
                       </div>
                     </div>
 

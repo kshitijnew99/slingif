@@ -23,11 +23,13 @@ import {
   Settings,
   Sparkles,
   Tag,
+  Users,
   Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { BrandLockup } from "@/components/marketing/BrandLockup";
+import { usePipeline } from "./pipeline-context";
 import type { SettingsTab } from "./SettingsModal";
 
 export const SIDEBAR_COLLAPSED_KEY = "slingif.sidebarCollapsed";
@@ -37,7 +39,7 @@ export type NavItem = {
   href: string;
   label: string;
   icon: LucideIcon;
-  badge?: "new" | "due" | "audited" | "runs";
+  badge?: "new" | "due" | "audited" | "leads" | "runs";
 };
 
 export const OVERVIEW_NAV: NavItem[] = [
@@ -53,6 +55,7 @@ export const PIPELINE_NAV: NavItem[] = [
 ];
 
 export const WORKSPACE_NAV: NavItem[] = [
+  { href: "/app/leads", label: "Leads", icon: Users, badge: "leads" },
   { href: "/app/runs", label: "Runs", icon: History, badge: "runs" },
 ];
 
@@ -79,9 +82,6 @@ function initials(name: string) {
 function isRouteActive(pathname: string, href: string) {
   if (href === "/app") return pathname === "/app";
   if (href === "/app/settings") return pathname === "/app/settings";
-  if (href === "/app/rank") {
-    return pathname.startsWith("/app/rank") || pathname.startsWith("/app/leads/");
-  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -120,6 +120,8 @@ export function Sidebar({
   runsCount,
   stepDone,
 }: SidebarProps) {
+  const { allLeads } = usePipeline();
+  const savedLeadsCount = allLeads.length;
   const isCollapsed = !mobile && collapsed;
   const menuId = useId();
   const resourcesId = useId();
@@ -226,6 +228,16 @@ export function Sidebar({
           aria-label={`${auditedCount} audited leads`}
         >
           {auditedCount}
+        </span>
+      );
+    }
+    if (item.badge === "leads" && savedLeadsCount > 0) {
+      return (
+        <span
+          className="sb-hide-collapsed inline-flex h-5 min-w-[20px] shrink-0 items-center justify-center rounded-full bg-[var(--cream)] px-1.5 text-[11px] font-semibold tabular-nums text-[var(--muted-ink)]"
+          aria-label={`${savedLeadsCount} saved leads`}
+        >
+          {savedLeadsCount > 999 ? "999+" : savedLeadsCount}
         </span>
       );
     }

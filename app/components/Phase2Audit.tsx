@@ -66,7 +66,6 @@ export function Phase2Audit({
     setRunning(true);
     setProgress(0);
     try {
-      const all: Record<string, AuditResult> = { ...audits };
       for (let i = 0; i < targets.length; i++) {
         const lead = targets[i];
         const res = await fetch("/api/audit", {
@@ -82,8 +81,8 @@ export function Phase2Audit({
           throw new Error(res.ok ? "Audit returned invalid JSON" : `Audit failed (${res.status})`);
         }
         if (!res.ok || !data.audit) throw new Error(data.error ?? `Audit failed (${res.status})`);
-        all[lead.id] = data.audit;
-        setAudits({ ...all });
+        // Pass only the newly audited lead so context merges into auditsById without clobbering other runs.
+        setAudits({ [lead.id]: data.audit });
         setProgress(Math.round(((i + 1) / targets.length) * 100));
         await new Promise((r) => setTimeout(r, 150));
       }
@@ -95,7 +94,10 @@ export function Phase2Audit({
     }
   }
 
-  const auditedCount = Object.keys(audits).length;
+  const activeAudits = leads
+    .map((l) => audits[l.id])
+    .filter((a): a is AuditResult => Boolean(a));
+  const auditedCount = activeAudits.length;
   const displayCurrency = leads[0] ? inferLeadCurrency(leads[0], offerCurrency) : offerCurrency;
   const totalLost = leads.reduce((sum, l) => {
     const a = audits[l.id];
@@ -146,7 +148,7 @@ export function Phase2Audit({
           <CardContent className="pt-6">
             <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground">No site at all</div>
             <div className="font-display text-3xl tabular-nums text-[color:var(--destructive)] mt-2">
-              {Object.values(audits).filter((a) => !a.hasWebsite).length}
+              {activeAudits.filter((a) => !a.hasWebsite).length}
             </div>
           </CardContent>
         </Card>
@@ -154,7 +156,7 @@ export function Phase2Audit({
           <CardContent className="pt-6">
             <div className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground">Avg PageSpeed</div>
             <div className="font-display text-3xl tabular-nums mt-2">
-              {auditedCount ? Math.round(Object.values(audits).reduce((s, a) => s + a.pageSpeedScore, 0) / auditedCount) : 0}
+              {auditedCount ? Math.round(activeAudits.reduce((s, a) => s + a.pageSpeedScore, 0) / auditedCount) : 0}
             </div>
           </CardContent>
         </Card>

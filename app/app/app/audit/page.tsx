@@ -9,7 +9,7 @@ import { AnimatedNumber, CapacityBar } from "@/components/dashboard/motion";
 export default function AuditPage() {
   const p = usePipeline();
   const router = useRouter();
-  const auditedCount = Object.keys(p.audits).length;
+  const auditedCount = p.leads.filter((l) => Boolean(p.audits[l.id])).length;
   const done: number[] = [];
   if (p.leads.length > 0) done.push(1);
   if (auditedCount > 0) done.push(2);

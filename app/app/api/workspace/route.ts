@@ -2,15 +2,25 @@ import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { getUserEntitlements } from "@/lib/billing-db";
 import {
+  countActiveSavedLeads,
   databaseConfigured,
   ensureAccount,
+  listSavedLeads,
+  listSavedRuns,
   readPrefsForUser,
   readStateForUser,
+  syncSavedLeadPatches,
   writePrefsForUser,
   writeStateForUser,
 } from "@/lib/db";
 import { normalizeOfferCurrency } from "@/lib/currency";
+import {
+  buildCompactWorkspaceState,
+  isDemoLead,
+  normalizeLegacyWorkspaceState,
+} from "@/lib/leads-store";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/session";
+import type { AuditResult, Lead, SavedLeadPatch } from "@/lib/types";
 
 const MAX_BODY_BYTES = 1_500_000;
 const PG_INT_MAX = 2_147_483_647;
@@ -41,13 +51,122 @@ function cleanPrefs(input: Partial<Prefs>): Prefs {
   };
 }
 
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function countNonArchivedLiveLeads(stateObj: Record<string, unknown>): number {
+  if (stateObj.leadsById && typeof stateObj.leadsById === "object" && !Array.isArray(stateObj.leadsById)) {
+    let total = 0;
+    for (const val of Object.values(stateObj.leadsById as Record<string, unknown>)) {
+      if (!val || typeof val !== "object") continue;
+      const lead = val as Partial<Lead>;
+      if (isDemoLead(lead) || lead.archived) continue;
+      total += 1;
+    }
+    return total;
+  }
+  if (Array.isArray(stateObj.leads)) {
+    let total = 0;
+    for (const val of stateObj.leads) {
+      if (!val || typeof val !== "object") continue;
+      const lead = val as Partial<Lead>;
+      if (isDemoLead(lead) || lead.archived) continue;
+      total += 1;
+    }
+    return total;
+  }
+  return 0;
+}
+
+function countLiveRuns(stateObj: Record<string, unknown>): number {
+  if (!Array.isArray(stateObj.runs)) return 0;
+  let total = 0;
+  for (const val of stateObj.runs) {
+    if (!val || typeof val !== "object") continue;
+    const run = val as { mode?: unknown };
+    if (run.mode === "demo") continue;
+    total += 1;
+  }
+  return total;
+}
+
+function collectSavedLeadPatches(stateObj: Record<string, unknown>): Array<{ id: string } & SavedLeadPatch> {
+  const byId = new Map<string, { id: string } & SavedLeadPatch>();
+  const ensure = (id: string) => {
+    let entry = byId.get(id);
+    if (!entry) {
+      entry = { id };
+      byId.set(id, entry);
+    }
+    return entry;
+  };
+
+  const auditsObj = {
+    ...asRecord(stateObj.audits),
+    ...asRecord(stateObj.auditsById),
+  };
+  for (const [id, auditVal] of Object.entries(auditsObj)) {
+    if (!id || isDemoLead({ id }) || !auditVal || typeof auditVal !== "object") continue;
+    ensure(id).audit = auditVal as AuditResult;
+  }
+
+  const metaObj = asRecord(stateObj.meta);
+  for (const [id, metaVal] of Object.entries(metaObj)) {
+    if (!id || isDemoLead({ id }) || !metaVal || typeof metaVal !== "object") continue;
+    ensure(id).outreachState = metaVal as Record<string, unknown>;
+  }
+
+  const stylesObj = asRecord(stateObj.selectedStyles);
+  const archetypesObj = asRecord(stateObj.selectedArchetypes);
+  const buildIds = new Set([...Object.keys(stylesObj), ...Object.keys(archetypesObj)]);
+  for (const id of buildIds) {
+    if (!id || isDemoLead({ id })) continue;
+    const buildState: Record<string, unknown> = {};
+    if (typeof stylesObj[id] === "string") buildState.styleId = stylesObj[id];
+    if (typeof archetypesObj[id] === "string") buildState.archetypeId = archetypesObj[id];
+    if (Object.keys(buildState).length > 0) {
+      ensure(id).buildState = buildState;
+    }
+  }
+
+  const leadsByIdObj = asRecord(stateObj.leadsById);
+  for (const [id, rawLead] of Object.entries(leadsByIdObj)) {
+    if (!id || !rawLead || typeof rawLead !== "object") continue;
+    const lead = rawLead as Partial<Lead>;
+    if (isDemoLead({ ...lead, id })) continue;
+    if (typeof lead.archived === "boolean") {
+      ensure(id).archived = lead.archived;
+    }
+  }
+
+  if (typeof stateObj.selectedId === "string" && stateObj.selectedId && !isDemoLead({ id: stateObj.selectedId })) {
+    ensure(stateObj.selectedId).selected = true;
+  }
+
+  return Array.from(byId.values());
+}
+
 export async function GET() {
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: "Sign in required" }, { status: 401 });
   if (!databaseConfigured()) return NextResponse.json({ error: "Database is not configured" }, { status: 503 });
   await ensureAccount(userId);
-  const [prefs, state] = await Promise.all([readPrefsForUser(userId), readStateForUser(userId)]);
-  return NextResponse.json({ prefs, state });
+  const [prefs, rawState, savedLeads, savedRuns] = await Promise.all([
+    readPrefsForUser(userId),
+    readStateForUser(userId),
+    listSavedLeads(userId),
+    listSavedRuns(userId),
+  ]);
+
+  let state: unknown = rawState;
+  if (savedLeads.length === 0 && rawState && typeof rawState === "object") {
+    state = normalizeLegacyWorkspaceState(rawState);
+  }
+
+  return NextResponse.json({ prefs, state, savedLeads, savedRuns });
 }
 
 export async function PUT(req: Request) {
@@ -83,22 +202,51 @@ export async function PUT(req: Request) {
   if (body.prefs && typeof body.prefs === "object" && !Array.isArray(body.prefs)) {
     await writePrefsForUser(userId, cleanPrefs(body.prefs as Partial<Prefs>));
   }
-  if (body.state && typeof body.state === "object") {
-    const encoded = JSON.stringify(body.state);
+  if (body.state && typeof body.state === "object" && !Array.isArray(body.state)) {
+    const rawStateObj = body.state as Record<string, unknown>;
+    const compactState = buildCompactWorkspaceState(rawStateObj);
+    const encoded = JSON.stringify(compactState);
     if (new TextEncoder().encode(encoded).byteLength > MAX_BODY_BYTES) {
       return NextResponse.json({ error: "Workspace data is too large" }, { status: 413 });
     }
-    const entitlements = await getUserEntitlements(userId);
-    const stateObj = body.state as { leads?: unknown[]; runs?: unknown[] };
-    const savedLeads = Array.isArray(stateObj.leads) ? stateObj.leads.length : 0;
-    const savedRuns = Array.isArray(stateObj.runs) ? stateObj.runs.length : 0;
-    if (savedLeads > entitlements.limits.maxSavedLeads || savedRuns > entitlements.limits.maxSavedRuns) {
+
+    const [entitlements, activeDbLeads] = await Promise.all([
+      getUserEntitlements(userId),
+      countActiveSavedLeads(userId),
+    ]);
+
+    const incomingActiveLeads = countNonArchivedLiveLeads(rawStateObj);
+    const incomingLiveRuns = countLiveRuns(rawStateObj);
+
+    if (
+      incomingActiveLeads > entitlements.limits.maxSavedLeads &&
+      incomingActiveLeads > activeDbLeads
+    ) {
       return NextResponse.json(
-        { error: `Plan limit exceeded for ${entitlements.plan}. Upgrade to save more leads or projects.`, code: "limit_reached" },
+        {
+          error: `Saved lead limit reached (${entitlements.limits.maxSavedLeads} on ${entitlements.plan}). Archive older leads or upgrade to save more.`,
+          code: "limit_reached",
+        },
         { status: 403 },
       );
     }
-    await writeStateForUser(userId, body.state);
+
+    if (incomingLiveRuns > entitlements.limits.maxSavedRuns) {
+      return NextResponse.json(
+        {
+          error: `Saved project limit reached (${entitlements.limits.maxSavedRuns} on ${entitlements.plan}). Upgrade to save more projects.`,
+          code: "limit_reached",
+        },
+        { status: 403 },
+      );
+    }
+
+    await writeStateForUser(userId, compactState);
+
+    const patches = collectSavedLeadPatches(rawStateObj);
+    if (patches.length > 0) {
+      await syncSavedLeadPatches(userId, patches);
+    }
   }
   return NextResponse.json({ ok: true });
 }

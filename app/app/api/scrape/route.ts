@@ -6,11 +6,13 @@ import {
   finalizeScrapeRun,
   releaseScrapeRun,
   reserveLiveScrapeRun,
+  upsertSavedLeadsForRun,
 } from "@/lib/db";
+import { computeDedupeKey, computeStableLeadId } from "@/lib/leads-store";
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import type { Lead, LeadReview, ScrapeInput } from "@/lib/types";
+import type { Lead, LeadReview, SavedLeadsUpsertStats, ScrapeInput } from "@/lib/types";
 
 const APIFY_TOKEN = process.env.APIFY_TOKEN;
 const APIFY_ACTOR = process.env.APIFY_ACTOR ?? "compass~crawler-google-places";
@@ -31,6 +33,13 @@ function clampInt(value: unknown, fallback: number, min: number, max: number): n
 function cleanTerm(value: unknown): string {
   if (typeof value !== "string") return "";
   return value.replace(/\s+/g, " ").trim().slice(0, MAX_TERM_LENGTH);
+}
+
+function cleanOptionalStr(value: unknown, maxLen = 160): string | undefined {
+  if (typeof value === "number" && Number.isFinite(value)) return String(value).slice(0, maxLen);
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.replace(/\s+/g, " ").trim();
+  return trimmed ? trimmed.slice(0, maxLen) : undefined;
 }
 
 function checkDemoRateLimit(userId: string): { allowed: boolean; retryAfterSec: number } {
@@ -230,7 +239,8 @@ async function loadSeed(): Promise<{ leads: Lead[] }> {
   const p = path.join(process.cwd(), "data", "leads-seed.json");
   const raw = await fs.readFile(p, "utf-8");
   const json = JSON.parse(raw);
-  return { leads: json.leads as Lead[] };
+  const leads = (json.leads as Lead[]).map((lead) => ({ ...lead, source: "demo" as const }));
+  return { leads };
 }
 
 export async function POST(req: Request) {
@@ -256,7 +266,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Niche and city are required." }, { status: 400 });
   }
 
-  // No token = serve cached seed (zero-key demo mode stays available on all plans)
+  // No token = serve cached seed (zero-key demo mode stays available on all plans, never writes to saved_leads)
   if (!APIFY_TOKEN) {
     const limit = checkDemoRateLimit(userId);
     if (!limit.allowed) {
@@ -268,7 +278,14 @@ export async function POST(req: Request) {
     const { leads } = await loadSeed();
     const maxSeed = Math.max(1, leads.length);
     const sliced = leads.slice(0, clampInt(rawInput.count, maxSeed, 1, maxSeed));
-    return NextResponse.json({ leads: sliced });
+    return NextResponse.json({
+      leads: sliced,
+      source: "demo",
+      runId: null,
+      country: "",
+      planAtTime: "free",
+      savedStats: null,
+    });
   }
 
   // Server-side entitlement gate for live scraping
@@ -289,6 +306,7 @@ export async function POST(req: Request) {
       niche,
       city,
       entitlements.limits.liveScrapeRunsPerMonth,
+      { planAtTime: entitlements.plan },
     );
     if (!reservationId) {
       return NextResponse.json(
@@ -320,19 +338,52 @@ export async function POST(req: Request) {
     );
     if (!runRes.ok) throw new Error("Search failed");
     const items = (await runRes.json()) as Array<Record<string, unknown>>;
+    const nowIso = new Date().toISOString();
+    const seenIds = new Set<string>();
+    const leads: Lead[] = [];
 
-    const leads: Lead[] = items.slice(0, cappedCount).map((it, i) => {
+    for (const it of items.slice(0, cappedCount)) {
       const category = String(it.categoryName ?? niche);
-      return {
-        id: `live-${String(i + 1).padStart(2, "0")}`,
-        name: String(it.title ?? it.name ?? "Unknown"),
-        category,
-        address: String(it.address ?? ""),
+      const name = String(it.title ?? it.name ?? "Unknown");
+      const address = String(it.address ?? "");
+      const phone = it.phone ? String(it.phone) : undefined;
+      const website = it.website ? String(it.website) : undefined;
+      const placeId = cleanOptionalStr(it.placeId ?? it.place_id ?? it.cid, 200);
+      const country = cleanOptionalStr(it.countryCode ?? it.country, 80);
+
+      const dedupeKey = computeDedupeKey({
+        placeId,
+        name,
+        address,
         city,
-        phone: it.phone ? String(it.phone) : undefined,
-        whatsapp: it.phone ? String(it.phone) : undefined,
+        phone,
+        whatsapp: phone,
+        website,
+      });
+      const id = computeStableLeadId({ dedupeKey, source: "live" });
+      if (seenIds.has(id)) continue;
+      seenIds.add(id);
+
+      leads.push({
+        id,
+        dedupeKey,
+        placeId,
+        country,
+        source: "live",
+        firstRunId: reservationId ?? undefined,
+        lastRunId: reservationId ?? undefined,
+        runIds: reservationId ? [reservationId] : undefined,
+        firstSeenAt: nowIso,
+        lastSeenAt: nowIso,
+        archived: false,
+        name,
+        category,
+        address,
+        city,
+        phone,
+        whatsapp: phone,
         email: undefined,
-        website: it.website ? String(it.website) : undefined,
+        website,
         rating: typeof it.totalScore === "number" ? (it.totalScore as number) : undefined,
         reviewsCount: typeof it.reviewsCount === "number" ? (it.reviewsCount as number) : undefined,
         lat: typeof (it.location as { lat?: number })?.lat === "number" ? (it.location as { lat: number }).lat : 19.06,
@@ -343,13 +394,52 @@ export async function POST(req: Request) {
         hours: extractHours(it),
         attributes: extractAttributes(it, category, niche),
         priceLevel: typeof it.price === "string" && it.price.trim() ? it.price.trim() : undefined,
-      };
-    });
-
-    if (reservationId) {
-      await finalizeScrapeRun(reservationId, leads.length, leads);
+      });
     }
-    return NextResponse.json({ leads });
+
+    const primaryCountry = leads.find((l) => l.country)?.country ?? "";
+    let savedStats: SavedLeadsUpsertStats | null = null;
+    if (reservationId) {
+      await finalizeScrapeRun(reservationId, leads.length, leads, {
+        country: primaryCountry,
+        planAtTime: entitlements.plan,
+      });
+      try {
+        savedStats = await upsertSavedLeadsForRun(
+          userId,
+          reservationId,
+          niche,
+          city,
+          primaryCountry,
+          leads,
+          entitlements.limits.maxSavedLeads,
+          nowIso,
+        );
+      } catch (err) {
+        console.error(
+          "[scrape] upsertSavedLeadsForRun failed",
+          err instanceof Error ? err.name : "UnknownError",
+        );
+        savedStats = {
+          ok: false,
+          addedCount: 0,
+          updatedCount: 0,
+          skippedForLimit: 0,
+          savedTotal: 0,
+          limit: entitlements.limits.maxSavedLeads,
+          limitMessage: "Leads fetched, but saving to your library failed. Please retry.",
+        };
+      }
+    }
+
+    return NextResponse.json({
+      leads,
+      source: "live",
+      runId: reservationId,
+      country: primaryCountry,
+      planAtTime: entitlements.plan,
+      savedStats,
+    });
   } catch {
     if (reservationId) {
       await releaseScrapeRun(reservationId).catch(() => {});
@@ -357,6 +447,13 @@ export async function POST(req: Request) {
     const { leads } = await loadSeed();
     const maxSeed = Math.max(1, leads.length);
     const sliced = leads.slice(0, clampInt(cappedCount, 1, 1, maxSeed));
-    return NextResponse.json({ leads: sliced });
+    return NextResponse.json({
+      leads: sliced,
+      source: "demo",
+      runId: null,
+      country: "",
+      planAtTime: "free",
+      savedStats: null,
+    });
   }
 }

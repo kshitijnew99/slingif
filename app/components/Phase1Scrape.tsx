@@ -10,16 +10,27 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { PhaseShell } from "./PhaseShell";
-import { Loader2, MapPin, Phone, Star, Globe, MessageCircle, Mail } from "lucide-react";
-import type { Lead, ScrapeInput } from "@/lib/types";
+import { usePipeline } from "@/components/dashboard/pipeline-context";
+import { AlertTriangle, CheckCircle2, Loader2, MapPin, Phone, Star, Globe, MessageCircle, Mail, X } from "lucide-react";
+import type { Lead, SavedLeadsUpsertStats, ScrapeInput } from "@/lib/types";
 import { isKnownNiche, NICHES } from "@/lib/niches";
 import { toast } from "sonner";
 
 const LeadMap = dynamic(() => import("./LeadMap"), { ssr: false });
 
+type ScrapeApiResponse = {
+  leads?: Lead[];
+  source?: "live" | "demo";
+  runId?: string | null;
+  country?: string;
+  planAtTime?: string;
+  savedStats?: SavedLeadsUpsertStats | null;
+  error?: string;
+  code?: string;
+};
+
 export function Phase1Scrape({
   leads,
-  setLeads,
   onNext,
   onPrev,
   embedded = false,
@@ -27,20 +38,25 @@ export function Phase1Scrape({
   onScraped,
 }: {
   leads: Lead[];
-  setLeads: (l: Lead[], niche?: string, city?: string, count?: number) => void;
+  setLeads?: (l: Lead[], niche?: string, city?: string, count?: number) => void;
   onNext: () => void;
   onPrev?: () => void;
   embedded?: boolean;
   defaults?: ScrapeInput;
   onScraped?: (input: ScrapeInput) => void;
 }) {
+  const { commitScrapeRun, savedStats, saveError, clearSaveError } = usePipeline();
   const initial = defaults ?? { niche: "Dentist", city: "Bandra, Mumbai", count: 12 };
   const [input, setInput] = useState<ScrapeInput>(initial);
   const [nicheChoice, setNicheChoice] = useState(isKnownNiche(initial.niche) ? initial.niche : "Other");
   const [customNiche, setCustomNiche] = useState(isKnownNiche(initial.niche) ? "" : initial.niche);
   const [loading, setLoading] = useState(false);
+  const [revealedLeads, setRevealedLeads] = useState<Lead[] | null>(null);
+  const [lastStats, setLastStats] = useState<SavedLeadsUpsertStats | null>(null);
 
   const resolvedNiche = nicheChoice === "Other" ? customNiche.trim() : nicheChoice;
+  const displayedLeads = revealedLeads ?? leads;
+  const activeStats = lastStats ?? savedStats;
 
   async function runScrape() {
     if (!resolvedNiche) {
@@ -50,24 +66,57 @@ export function Phase1Scrape({
     const scrapeInput = { ...input, niche: resolvedNiche };
     setInput(scrapeInput);
     setLoading(true);
-    setLeads([]);
+    setLastStats(null);
     try {
       const res = await fetch("/api/scrape", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(scrapeInput),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error("The search could not be completed. Try again.");
-      // Stagger in for visual drama
-      for (let i = 0; i < data.leads.length; i++) {
-        await new Promise((r) => setTimeout(r, 80));
-        setLeads(data.leads.slice(0, i + 1), scrapeInput.niche, scrapeInput.city, scrapeInput.count);
+      const data = (await res.json()) as ScrapeApiResponse;
+      if (!res.ok || !Array.isArray(data.leads)) {
+        throw new Error(data.error || "The search could not be completed. Try again.");
       }
-      toast.success(`${data.leads.length} leads scraped from ${scrapeInput.city}`);
+
+      const returnedLeads = data.leads;
+      const source: "live" | "demo" = data.source === "live" ? "live" : "demo";
+      const stats = data.savedStats ?? null;
+      setLastStats(stats);
+
+      // Commit the full scrape run once (never wipe state before fetch or spam PUT inside a loop).
+      commitScrapeRun({
+        leads: returnedLeads,
+        niche: scrapeInput.niche,
+        city: scrapeInput.city,
+        country: data.country,
+        runId: data.runId ?? null,
+        planAtTime: data.planAtTime,
+        source,
+        savedStats: stats,
+      });
+
+      // Local-only visual stagger animation (never touches context or triggers saves).
+      const staggerCount = Math.min(returnedLeads.length, 16);
+      for (let i = 0; i < staggerCount; i++) {
+        setRevealedLeads(returnedLeads.slice(0, i + 1));
+        await new Promise((r) => setTimeout(r, 45));
+      }
+      setRevealedLeads(null);
+
+      if (stats?.limitMessage) {
+        toast.warning(stats.limitMessage);
+      } else if (stats && (stats.addedCount > 0 || stats.updatedCount > 0)) {
+        const parts: string[] = [];
+        if (stats.addedCount > 0) parts.push(`+${stats.addedCount} new lead${stats.addedCount === 1 ? "" : "s"} saved`);
+        if (stats.updatedCount > 0) parts.push(`${stats.updatedCount} existing updated`);
+        toast.success(parts.join(" · "));
+      } else {
+        toast.success(`${returnedLeads.length} leads scraped from ${scrapeInput.city}`);
+      }
       onScraped?.(scrapeInput);
-    } catch {
-      toast.error("The search could not be completed. Try again.");
+    } catch (err) {
+      setRevealedLeads(null);
+      toast.error(err instanceof Error ? err.message : "The search could not be completed. Try again.");
     } finally {
       setLoading(false);
     }
@@ -79,10 +128,52 @@ export function Phase1Scrape({
       subtitle="Pull local businesses from Google Maps. We capture contact, reviews, photos, and location to score conversion potential."
       onPrev={onPrev}
       onNext={onNext}
-      nextDisabled={leads.length === 0}
+      nextDisabled={leads.length === 0 && displayedLeads.length === 0}
       nextLabel="Audit these leads"
       embedded={embedded}
     >
+      {saveError ? (
+        <div
+          role="alert"
+          className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-4 py-2.5 text-sm text-[#991b1b]"
+        >
+          <span className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{saveError}</span>
+          </span>
+          <button
+            type="button"
+            onClick={clearSaveError}
+            aria-label="Dismiss save error"
+            className="rounded-md p-1 hover:bg-[#fee2e2]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
+
+      {activeStats?.limitMessage ? (
+        <div
+          role="status"
+          className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#fcd34d] bg-[#fffbeb] px-4 py-3 text-sm text-[#92400e]"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{activeStats.limitMessage}</span>
+        </div>
+      ) : activeStats && (activeStats.addedCount > 0 || activeStats.updatedCount > 0) ? (
+        <div
+          role="status"
+          className="mb-4 flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--success-bg)] px-4 py-2.5 text-sm text-[var(--success-fg)]"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            +{activeStats.addedCount} new lead{activeStats.addedCount === 1 ? "" : "s"} saved
+            {activeStats.updatedCount > 0 ? ` · ${activeStats.updatedCount} existing updated` : ""}
+            {` · ${activeStats.savedTotal} total saved`}
+          </span>
+        </div>
+      ) : null}
+
       <div className="grid md:grid-cols-3 gap-4">
         <Card className="md:col-span-1">
           <CardHeader>
@@ -133,9 +224,9 @@ export function Phase1Scrape({
               {loading ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Scraping...</> : "Scrape leads"}
             </Button>
             <div className="grid grid-cols-3 gap-2 pt-2">
-              <Stat label="Found" value={leads.length} />
-              <Stat label="With phone" value={leads.filter((l) => l.phone).length} />
-              <Stat label="No site" value={leads.filter((l) => !l.website).length} />
+              <Stat label="Found" value={displayedLeads.length} />
+              <Stat label="With phone" value={displayedLeads.filter((l) => l.phone).length} />
+              <Stat label="No site" value={displayedLeads.filter((l) => !l.website).length} />
             </div>
           </CardContent>
         </Card>
@@ -145,7 +236,7 @@ export function Phase1Scrape({
             <CardTitle>Live map</CardTitle>
           </CardHeader>
           <CardContent>
-            <LeadMap leads={leads} />
+            <LeadMap leads={displayedLeads} />
           </CardContent>
         </Card>
       </div>
@@ -168,7 +259,7 @@ export function Phase1Scrape({
               </TableHeader>
               <TableBody>
                 <AnimatePresence initial={false}>
-                  {leads.map((l, i) => (
+                  {displayedLeads.map((l, i) => (
                     <motion.tr
                       key={l.id}
                       initial={{ opacity: 0, x: -20 }}
@@ -209,7 +300,7 @@ export function Phase1Scrape({
                 </AnimatePresence>
               </TableBody>
             </Table>
-            {leads.length === 0 && !loading && (
+            {displayedLeads.length === 0 && !loading && (
               <div className="text-center py-12 text-sm text-muted-foreground">Run a scrape to populate leads</div>
             )}
           </div>

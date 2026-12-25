@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import {
+  AlertTriangle,
   ArrowRight,
   CalendarClock,
   CheckCircle2,
@@ -11,6 +12,7 @@ import {
   Search,
   Send,
   TrendingUp,
+  X,
 } from "lucide-react";
 import { usePipeline } from "@/components/dashboard/pipeline-context";
 import { EmptyState, PageHead } from "@/components/dashboard/PageHead";
@@ -23,12 +25,24 @@ export default function HomeHubPage() {
   const p = usePipeline();
   const prefs = readPrefs();
 
-  const ranked = useMemo(
-    () => p.leads.filter((l) => p.audits[l.id]).map((l) => scoreLead(l, p.audits[l.id])).sort((a, b) => b.score - a.score),
-    [p.leads, p.audits],
+  const totalLeads = p.allLeads.length;
+  const noWebsiteCount = useMemo(
+    () => p.allLeads.filter((l) => !l.website?.trim()).length,
+    [p.allLeads],
   );
 
-  const auditedCount = Object.keys(p.audits).length;
+  const rankedAll = useMemo(
+    () =>
+      p.allLeads
+        .filter((l) => Boolean(p.auditsById[l.id]))
+        .map((l) => scoreLead(l, p.auditsById[l.id]))
+        .sort((a, b) => b.score - a.score),
+    [p.allLeads, p.auditsById],
+  );
+
+  const auditedCount = rankedAll.length;
+  const topScore = rankedAll[0]?.score ?? 0;
+
   const metas = Object.values(p.meta);
   const contacted = metas.filter((m) => m.status === "Contacted" || m.status === "Replied" || m.status === "Won").length;
   const replied = metas.filter((m) => m.status === "Replied" || m.status === "Won").length;
@@ -39,8 +53,16 @@ export default function HomeHubPage() {
     return new Date().getTime() - new Date(m.contactedAt).getTime() >= 3 * 24 * 60 * 60 * 1000;
   });
 
+  const activeRun = useMemo(
+    () => (p.activeRunId ? p.runs.find((r) => r.id === p.activeRunId) ?? null : null),
+    [p.activeRunId, p.runs],
+  );
+  const activeRunLabel = activeRun
+    ? `${activeRun.niche} · ${activeRun.city}`
+    : `${p.niche || "All niches"} · ${p.city || "Local"}`;
+
   const stageScore =
-    (p.leads.length > 0 ? 1 : 0) +
+    (totalLeads > 0 ? 1 : 0) +
     (auditedCount > 0 ? 1 : 0) +
     (p.selectedId ? 1 : 0) +
     (demos > 0 ? 1 : 0) +
@@ -48,22 +70,38 @@ export default function HomeHubPage() {
   const pipelinePct = Math.round((stageScore / 5) * 100);
 
   const next =
-    p.leads.length === 0
+    totalLeads === 0
       ? "Run your first scrape to populate your workspace."
       : auditedCount === 0
         ? "Audit the businesses you found to surface website gaps."
         : !p.selectedId
-          ? `${auditedCount} leads audited — pick a top prospect to build for.`
+          ? `${auditedCount} saved leads audited — pick a top prospect to build for.`
           : due.length
             ? `${due.length} follow-up${due.length === 1 ? "" : "s"} due today.`
             : "Draft outreach for your selected prospect.";
 
   const kpis: Array<{ label: string; value: string | number; hint: string }> = [
-    { label: "Leads found", value: p.leads.length, hint: `${p.niche || "All niches"} · ${p.city || "Local"}` },
-    { label: "Audited", value: auditedCount, hint: p.leads.length > 0 ? `${Math.round((auditedCount / p.leads.length) * 100)}% of scrape` : "Run a scrape first" },
-    { label: "Demos built", value: demos, hint: demos > 0 ? "Ready to pitch" : "Build from Rank" },
+    {
+      label: "Leads found",
+      value: totalLeads,
+      hint: `${p.runs.length} saved run${p.runs.length === 1 ? "" : "s"}`,
+    },
+    {
+      label: "No website",
+      value: noWebsiteCount,
+      hint: totalLeads > 0 ? `${Math.round((noWebsiteCount / totalLeads) * 100)}% of saved leads` : "Run a scrape first",
+    },
+    {
+      label: "Audited",
+      value: auditedCount,
+      hint: totalLeads > 0 ? `${Math.round((auditedCount / totalLeads) * 100)}% of saved leads` : "Run a scrape first",
+    },
+    {
+      label: "Top score",
+      value: auditedCount > 0 ? topScore : "—",
+      hint: auditedCount > 0 ? (rankedAll[0]?.name ?? "Highest scored") : "Audit leads to score",
+    },
     { label: "Contacted", value: contacted, hint: `${replied} replied` },
-    { label: "Replied", value: replied, hint: contacted > 0 ? `${Math.round((replied / contacted) * 100)}% reply rate` : "No outreach sent" },
     {
       label: "Won",
       value: prefs.offerPrice > 0 ? formatMoney(won * prefs.offerPrice, prefs.offerCurrency) : won,
@@ -78,14 +116,39 @@ export default function HomeHubPage() {
         title="Home"
         subtitle={next}
         action={
-          <Link href="/app/scrape" className="dash-btn dash-btn-primary">
-            <Search className="h-4 w-4" aria-hidden="true" />
-            New scrape
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/app/leads" className="dash-btn dash-btn-secondary">
+              All leads
+            </Link>
+            <Link href="/app/scrape" className="dash-btn dash-btn-primary">
+              <Search className="h-4 w-4" aria-hidden="true" />
+              New scrape
+            </Link>
+          </div>
         }
       />
 
-      {/* Top KPI bento row with animated pop-in counters */}
+      {p.saveError ? (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#fcd34d] bg-[var(--warn-bg)] px-4 py-3 text-sm text-[var(--warn-fg)]"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">{p.saveError}</span>
+          </span>
+          <button
+            type="button"
+            onClick={p.clearSaveError}
+            className="dash-btn rounded-lg p-1 hover:bg-white/60"
+            aria-label="Dismiss save error"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
+
+      {/* Top KPI bento row with combined totals across all saved leads */}
       <section aria-label="Pipeline metrics" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {kpis.map((item) => (
           <div key={item.label} className="dash-card dash-card-interactive p-4">
@@ -102,7 +165,7 @@ export default function HomeHubPage() {
         ))}
       </section>
 
-      {/* Pipeline progress ring + conversion bars */}
+      {/* Pipeline progress ring + combined funnel */}
       <div className="grid gap-4 lg:grid-cols-3">
         <section className="dash-card flex items-center gap-5 p-5 lg:col-span-1">
           <ProgressRing
@@ -117,12 +180,12 @@ export default function HomeHubPage() {
             <h2 className="font-display text-base text-[var(--ink)]">Pipeline progress</h2>
             <p className="mt-1 text-xs leading-[1.5] text-[var(--muted-ink)]">
               {stageScore === 5
-                ? "All five stages are active for this run. Keep follow-ups moving."
+                ? "All five stages are active across your workspace. Keep follow-ups moving."
                 : `${5 - stageScore} stage${5 - stageScore === 1 ? "" : "s"} left to reach outreach.`}
             </p>
             <Link
               href={
-                p.leads.length === 0
+                totalLeads === 0
                   ? "/app/scrape"
                   : auditedCount === 0
                     ? "/app/audit"
@@ -141,17 +204,17 @@ export default function HomeHubPage() {
         </section>
 
         <section className="dash-card p-5 lg:col-span-2">
-          <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--ink)]">
               <TrendingUp className="h-4 w-4 text-[var(--blue)]" aria-hidden="true" />
-              Run funnel
+              Workspace funnel
             </h2>
-            <span className="text-xs text-[var(--muted-ink)] tabular-nums">
-              {p.niche} · {p.city}
+            <span className="text-xs tabular-nums text-[var(--muted-ink)]">
+              {totalLeads} saved leads · {replied} replied · {won} won
             </span>
           </div>
           <div className="grid gap-3.5 sm:grid-cols-2">
-            <CapacityBar label="Audited of found" value={auditedCount} max={Math.max(p.leads.length, 1)} />
+            <CapacityBar label="Audited of found" value={auditedCount} max={Math.max(totalLeads, 1)} />
             <CapacityBar label="Demos of audited" value={demos} max={Math.max(auditedCount, 1)} tone="blue" />
             <CapacityBar label="Contacted of audited" value={contacted} max={Math.max(auditedCount, 1)} tone="warn" />
             <CapacityBar label="Replied of contacted" value={replied} max={Math.max(contacted, 1)} tone="success" />
@@ -159,24 +222,34 @@ export default function HomeHubPage() {
         </section>
       </div>
 
-      {/* Active run + Sequence */}
+      {/* Top saved prospects + Active run context + Sequence */}
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="dash-card p-5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--ink)]">Active run</h2>
-              <p className="mt-0.5 text-xs text-[var(--muted-ink)]">{p.niche} · {p.city}</p>
+              <h2 className="text-sm font-semibold text-[var(--ink)]">Top prospects</h2>
+              <p className="mt-0.5 text-xs text-[var(--muted-ink)]">
+                Active run:{" "}
+                <Link href="/app/runs" className="font-semibold text-[var(--ink)] hover:text-[var(--blue)] hover:underline">
+                  {activeRunLabel}
+                </Link>
+              </p>
             </div>
-            <Link href="/app/rank" className="dash-btn inline-flex items-center gap-1 text-xs font-semibold text-[var(--blue)] hover:underline">
-              Open ranked
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link href="/app/leads" className="dash-btn inline-flex items-center gap-1 text-xs font-semibold text-[var(--blue)] hover:underline">
+                All leads
+              </Link>
+              <Link href="/app/rank" className="dash-btn inline-flex items-center gap-1 text-xs font-semibold text-[var(--blue)] hover:underline">
+                Open ranked
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          {ranked.length === 0 ? (
+          {rankedAll.length === 0 ? (
             <p className="mt-4 text-sm text-[var(--muted-ink)]">No ranked prospects yet. Audit a scrape to score your leads.</p>
           ) : (
             <ul className="mt-4 space-y-2.5">
-              {ranked.slice(0, 3).map((l) => (
+              {rankedAll.slice(0, 3).map((l) => (
                 <li key={l.id} className="rounded-[12px] border border-[var(--line)] bg-[var(--canvas)]/60 p-3">
                   <div className="flex items-center justify-between gap-3 text-sm">
                     <Link href={`/app/leads/${l.id}`} className="min-w-0 truncate font-semibold text-[var(--ink)] hover:text-[var(--blue)]">
@@ -249,7 +322,7 @@ export default function HomeHubPage() {
         ) : (
           <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {due.map(([id]) => {
-              const name = p.leads.find((l) => l.id === id)?.name ?? id;
+              const name = p.leadsById[id]?.name ?? id;
               return (
                 <li key={id}>
                   <Link
@@ -272,7 +345,7 @@ export default function HomeHubPage() {
         {p.activity.length === 0 ? (
           <EmptyState
             title="No activity yet"
-            body="Scrape a niche and city. Events from your current run will appear here."
+            body="Scrape a niche and city. Events from your workspace will appear here."
             href="/app/scrape"
             cta="Find leads"
           />
