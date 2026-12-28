@@ -362,7 +362,7 @@ function BillingSettingsInner() {
               </div>
               <p className="mt-2 text-sm text-[var(--body)]">
                 {ent.plan === "free"
-                  ? "Seeded Bandra demo mode. Upgrade to unlock live city searches and higher limits."
+                  ? "Includes 4 live searches/month (up to 100 saved leads). Upgrade to Pro or Studio for higher limits."
                   : ent.cancelAtPeriodEnd && ent.currentPeriodEnd
                     ? `Cancels at period end. Paid access continues until ${periodLabel}.`
                     : ent.currentPeriodEnd

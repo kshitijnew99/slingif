@@ -130,7 +130,10 @@ const store = {
 const freeEnt = computeEntitlements(null);
 assert.equal(freeEnt.isPro, false);
 assert.equal(freeEnt.isStudio, false);
-assert.equal(freeEnt.limits.liveScrapeRunsPerMonth, 0);
+assert.equal(freeEnt.limits.liveScrapeRunsPerMonth, 4);
+assert.equal(freeEnt.limits.maxLeadsPerRun, 25);
+assert.equal(freeEnt.limits.maxSavedLeads, 100);
+assert.equal(freeEnt.limits.maxSavedRuns, 4);
 
 // First-time checkout failure MUST NOT grant grace-period Pro access
 await processDodoWebhookEvent("evt_first_fail", {

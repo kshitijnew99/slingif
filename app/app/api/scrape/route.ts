@@ -290,7 +290,7 @@ export async function POST(req: Request) {
 
   // Server-side entitlement gate for live scraping
   const entitlements = await getUserEntitlements(userId);
-  if (!entitlements.isPro || entitlements.limits.liveScrapeRunsPerMonth <= 0) {
+  if (entitlements.limits.liveScrapeRunsPerMonth <= 0) {
     return NextResponse.json(
       { error: "Live searches require a Pro or Studio plan.", code: "upgrade_required", plan: entitlements.plan },
       { status: 403 },
@@ -311,7 +311,10 @@ export async function POST(req: Request) {
     if (!reservationId) {
       return NextResponse.json(
         {
-          error: `Monthly live search limit reached (${entitlements.limits.liveScrapeRunsPerMonth} on ${entitlements.plan}).`,
+          error:
+            entitlements.plan === "free"
+              ? `You've used all ${entitlements.limits.liveScrapeRunsPerMonth} free live searches this month. Upgrade to Pro for 25 searches/month.`
+              : `Monthly live search limit reached (${entitlements.limits.liveScrapeRunsPerMonth} on ${entitlements.plan}).`,
           code: "limit_reached",
         },
         { status: 429 },
