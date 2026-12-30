@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PublicShell } from "@/components/marketing/PublicChrome";
+import { PageArt } from "@/components/marketing/PageArt";
 import { pageMeta } from "@/lib/page-meta";
 import { brand } from "@/lib/brand";
 
@@ -12,10 +13,14 @@ export const metadata = pageMeta(
 
 export default function RefundPolicyPage() {
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">Refund &amp; Cancellation Policy</h1>
         <p className="mt-2 text-sm text-[var(--muted-ink)]">Last updated 23 December 2026</p>
+        <PageArt
+          src="/brand/page-refund-policy.webp"
+          alt="A clay shield with a check mark, refund coin, calendar, email, and shop beside a figure holding a slingshot"
+        />
 
         <section className="mt-8">
           <h2 className="font-display text-2xl text-[var(--ink)]">1. Merchant of Record</h2>

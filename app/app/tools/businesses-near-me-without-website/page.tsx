@@ -43,7 +43,7 @@ export const metadata = pageMeta(
 
 export default function NearMeFinderPage() {
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
       <div className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />

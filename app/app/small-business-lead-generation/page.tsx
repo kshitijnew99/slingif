@@ -46,7 +46,7 @@ export const metadata = pageMeta(
 
 export default function SmallBusinessLeadGenerationPage() {
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />

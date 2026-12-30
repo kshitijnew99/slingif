@@ -170,9 +170,9 @@ export function PublicFooter() {
   );
 }
 
-export function PublicShell({ children }: { children: React.ReactNode }) {
+export function PublicShell({ children, bgClassName = "bg-[var(--canvas)]" }: { children: React.ReactNode; bgClassName?: string }) {
   return (
-    <div className="flex min-h-[111.2dvh] flex-col overflow-x-clip bg-[var(--canvas)]">
+    <div className={`flex min-h-[111.2dvh] flex-col overflow-x-clip ${bgClassName}`}>
       <PublicHeader />
       <div className="flex-1 pt-[4.5rem]">{children}</div>
       <PublicFooter />

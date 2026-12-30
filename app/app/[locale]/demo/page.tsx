@@ -17,7 +17,7 @@ export default async function DemoPage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "demoPage" });
 
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <div className="mx-auto max-w-[960px] px-4 py-12 sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">{t("title")}</h1>
         <p className="mt-2 text-sm text-[var(--body)]">{t("body")}</p>

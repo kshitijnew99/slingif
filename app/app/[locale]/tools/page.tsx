@@ -24,7 +24,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
   const cards = t.raw("cards") as Array<{ slug: string; title: string; body: string; alt: string }>;
 
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <div className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">{t("title")}</h1>
         <p className="mt-3 max-w-2xl text-[var(--body)]">{t("body")}</p>

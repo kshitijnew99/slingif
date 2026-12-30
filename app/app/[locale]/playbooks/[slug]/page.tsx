@@ -42,7 +42,7 @@ export default async function PlaybookPage({ params }: { params: Promise<{ local
   const sections = t.raw(`items.${slug}.sections`) as Array<{ h: string; p: string }>;
 
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <IntlLink href="/#playbooks" className="text-sm font-semibold text-[var(--blue)]">
           {t("backLabel")}

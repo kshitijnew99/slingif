@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PublicShell } from "@/components/marketing/PublicChrome";
+import { PageArt } from "@/components/marketing/PageArt";
 import { PricingPlans } from "@/components/marketing/PricingPlans";
 import { pageMeta } from "@/lib/page-meta";
 import { brand } from "@/lib/brand";
@@ -18,7 +19,7 @@ export default function PricingPage() {
   const checkoutAvailability = getCheckoutAvailability();
 
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <section className="mx-auto max-w-[1150px] px-4 py-14 sm:px-6 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--blue)]">Pricing</p>
@@ -28,6 +29,13 @@ export default function PricingPage() {
           <p className="mt-4 text-base leading-relaxed text-[var(--body)]">
             Start free with the seeded demo run. Upgrade to Pro or Studio when you are ready to scrape live markets. These subscription prices are separate from the one-time website offer you charge your own clients.
           </p>
+        </div>
+
+        <div className="mx-auto max-w-3xl">
+          <PageArt
+            src="/brand/page-pricing.webp"
+            alt="Clay shop pedestals labelled Free, Pro, and Studio with coins beside a figure launching a price tag"
+          />
         </div>
 
         <div className="mt-10">

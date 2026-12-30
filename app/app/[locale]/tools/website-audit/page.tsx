@@ -17,7 +17,7 @@ export default async function AuditToolPage({ params }: { params: Promise<{ loca
   const t = await getTranslations({ locale, namespace: "toolsPage.audit" });
 
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <div className="mx-auto max-w-xl px-4 py-16 sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">{t("title")}</h1>
         <p className="mt-3 text-sm text-[var(--body)]">{t("body")}</p>

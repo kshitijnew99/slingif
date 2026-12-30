@@ -19,7 +19,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const t = await getTranslations({ locale, namespace: "contactPage" });
 
   return (
-    <PublicShell>
+    <PublicShell bgClassName="bg-white">
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">{t("title")}</h1>
         <p className="mt-4">
