@@ -43,10 +43,10 @@ export function PublicHeader() {
         <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           <LanguageSwitcher />
           <Show when="signed-out">
-            <Link href="/login" className="whitespace-nowrap text-sm font-semibold text-[var(--ink)]">
+            <Link href="/login" rel="nofollow" className="whitespace-nowrap text-sm font-semibold text-[var(--ink)]">
               {t("signIn")}
             </Link>
-            <Link href="/signup" className="whitespace-nowrap rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+            <Link href="/signup" rel="nofollow" className="whitespace-nowrap rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
               {t("startFree")}
             </Link>
           </Show>
@@ -85,8 +85,8 @@ export function PublicHeader() {
               )
             ))}
             <Show when="signed-out">
-              <Link href="/login">{t("signIn")}</Link>
-              <Link href="/signup" className="rounded-full bg-[var(--blue)] px-4 py-2 text-center font-semibold text-white">
+              <Link href="/login" rel="nofollow">{t("signIn")}</Link>
+              <Link href="/signup" rel="nofollow" className="rounded-full bg-[var(--blue)] px-4 py-2 text-center font-semibold text-white">
                 {t("startFree")}
               </Link>
             </Show>
@@ -158,8 +158,8 @@ export function PublicFooter() {
             <div>
               <div className="slingif-footer-heading">{t("account")}</div>
               <div className="slingif-footer-links">
-                <Link href="/signup">{t("startFree")}</Link>
-                <Link href="/login">{t("signIn")}</Link>
+                <Link href="/signup" rel="nofollow">{t("startFree")}</Link>
+                <Link href="/login" rel="nofollow">{t("signIn")}</Link>
               </div>
             </div>
           </div>

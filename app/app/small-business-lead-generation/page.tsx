@@ -48,6 +48,7 @@ export default function SmallBusinessLeadGenerationPage() {
   return (
     <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
+      <main>
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />
         <h1 className="font-display text-4xl text-[var(--ink)]">Small business lead generation</h1>
@@ -58,7 +59,7 @@ export default function SmallBusinessLeadGenerationPage() {
           </Link>{" "}
           that already have customer reviews but still lack a working website.
         </p>
-        <PageArt src="/brand/page-small-business-lead-gen.webp" alt="A funnel filtering local businesses without websites while a slingshot launches a website demo" />
+        <PageArt src="/brand/page-small-business-lead-gen.webp" width={1920} height={1280} priority alt="A funnel filtering local businesses without websites while a slingshot launches a website demo" />
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">Why no website leads convert faster for agencies and freelancers</h2>
         <p className="mt-3">
@@ -116,6 +117,7 @@ export default function SmallBusinessLeadGenerationPage() {
           ]}
         />
       </article>
+      </main>
     </PublicShell>
   );
 }

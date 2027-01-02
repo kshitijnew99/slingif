@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PublicShell } from "@/components/marketing/PublicChrome";
 import { PageArt } from "@/components/marketing/PageArt";
+import { JsonLd, breadcrumbListSchema } from "@/components/marketing/SeoPageBlocks";
 import { pageMeta } from "@/lib/page-meta";
 import { brand } from "@/lib/brand";
 
@@ -14,11 +15,28 @@ export const metadata = pageMeta(
 export default function RefundPolicyPage() {
   return (
     <PublicShell bgClassName="bg-white">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            breadcrumbListSchema([
+              { name: "Home", path: "/" },
+              { name: "Refund & Cancellation Policy", path: "/refund-policy" },
+            ]),
+          ],
+        }}
+      />
+      <main>
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <h1 className="font-display text-4xl text-[var(--ink)]">Refund &amp; Cancellation Policy</h1>
-        <p className="mt-2 text-sm text-[var(--muted-ink)]">Last updated 23 December 2026</p>
+        <p className="mt-2 text-sm text-[var(--muted-ink)]">
+          Last updated <time dateTime="2026-12-23">23 December 2026</time>
+        </p>
         <PageArt
           src="/brand/page-refund-policy.webp"
+          width={2000}
+          height={1047}
+          priority
           alt="A clay shield with a check mark, refund coin, calendar, email, and shop beside a figure holding a slingshot"
         />
 
@@ -34,9 +52,7 @@ export default function RefundPolicyPage() {
           <h2 className="font-display text-2xl text-[var(--ink)]">2. Subscription cancellation</h2>
           <p className="mt-2">
             You can cancel your subscription at any time from your workspace at{" "}
-            <Link href="/app/settings/billing" className="font-semibold text-[var(--blue)] hover:underline">
-              Settings → Billing
-            </Link>{" "}
+            <strong className="font-semibold text-[var(--ink)]">Settings → Billing</strong>{" "}
             or through the Dodo Payments customer portal link. Cancellation stops future renewals immediately, and your paid plan remains active until the end of the current paid billing period.
           </p>
         </section>
@@ -81,6 +97,7 @@ export default function RefundPolicyPage() {
           </p>
         </section>
       </article>
+      </main>
     </PublicShell>
   );
 }

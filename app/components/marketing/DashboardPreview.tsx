@@ -22,13 +22,13 @@ const TABS = [
 
 type TabId = (typeof TABS)[number]["id"];
 
-const TAB_ART_SRC: Record<TabId, string> = {
-  Home: "/brand/preview-home.jpg",
-  Scrape: "/brand/preview-find.jpg",
-  Audit: "/brand/preview-audit.jpg",
-  Rank: "/brand/preview-rank.jpg",
-  Build: "/brand/preview-build.jpg",
-  Outreach: "/brand/preview-outreach.png",
+const TAB_ART: Record<TabId, { src: string; width: number; height: number }> = {
+  Home: { src: "/brand/preview-home.webp", width: 1024, height: 559 },
+  Scrape: { src: "/brand/preview-find.webp", width: 1024, height: 560 },
+  Audit: { src: "/brand/preview-audit.webp", width: 1024, height: 559 },
+  Rank: { src: "/brand/preview-rank.webp", width: 1024, height: 682 },
+  Build: { src: "/brand/preview-build.webp", width: 1024, height: 562 },
+  Outreach: { src: "/brand/preview-outreach.webp", width: 2080, height: 1136 },
 };
 
 export function DashboardPreview() {
@@ -51,7 +51,7 @@ export function DashboardPreview() {
     : 0;
   const totalLost = Object.values(audits).reduce((sum, audit) => sum + (audit?.estLostRevenuePerMonth ?? 0), 0);
   const panelRef = useRef<HTMLDivElement>(null);
-  const art = { src: TAB_ART_SRC[tab], alt: t(`tabAlt.${tab}`) };
+  const art = { ...TAB_ART[tab], alt: t(`tabAlt.${tab}`) };
 
   useEffect(() => {
     const el = panelRef.current;
@@ -191,7 +191,7 @@ export function DashboardPreview() {
                   </table>
                 </div>
                 <aside className="min-w-0 border-t border-[#eceff3] pt-4 lg:border-t-0 lg:ps-5 lg:pt-3">
-                  <img src={art.src} alt={art.alt} className="h-36 w-full object-contain" />
+                  <img src={art.src} alt={art.alt} width={art.width} height={art.height} className="h-36 w-full object-contain" />
                   <div className="mt-3 border-t border-[#eceff3] pt-3 text-xs font-semibold text-[#7b8796]">{t("topProspect")}</div>
                   <div className="mt-1 text-sm font-semibold text-[var(--ink)]">{top?.name}</div>
                   <p className="mt-1 text-xs leading-relaxed text-[#5c6b7e]">{top?.audit.biggestGap}</p>
@@ -270,7 +270,7 @@ export function DashboardPreview() {
                   </table>
                 </div>
               </div>
-              <img src={art.src} alt={art.alt} className="mt-4 hidden h-40 w-full object-contain lg:mt-3 lg:block lg:ps-5" />
+              <img src={art.src} alt={art.alt} width={art.width} height={art.height} className="mt-4 hidden h-40 w-full object-contain lg:mt-3 lg:block lg:ps-5" />
             </div>
           )}
 
@@ -292,7 +292,7 @@ export function DashboardPreview() {
                 </div>
                 <AuditLeadIndex leads={leads} audits={audits} selectedId={auditSelectedId} onSelect={setAuditSelectedId} />
               </div>
-              <img src={art.src} alt={art.alt} className="mt-4 hidden h-40 w-full object-contain lg:mt-3 lg:block lg:ps-5" />
+              <img src={art.src} alt={art.alt} width={art.width} height={art.height} className="mt-4 hidden h-40 w-full object-contain lg:mt-3 lg:block lg:ps-5" />
             </div>
           )}
 
@@ -358,7 +358,7 @@ export function DashboardPreview() {
                   </table>
                 </div>
               </div>
-              <img src={art.src} alt={art.alt} className="mt-4 hidden h-40 w-full object-contain lg:mt-3 lg:block lg:ps-5" />
+              <img src={art.src} alt={art.alt} width={art.width} height={art.height} className="mt-4 hidden h-40 w-full object-contain lg:mt-3 lg:block lg:ps-5" />
             </div>
           )}
 
@@ -372,7 +372,7 @@ export function DashboardPreview() {
                   <span className="inline-flex rounded-full bg-[var(--blue)] px-4 py-2 text-sm font-semibold text-white">{t("openDemo")}</span>
                 </div>
               </div>
-              <img src={art.src} alt={art.alt} className="mt-4 h-44 w-full object-contain lg:mt-4 lg:ps-5" />
+              <img src={art.src} alt={art.alt} width={art.width} height={art.height} className="mt-4 h-44 w-full object-contain lg:mt-4 lg:ps-5" />
             </div>
           )}
 
@@ -391,7 +391,7 @@ Live demo dekhiye (30 seconds):
 [your-demo-link]`}
                 </pre>
               </div>
-              <img src={art.src} alt={art.alt} className="mt-4 hidden h-40 w-full object-contain lg:mt-4 lg:block lg:ps-5" />
+              <img src={art.src} alt={art.alt} width={art.width} height={art.height} className="mt-4 hidden h-40 w-full object-contain lg:mt-4 lg:block lg:ps-5" />
             </div>
           )}
         </div>

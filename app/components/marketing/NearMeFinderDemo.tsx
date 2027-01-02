@@ -118,7 +118,7 @@ export function NearMeFinderDemo() {
         {active && (
           <aside className="rounded-[20px] border border-[var(--line)] bg-white p-5">
             <div className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-ink)]">Sample audit & pitch</div>
-            <h3 className="mt-1 font-display text-2xl text-[var(--ink)]">{active.name}</h3>
+            <h2 className="mt-1 font-display text-2xl text-[var(--ink)]">{active.name}</h2>
             <p className="mt-2 text-sm text-[var(--body)]">{active.audit.biggestGap}</p>
             <div className="mt-3 rounded-xl bg-[var(--cream)] p-3 text-sm">
               <div className="font-semibold text-[var(--ink)]">

@@ -44,13 +44,14 @@ export default function HowToFindBusinessesPlaybook() {
   return (
     <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
+      <main>
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />
         <h1 className="font-display text-4xl text-[var(--ink)]">How to find businesses without websites</h1>
         <p className="mt-4">
           Finding no-website leads works best when you treat it as a tight neighbourhood filter rather than a giant citywide scrape. Below is the exact workflow used inside Slingif—from choosing a niche and locality to auditing each listing before writing a single outreach message.
         </p>
-        <PageArt src="/brand/page-playbook-find-businesses.webp" alt="A clay figure inspecting neighbourhood shop pins with a magnifying glass and checklist" />
+        <PageArt src="/brand/page-playbook-find-businesses.webp" width={1920} height={1280} priority alt="A clay figure inspecting neighbourhood shop pins with a magnifying glass and checklist" />
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">1. Pair one high-trust niche with one locality</h2>
         <p className="mt-3">
@@ -90,6 +91,7 @@ export default function HowToFindBusinessesPlaybook() {
           ]}
         />
       </article>
+      </main>
     </PublicShell>
   );
 }

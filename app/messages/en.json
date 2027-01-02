@@ -36,8 +36,8 @@
       ]
     },
     "about": {
-      "title": "About us",
-      "description": "Slingif helps freelancers find local businesses without websites and prepare a demo-first pitch.",
+      "title": "About Us — Local Web Design Lead Finder",
+      "description": "Slingif helps freelance web designers find local businesses without websites, review audit gaps, and prepare a demo-first outreach pitch.",
       "keywords": [
         "about Slingif",
         "web design lead finder",
@@ -45,16 +45,16 @@
       ]
     },
     "contact": {
-      "title": "Contact us",
-      "description": "Contact Slingif about the product, an account, or a question.",
+      "title": "Contact Us — Support, Billing & Help",
+      "description": "Contact the Slingif team with questions about the lead finder, free tools, billing, your account, or partnership requests anytime.",
       "keywords": [
         "contact Slingif",
         "Slingif support"
       ]
     },
     "demo": {
-      "title": "Demo",
-      "description": "Walk through the seeded Bandra dentist run.",
+      "title": "Interactive Demo — Bandra Dentist Lead Run",
+      "description": "Walk through a seeded Bandra dentist lead run to see how Slingif scores local businesses, audits gaps, and drafts a demo-first pitch.",
       "keywords": [
         "Slingif demo",
         "local business leads demo",
@@ -62,8 +62,8 @@
       ]
     },
     "tools": {
-      "title": "Free tools",
-      "description": "Website audit preview, lost-revenue calculator, and WhatsApp pitch generator.",
+      "title": "Free Tools for Web Design Lead Generation",
+      "description": "Try Slingif's free website audit preview, lost-revenue calculator, and WhatsApp pitch generator to turn local business leads into clients.",
       "keywords": [
         "free website audit tool",
         "lost revenue calculator",
@@ -71,8 +71,8 @@
       ]
     },
     "websiteAudit": {
-      "title": "Website audit",
-      "description": "Audit a business website with the same rules as the pipeline.",
+      "title": "Free Website Audit Tool for Local Leads",
+      "description": "Audit any local business website with the same rules as Slingif's pipeline to spot speed, mobile, SEO, and conversion gaps fast.",
       "keywords": [
         "website audit tool",
         "local business website audit",
@@ -80,16 +80,16 @@
       ]
     },
     "calculator": {
-      "title": "Lost revenue calculator",
-      "description": "Estimate monthly lost revenue from reviews and website presence.",
+      "title": "Lost Revenue Calculator for Local Businesses",
+      "description": "Estimate monthly lost revenue for any local business from its Google review count, rating, and missing or weak website presence.",
       "keywords": [
         "lost revenue calculator",
         "missing website revenue estimate"
       ]
     },
     "pitchGenerator": {
-      "title": "Pitch generator",
-      "description": "Draft a WhatsApp first message from a business name, rating, reviews, and gap.",
+      "title": "WhatsApp Pitch Generator for Web Designers",
+      "description": "Draft a personalized WhatsApp first message using a business name, rating, review count, and biggest website gap in seconds.",
       "keywords": [
         "WhatsApp pitch generator",
         "web design outreach template",
@@ -97,11 +97,11 @@
       ]
     },
     "privacy": {
-      "title": "Privacy",
+      "title": "Privacy Policy — Data & Billing Practices",
       "description": "How Slingif handles account data, public business listings, and subscription billing processed by Dodo Payments as Merchant of Record."
     },
     "terms": {
-      "title": "Terms",
+      "title": "Terms of Service — Account & Billing Rules",
       "description": "Terms for using Slingif, including account responsibilities, outreach rules, and subscriptions billed via Dodo Payments (Merchant of Record)."
     }
   },
@@ -551,7 +551,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "WhatsApp pitch structure",
-        "description": "How a first WhatsApp message uses the business name, reviews, and one gap.",
+        "description": "How to write a concise first WhatsApp message using the business name, Google reviews, one specific gap, and a demo offer.",
         "alt": "A phone with message bubbles, follow-up calendars, and a map of local shops",
         "sections": [
           {
@@ -582,7 +582,7 @@
       },
       "picking-a-niche-and-city": {
         "title": "Picking a niche and city",
-        "description": "How to choose a niche and a locality before the first scrape.",
+        "description": "How to pick a high-value local niche and neighborhood before scraping so every lead run yields stronger website prospects.",
         "alt": "A map of local shops marked for a niche and a city",
         "sections": [
           {
@@ -613,7 +613,7 @@
       },
       "pricing-the-website-offer": {
         "title": "Pricing your website offer",
-        "description": "How the one-time website price sits apart from the tool, and how to say it.",
+        "description": "How to keep your one-time client website price separate from your tool subscription, and how to present it clearly on a call.",
         "alt": "A price tag, coins, and a handshake beside a local shop",
         "sections": [
           {

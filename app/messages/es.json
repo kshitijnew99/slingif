@@ -2,7 +2,7 @@
   "meta": {
     "home": {
       "title": "Slingif — Cómo encontrar negocios sin página web cerca de ti",
-      "description": "Cómo encontrar negocios sin página web cerca de ti: analiza oportunidades locales y redacta un mensaje con demo gratuita para dentistas, salones, clínicas y más.",
+      "description": "Cómo encontrar negocios sin página web cerca de ti: analiza leads locales y redacta un mensaje con demo gratuita para dentistas, salones, clínicas y más.",
       "keywords": [
         "cómo encontrar negocios sin página web",
         "encontrar negocios sin sitio web",
@@ -20,8 +20,8 @@
       ]
     },
     "about": {
-      "title": "Sobre nosotros",
-      "description": "Slingif ayuda a freelancers a encontrar negocios locales sin sitio web y preparar un pitch con demo gratuita.",
+      "title": "Sobre nosotros — Leads de diseño web",
+      "description": "Slingif ayuda a freelancers de diseño web a encontrar negocios locales sin sitio web, detectar carencias y preparar una propuesta con demo.",
       "keywords": [
         "sobre Slingif",
         "buscador de clientes diseño web",
@@ -29,16 +29,16 @@
       ]
     },
     "contact": {
-      "title": "Contacto",
-      "description": "Contacta con Slingif sobre el producto, una cuenta o cualquier consulta.",
+      "title": "Contacto — Soporte, cuenta y consultas",
+      "description": "Contacta con el equipo de Slingif para dudas sobre el producto, herramientas gratuitas, facturación o la gestión de tu cuenta.",
       "keywords": [
         "contacto Slingif",
         "soporte Slingif"
       ]
     },
     "demo": {
-      "title": "Demo",
-      "description": "Recorre la búsqueda de ejemplo de dentistas en Bandra.",
+      "title": "Demostración interactiva: dentistas Bandra",
+      "description": "Recorre la búsqueda de ejemplo de dentistas en Bandra y descubre cómo Slingif puntúa leads locales, detecta fallos y prepara el mensaje.",
       "keywords": [
         "demo Slingif",
         "demo leads locales",
@@ -46,8 +46,8 @@
       ]
     },
     "tools": {
-      "title": "Herramientas gratuitas",
-      "description": "Auditoría web, calculadora de ingresos perdidos y generador de pitch por WhatsApp.",
+      "title": "Herramientas gratuitas para captar clientes",
+      "description": "Usa gratis la auditoría web, la calculadora de ingresos perdidos y el generador de mensajes por WhatsApp para contactar negocios locales.",
       "keywords": [
         "auditoría web gratis",
         "calculadora ingresos perdidos",
@@ -55,8 +55,8 @@
       ]
     },
     "websiteAudit": {
-      "title": "Auditoría web",
-      "description": "Audita el sitio web de un negocio con las mismas reglas del flujo principal.",
+      "title": "Auditoría web gratuita para negocios locales",
+      "description": "Audita el sitio web de cualquier negocio local con las mismas reglas del flujo principal para detectar fallos móviles, SEO y velocidad.",
       "keywords": [
         "auditoría sitio web",
         "revisar web negocio local",
@@ -64,27 +64,27 @@
       ]
     },
     "calculator": {
-      "title": "Calculadora de ingresos perdidos",
-      "description": "Estima las rupias mensuales perdidas según reseñas y presencia web.",
+      "title": "Calculadora de ingresos perdidos sin web",
+      "description": "Estima los ingresos mensuales perdidos de un negocio local según sus reseñas de Google, su valoración y la ausencia de página web.",
       "keywords": [
         "calculadora ingresos perdidos",
         "impacto sin sitio web"
       ]
     },
     "pitchGenerator": {
-      "title": "Generador de pitch",
-      "description": "Redacta un primer mensaje de WhatsApp con el nombre, valoración, reseñas y brecha.",
+      "title": "Generador de mensajes de WhatsApp para webs",
+      "description": "Redacta un primer mensaje de WhatsApp personalizado con el nombre del negocio, su valoración, reseñas y principal carencia digital.",
       "keywords": [
         "generador pitch WhatsApp",
         "plantilla prospección diseño web"
       ]
     },
     "privacy": {
-      "title": "Privacidad",
+      "title": "Política de privacidad y uso de datos",
       "description": "Cómo gestiona Slingif los datos de cuenta, fichas públicas de negocios y la facturación procesada por Dodo Payments como Merchant of Record."
     },
     "terms": {
-      "title": "Términos y condiciones",
+      "title": "Términos y condiciones de uso del sitio",
       "description": "Términos de uso de Slingif: cuenta, uso de directorios públicos, envíos y suscripciones facturadas mediante Dodo Payments (Merchant of Record)."
     }
   },
@@ -534,7 +534,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "Estructura del mensaje por WhatsApp",
-        "description": "Cómo usar el nombre del negocio, reseñas y una brecha en el primer mensaje.",
+        "description": "Cómo estructurar un primer mensaje breve de WhatsApp con el nombre del negocio, sus reseñas en Google y una mejora concreta con demo.",
         "alt": "Teléfono con burbujas de mensaje, calendarios y mapa de comercios",
         "sections": [
           {
@@ -565,7 +565,7 @@
       },
       "picking-a-niche-and-city": {
         "title": "Elegir nicho y ciudad",
-        "description": "Cómo seleccionar sector y zona antes de extraer fichas.",
+        "description": "Cómo seleccionar un sector rentable y una zona concreta antes de extraer fichas para obtener clientes locales con mayor potencial.",
         "alt": "Mapa de comercios marcados por nicho y ciudad",
         "sections": [
           {
@@ -596,7 +596,7 @@
       },
       "pricing-the-website-offer": {
         "title": "Cómo presentar tu oferta web",
-        "description": "Cómo separar el precio de tu servicio del coste de la herramienta.",
+        "description": "Cómo separar el precio único de tu servicio de diseño web del coste mensual de la herramienta y cómo explicarlo con claridad al cliente.",
         "alt": "Etiqueta de precio y monedas junto a un comercio local",
         "sections": [
           {

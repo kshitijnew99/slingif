@@ -21,8 +21,9 @@ const NON_LOCALIZED_EXACT = new Set([
   "/sitemap.xml",
   "/sitemap-index.xml",
   "/robots.txt",
+  "/llms.txt",
+  "/llms-full.txt",
   "/manifest.webmanifest",
-  "/opengraph-image",
   "/icon.svg",
   "/404",
   "/500",
@@ -44,15 +45,20 @@ function isNoindexPath(pathname: string): boolean {
   return NOINDEX_EXACT.has(pathname) || NOINDEX_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
+function stripEnPrefix(pathname: string): string | null {
+  if (pathname === "/en" || pathname === "/en/") return "/";
+  if (pathname.startsWith("/en/")) {
+    // Collapse repeated leading slashes so /en//evil.com can never become a protocol-relative redirect.
+    const stripped = pathname.slice(3).replace(/^\/+/, "/").replace(/\/+$/, "");
+    return stripped || "/";
+  }
+  return null;
+}
+
 const handleAuthAndIntl = clerkMiddleware((_auth, req) => {
   const { pathname } = req.nextUrl;
   if (shouldLocalize(pathname)) {
     return intlMiddleware(req);
-  }
-  if (isNoindexPath(pathname)) {
-    const res = NextResponse.next();
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return res;
   }
 });
 
@@ -154,10 +160,13 @@ function secureNextLocaleCookie(headers: Headers): void {
   }
 }
 
-function setSecurityHeaders(headers: Headers, isHttps: boolean): void {
+function setSecurityHeaders(headers: Headers, isHttps: boolean, noindex: boolean): void {
   if (isHttps) {
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     secureNextLocaleCookie(headers);
+  }
+  if (noindex) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   headers.set("X-Frame-Options", "DENY");
   headers.set("X-Content-Type-Options", "nosniff");
@@ -167,13 +176,13 @@ function setSecurityHeaders(headers: Headers, isHttps: boolean): void {
   headers.set("Content-Security-Policy-Report-Only", REPORT_ONLY_CSP);
 }
 
-function applySecurityHeaders(res: Response, isHttps: boolean): Response {
+function applySecurityHeaders(res: Response, isHttps: boolean, noindex = false): Response {
   try {
-    setSecurityHeaders(res.headers, isHttps);
+    setSecurityHeaders(res.headers, isHttps, noindex);
     return res;
   } catch {
     const headers = new Headers(res.headers);
-    setSecurityHeaders(headers, isHttps);
+    setSecurityHeaders(headers, isHttps, noindex);
     return new Response(res.body, {
       status: res.status,
       statusText: res.statusText,
@@ -188,19 +197,28 @@ export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   const rawProto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
   const proto = rawProto.split(",")[0].trim().toLowerCase();
   const isHttps = proto === "https";
+  const enTarget = stripEnPrefix(req.nextUrl.pathname);
+  const noindex = isNoindexPath(req.nextUrl.pathname) || (enTarget !== null && isNoindexPath(enTarget));
 
   if (hostname === "www.slingif.com" || (hostname === "slingif.com" && proto === "http")) {
-    const target = new URL(`${req.nextUrl.pathname}${req.nextUrl.search}`, PRODUCTION_ORIGIN);
-    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps);
+    const targetPath = enTarget ?? req.nextUrl.pathname;
+    const target = new URL(`${targetPath}${req.nextUrl.search}`, PRODUCTION_ORIGIN);
+    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps, noindex);
+  }
+
+  if (enTarget !== null) {
+    const origin = hostname === "slingif.com" ? PRODUCTION_ORIGIN : req.url;
+    const target = new URL(`${enTarget}${req.nextUrl.search}`, origin);
+    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps, noindex);
   }
 
   const blocked = guardApiMutation(req);
   if (blocked) {
-    return applySecurityHeaders(blocked, isHttps);
+    return applySecurityHeaders(blocked, isHttps, noindex);
   }
 
   const res = await handleAuthAndIntl(req, event);
-  return applySecurityHeaders(res ?? NextResponse.next(), isHttps);
+  return applySecurityHeaders(res ?? NextResponse.next(), isHttps, noindex);
 }
 
 export const config = {

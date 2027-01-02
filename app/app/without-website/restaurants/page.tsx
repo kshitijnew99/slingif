@@ -26,7 +26,7 @@ const BREADCRUMBS = [
 ] as const;
 
 export const metadata = pageMeta(
-  "Restaurants without websites — leads for web designers",
+  "Restaurants without websites — web design leads",
   "How web designers find restaurants without websites on Google Maps, spot high-impact menu and table-booking gaps, and pitch a mobile-first restaurant demo.",
   "/without-website/restaurants",
   {
@@ -44,6 +44,7 @@ export default function RestaurantsWithoutWebsitePage() {
   return (
     <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
+      <main>
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />
         <h1 className="font-display text-4xl text-[var(--ink)]">Restaurants without websites — leads for web designers</h1>
@@ -54,7 +55,7 @@ export default function RestaurantsWithoutWebsitePage() {
           </Link>
           .
         </p>
-        <PageArt src="/brand/page-niche-restaurants.webp" alt="A local restaurant beside a glowing mobile menu demo launched by a slingshot" />
+        <PageArt src="/brand/page-niche-restaurants.webp" width={1920} height={1280} priority alt="A local restaurant beside a glowing mobile menu demo launched by a slingshot" />
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">What the restaurant audit looks for</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
@@ -113,6 +114,7 @@ Pasand aaye toh YES reply kar dijiye.`}
           ]}
         />
       </article>
+      </main>
     </PublicShell>
   );
 }

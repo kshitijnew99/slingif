@@ -44,6 +44,7 @@ export default function HowToGetWebDesignClientsPlaybook() {
   return (
     <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
+      <main>
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />
         <h1 className="font-display text-4xl text-[var(--ink)]">How to get web design clients</h1>
@@ -54,7 +55,7 @@ export default function HowToGetWebDesignClientsPlaybook() {
           </Link>{" "}
           who already have customers, pointing to one clear gap, and letting them click a live demo tailored to their shop.
         </p>
-        <PageArt src="/brand/page-playbook-web-clients.webp" alt="A web designer and local shop owner shaking hands beside a demo preview and WhatsApp bubble" />
+        <PageArt src="/brand/page-playbook-web-clients.webp" width={1920} height={1280} priority alt="A web designer and local shop owner shaking hands beside a demo preview and WhatsApp bubble" />
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">Step 1: Start with proof the owner recognises</h2>
         <p className="mt-3">
@@ -86,6 +87,7 @@ export default function HowToGetWebDesignClientsPlaybook() {
           ]}
         />
       </article>
+      </main>
     </PublicShell>
   );
 }

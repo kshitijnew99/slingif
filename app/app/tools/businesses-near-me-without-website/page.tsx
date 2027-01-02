@@ -45,6 +45,7 @@ export default function NearMeFinderPage() {
   return (
     <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
+      <main>
       <div className="mx-auto max-w-[1160px] px-4 py-16 sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />
         <h1 className="font-display text-4xl text-[var(--ink)]">Businesses without websites near me</h1>
@@ -61,7 +62,7 @@ export default function NearMeFinderPage() {
         </p>
 
         <div className="mx-auto max-w-3xl">
-          <PageArt src="/brand/page-near-me-finder.webp" alt="A magnifying glass and slingshot scanning neighbourhood shops with missing or broken websites" />
+          <PageArt src="/brand/page-near-me-finder.webp" width={1920} height={1280} priority alt="A magnifying glass and slingshot scanning neighbourhood shops with missing or broken websites" />
         </div>
 
         <div className="mt-8">
@@ -80,6 +81,7 @@ export default function NearMeFinderPage() {
           />
         </div>
       </div>
+      </main>
     </PublicShell>
   );
 }

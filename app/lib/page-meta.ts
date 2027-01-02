@@ -49,10 +49,14 @@ export function pageMeta(
     title: opts.rawTitle ? { absolute: title } : title,
     description,
     ...(opts.keywords?.length ? { keywords: opts.keywords } : {}),
-    alternates: {
-      canonical,
-      ...(index ? { languages: hreflangLanguages(path, opts.englishOnly) } : {}),
-    },
+    ...(index
+      ? {
+          alternates: {
+            canonical,
+            languages: hreflangLanguages(path, opts.englishOnly),
+          },
+        }
+      : {}),
     robots: index ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       type: "website",
@@ -62,13 +66,13 @@ export function pageMeta(
       siteName: SITE_NAME,
       title: fullTitle,
       description,
-      images: [{ url: brand.heroImage, alt: `${brand.name}: ${brand.tagline}` }],
+      images: [{ url: brand.ogImage, width: 1200, height: 630, alt: `${brand.name}: ${brand.tagline}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [brand.heroImage],
+      images: [brand.ogImage],
     },
   };
 }

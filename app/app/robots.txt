@@ -5,5 +5,4 @@ Disallow: /app/
 Disallow: /api
 Disallow: /api/
 
-Host: slingif.com
 Sitemap: https://slingif.com/sitemap.xml

@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "Slingif — Unternehmen ohne Website finden & Webdesign Kunden gewinnen",
-      "description": "Unternehmen ohne Website finden und Webdesign Kunden gewinnen: Prüfe lokale Leads und erstelle einen Demo-Pitch für Zahnärzte, Salons, Praxen und weitere Branchen.",
+      "title": "Slingif — Unternehmen ohne Website in deiner Nähe finden",
+      "description": "Unternehmen ohne Website finden: Prüfe lokale Leads und erstelle einen Demo-Pitch für Zahnärzte, Salons, Praxen und weitere Branchen in deiner Nähe.",
       "keywords": [
         "Unternehmen ohne Website finden",
         "Firmen ohne Website in meiner Nähe",
@@ -17,67 +17,67 @@
       ]
     },
     "about": {
-      "title": "Über uns",
-      "description": "Slingif hilft Freelancern, lokale Geschäfte ohne Website zu finden und einen Demo-Pitch vorzubereiten.",
+      "title": "Über uns — Lokale Webdesign-Leadsuche",
+      "description": "Slingif hilft Webdesign-Freelancern, lokale Unternehmen ohne Website zu finden, Lücken zu prüfen und überzeugende Demo-Pitches vorzubereiten.",
       "keywords": [
         "über Slingif",
         "Webdesign Akquise Tool"
       ]
     },
     "contact": {
-      "title": "Kontakt",
-      "description": "Kontaktiere Slingif bei Fragen zum Produkt oder deinem Konto.",
+      "title": "Kontakt — Support, Konto & Anfragen",
+      "description": "Kontaktiere das Slingif-Team bei Fragen zum Produkt, zu kostenlosen Tools, zur Abrechnung oder rund um die Verwaltung deines Kontos.",
       "keywords": [
         "Slingif Kontakt",
         "Slingif Support"
       ]
     },
     "demo": {
-      "title": "Demo",
-      "description": "Sieh dir den Beispiel-Durchlauf für Zahnärzte in Bandra an.",
+      "title": "Interaktive Demo: Zahnärzte in Bandra",
+      "description": "Sieh dir den Beispiel-Durchlauf für Zahnärzte in Bandra an und erlebe, wie Slingif lokale Leads bewertet, prüft und Pitches entwirft.",
       "keywords": [
         "Slingif Demo",
         "lokale Leads Beispiel"
       ]
     },
     "tools": {
-      "title": "Kostenlose Tools",
-      "description": "Website-Audit, Umsatzverlust-Rechner und WhatsApp-Pitch-Generator.",
+      "title": "Kostenlose Tools für Webdesign-Akquise",
+      "description": "Nutze Website-Audit, Umsatzverlust-Rechner und WhatsApp-Pitch-Generator kostenlos, um lokale Betriebe gezielt als Kunden zu gewinnen.",
       "keywords": [
         "Website Audit kostenlos",
         "WhatsApp Pitch Generator"
       ]
     },
     "websiteAudit": {
-      "title": "Website-Audit",
-      "description": "Prüfe eine Unternehmens-Website nach denselben Regeln wie im Workflow.",
+      "title": "Kostenloses Website-Audit für Betriebe",
+      "description": "Prüfe eine Unternehmens-Website nach denselben Regeln wie im Workflow und finde Schwächen bei Tempo, Mobilansicht und SEO in Sekunden.",
       "keywords": [
         "Website Audit Tool",
         "PageSpeed Check"
       ]
     },
     "calculator": {
-      "title": "Umsatzverlust-Rechner",
-      "description": "Schätze monatliche Einbußen anhand von Bewertungen und Website-Status.",
+      "title": "Umsatzverlust-Rechner für lokale Firmen",
+      "description": "Schätze monatliche Umsatzverluste lokaler Betriebe anhand von Google-Bewertungen, Durchschnittsnote und fehlender oder schwacher Website.",
       "keywords": [
         "Umsatzverlust Rechner",
         "Website ROI Schätzung"
       ]
     },
     "pitchGenerator": {
-      "title": "Pitch-Generator",
-      "description": "Erstelle eine erste WhatsApp-Nachricht aus Name, Bewertung, Rezensionen und Lücke.",
+      "title": "WhatsApp-Pitch-Generator für Webdesign",
+      "description": "Erstelle in Sekunden eine persönliche erste WhatsApp-Nachricht aus Firmenname, Bewertung, Rezensionszahl und der größten Website-Lücke.",
       "keywords": [
         "WhatsApp Akquise Vorlage",
         "Webdesign Pitch Generator"
       ]
     },
     "privacy": {
-      "title": "Datenschutz",
+      "title": "Datenschutzerklärung & Datenverarbeitung",
       "description": "Wie Slingif Kontodaten, öffentliche Firmeneinträge und über Dodo Payments als Merchant of Record abgewickelte Abonnements verarbeitet."
     },
     "terms": {
-      "title": "Nutzungsbedingungen",
+      "title": "Nutzungsbedingungen & Abrechnungsregeln",
       "description": "Nutzungsbedingungen für Slingif: Konto, öffentliche Geschäftsdaten, Outreach-Regeln und Abos über Dodo Payments (Merchant of Record)."
     }
   },
@@ -527,7 +527,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "WhatsApp-Pitch-Struktur",
-        "description": "Name, Bewertungen und eine Lücke in der ersten Nachricht.",
+        "description": "So baust du eine kurze erste WhatsApp-Nachricht aus Firmenname, Google-Bewertungen, einer konkreten Schwachstelle und deinem Demo-Angebot.",
         "alt": "Smartphone mit Nachrichten und Karte",
         "sections": [
           {
@@ -558,7 +558,7 @@
       },
       "picking-a-niche-and-city": {
         "title": "Nische und Stadt wählen",
-        "description": "Branche und Stadtteil richtig eingrenzen.",
+        "description": "So wählst du vor der Suche die passende Branche und Region aus, damit deine Lead-Listen deutlich stärkere Webdesign-Kandidaten liefern.",
         "alt": "Karte mit lokalen Geschäften",
         "sections": [
           {
@@ -589,7 +589,7 @@
       },
       "pricing-the-website-offer": {
         "title": "Dein Website-Angebot richtig platzieren",
-        "description": "Tool-Preis und Kundenangebot sauber trennen.",
+        "description": "So trennst du den Einmalpreis deines Website-Angebots sauber von den Tool-Kosten und kommunizierst deinen Wert klar im Kundengespräch.",
         "alt": "Preisschild neben einem lokalen Geschäft",
         "sections": [
           {

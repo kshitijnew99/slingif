@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "Slingif — Trouver des entreprises sans site internet | Prospecter par niche",
-      "description": "Trouvez des entreprises sans site internet près de vous, auditez les lacunes et rédigez une approche avec démo gratuite pour dentistes, salons, cliniques et commerces locaux.",
+      "title": "Slingif — Entreprises sans site internet près de vous",
+      "description": "Trouvez des entreprises sans site internet près de vous, auditez leurs lacunes et rédigez une approche avec démo pour dentistes, salons et cliniques.",
       "keywords": [
         "trouver des entreprises sans site internet",
         "entreprise sans site internet",
@@ -19,32 +19,32 @@
       ]
     },
     "about": {
-      "title": "À propos",
-      "description": "Slingif aide les freelances à trouver des commerces locaux sans site internet et à préparer une approche avec démo.",
+      "title": "À propos — Prospecteur de leads locaux",
+      "description": "Slingif aide les freelances web à trouver des commerces locaux sans site internet, analyser leurs lacunes et préparer une approche avec démo.",
       "keywords": [
         "à propos de Slingif",
         "outil prospection freelance web"
       ]
     },
     "contact": {
-      "title": "Contact",
-      "description": "Contactez Slingif au sujet du produit, d'un compte ou d'une question.",
+      "title": "Contact — Aide, compte et support",
+      "description": "Contactez l'équipe Slingif pour toute question sur le produit, les outils gratuits, votre abonnement ou la gestion de votre compte.",
       "keywords": [
         "contacter Slingif",
         "support Slingif"
       ]
     },
     "demo": {
-      "title": "Démo",
-      "description": "Parcourez l'exemple préchargé des dentistes à Bandra.",
+      "title": "Démo interactive : dentistes à Bandra",
+      "description": "Parcourez l'exemple préchargé des dentistes à Bandra pour voir comment Slingif classe les leads, audite les sites et prépare un pitch.",
       "keywords": [
         "démo Slingif",
         "exemple prospection locale"
       ]
     },
     "tools": {
-      "title": "Outils gratuits",
-      "description": "Audit de site internet, calculateur de manque à gagner et générateur de message WhatsApp.",
+      "title": "Outils gratuits de prospection web locale",
+      "description": "Utilisez gratuitement notre audit de site, le calculateur de manque à gagner et le générateur WhatsApp pour convaincre des clients locaux.",
       "keywords": [
         "audit site internet gratuit",
         "calculateur perte revenus",
@@ -52,35 +52,35 @@
       ]
     },
     "websiteAudit": {
-      "title": "Audit de site internet",
-      "description": "Auditez le site d'une entreprise avec les règles du pipeline.",
+      "title": "Audit de site internet gratuit et rapide",
+      "description": "Auditez le site d'une entreprise locale avec les mêmes règles que le pipeline pour repérer les failles SEO, mobile et vitesse rapidement.",
       "keywords": [
         "audit site internet",
         "analyse site commerce local"
       ]
     },
     "calculator": {
-      "title": "Calculateur de manque à gagner",
-      "description": "Estimez les roupies mensuelles perdues selon les avis et la présence d'un site.",
+      "title": "Calculateur de manque à gagner sans site",
+      "description": "Estimez le chiffre d'affaires mensuel perdu par une entreprise locale selon ses avis Google, sa note et l'absence de site web efficace.",
       "keywords": [
         "calculateur manque à gagner",
         "impact absence site internet"
       ]
     },
     "pitchGenerator": {
-      "title": "Générateur de message",
-      "description": "Rédigez un premier message WhatsApp à partir du nom, de la note, des avis et du point faible.",
+      "title": "Générateur de message WhatsApp commercial",
+      "description": "Rédigez un premier message WhatsApp ciblé à partir du nom de l'entreprise, de sa note, de ses avis et de son principal point faible.",
       "keywords": [
         "générateur message WhatsApp",
         "modèle prospection agence web"
       ]
     },
     "privacy": {
-      "title": "Confidentialité",
+      "title": "Politique de confidentialité et données",
       "description": "Comment Slingif traite les données de compte, les fiches publiques et la facturation gérée par Dodo Payments en tant que Merchant of Record."
     },
     "terms": {
-      "title": "Conditions d'utilisation",
+      "title": "Conditions d'utilisation et abonnements",
       "description": "Conditions d'utilisation de Slingif : compte, données publiques, règles de prospection et abonnements facturés via Dodo Payments (Merchant of Record)."
     }
   },
@@ -530,7 +530,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "Structure du message WhatsApp",
-        "description": "Comment intégrer nom, avis et point faible dès la première ligne.",
+        "description": "Comment structurer un premier message WhatsApp court avec le nom de l'entreprise, ses avis Google et une lacune concrète liée à une démo.",
         "alt": "Téléphone avec messages et carte locale",
         "sections": [
           {
@@ -561,7 +561,7 @@
       },
       "picking-a-niche-and-city": {
         "title": "Choisir une niche et une ville",
-        "description": "Comment cibler secteur et quartier avant la recherche.",
+        "description": "Comment choisir une niche locale rentable et un quartier ciblé avant la recherche afin d'obtenir des prospects qualifiés pour vos sites.",
         "alt": "Carte locale marquée par secteur",
         "sections": [
           {
@@ -592,7 +592,7 @@
       },
       "pricing-the-website-offer": {
         "title": "Présenter votre offre web",
-        "description": "Distinguer le prix du site de celui de l'outil.",
+        "description": "Comment séparer clairement le tarif unique de création de site du prix de l'outil et présenter votre offre avec assurance aux prospects.",
         "alt": "Étiquette de prix à côté d'une boutique locale",
         "sections": [
           {

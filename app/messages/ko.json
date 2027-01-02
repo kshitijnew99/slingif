@@ -16,32 +16,32 @@
       ]
     },
     "about": {
-      "title": "소개",
-      "description": "Slingif는 프리랜서가 웹사이트 없는 지역 업체를 찾아 데모 기반 제안을 준비하도록 돕습니다.",
+      "title": "서비스 소개｜지역 웹제작 영업 지원",
+      "description": "Slingif는 웹디자인 프리랜서가 웹사이트 없는 지역 업체를 찾고, 사이트 문제를 진단해 데모 기반 제안을 준비하도록 돕는 도구입니다.",
       "keywords": [
         "Slingif 소개",
         "웹에이전시 영업 툴"
       ]
     },
     "contact": {
-      "title": "문의하기",
-      "description": "제품, 계정 또는 기타 궁금한 점을 Slingif에 문의하세요.",
+      "title": "문의하기｜제품·계정·결제 고객지원",
+      "description": "Slingif 제품 기능, 무료 도구, 계정 관리, 결제 및 기타 궁금한 점은 언제든지 공식 고객지원 문의 채널로 편하게 남겨 주세요.",
       "keywords": [
         "Slingif 문의",
         "고객지원"
       ]
     },
     "demo": {
-      "title": "데모",
-      "description": "Bandra 치과 샘플 실행으로 전체 흐름을 확인해 보세요.",
+      "title": "데모 체험｜Bandra 치과 샘플 실행",
+      "description": "Bandra 지역 치과 샘플 데이터를 통해 업체 수집부터 점수 평가, 사이트 진단, 데모 제안 메시지 작성까지 전체 흐름을 확인해 보세요.",
       "keywords": [
         "Slingif 데모",
         "지역 리드 데모"
       ]
     },
     "tools": {
-      "title": "무료 도구",
-      "description": "웹사이트 진단, 손실 매출 계산기, WhatsApp 제안 메시지 생성기.",
+      "title": "무료 도구 모음｜지역 업체 영업 지원",
+      "description": "웹사이트 진단, 손실 매출 계산기, WhatsApp 제안 메시지 생성기 등 지역 업체를 고객으로 전환하는 무료 영업 도구를 바로 써 보세요.",
       "keywords": [
         "무료 웹사이트 진단",
         "매출 손실 계산기",
@@ -49,35 +49,35 @@
       ]
     },
     "websiteAudit": {
-      "title": "웹사이트 진단",
-      "description": "파이프라인과 동일한 규칙으로 업체 웹사이트를 진단합니다.",
+      "title": "무료 웹사이트 진단｜업체 URL 분석",
+      "description": "파이프라인과 동일한 규칙으로 지역 업체 웹사이트를 진단해 로딩 속도, 모바일 최적화, SEO, 전환 요소의 개선점을 빠르게 찾아냅니다.",
       "keywords": [
         "웹사이트 진단 도구",
         "PageSpeed 점검"
       ]
     },
     "calculator": {
-      "title": "손실 매출 계산기",
-      "description": "리뷰 수와 웹사이트 보유 여부로 월간 예상 손실액을 계산합니다.",
+      "title": "손실 매출 계산기｜웹사이트 기회비용",
+      "description": "Google 리뷰 수와 평점, 웹사이트 보유 여부를 바탕으로 지역 업체가 매월 놓치고 있는 예상 손실 매출액을 간편하게 계산해 보세요.",
       "keywords": [
         "손실 매출 계산기",
         "웹사이트 부재 영향"
       ]
     },
     "pitchGenerator": {
-      "title": "제안 메시지 생성기",
-      "description": "업체명, 평점, 리뷰, 개선점으로 첫 WhatsApp 메시지를 작성합니다.",
+      "title": "WhatsApp 제안 메시지 생성기",
+      "description": "업체명, 평점, 리뷰 수, 핵심 개선점만 입력하면 자연스럽고 답장률을 높이는 첫 번째 WhatsApp 제안 메시지를 빠르게 완성할 수 있습니다.",
       "keywords": [
         "WhatsApp 영업 템플릿",
         "웹제작 제안서"
       ]
     },
     "privacy": {
-      "title": "개인정보 처리방침",
+      "title": "개인정보 처리방침 및 데이터 관리",
       "description": "Slingif가 계정 정보, 공개 업체 데이터 및 Dodo Payments(Merchant of Record)가 처리하는 구독 결제 정보를 다루는 방식을 안내합니다."
     },
     "terms": {
-      "title": "이용약관",
+      "title": "이용약관 및 계정·결제 운영 규정",
       "description": "Slingif 이용약관: 계정 책임, 공개 비즈니스 정보 활용, 아웃리치 규칙 및 Dodo Payments(Merchant of Record) 결제 조건을 안내합니다."
     }
   },
@@ -527,7 +527,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "WhatsApp 제안 메시지 구조",
-        "description": "업체명, 리뷰, 한 가지 문제점을 첫 메시지에 담는 방법.",
+        "description": "업체명, Google 리뷰, 핵심 문제점 한 가지, 그리고 무료 데모 안내를 자연스럽게 담아 첫 WhatsApp 제안 메시지를 쓰는 실전 가이드입니다.",
         "alt": "메시지 말풍선과 지역 지도",
         "sections": [
           {
@@ -557,8 +557,8 @@
         ]
       },
       "picking-a-niche-and-city": {
-        "title": "업종과 도시 선정",
-        "description": "수집 전 업종과 상권을 고르는 법.",
+        "title": "수익성 높은 업종과 도시 선정",
+        "description": "업체 수집 전에 계약 가능성이 높은 업종과 지역 상권을 고르는 기준을 정리해, 웹사이트 제작 의뢰가 이어지는 후보 목록을 만들도록 돕습니다.",
         "alt": "업종별 핀이 표시된 지역 지도",
         "sections": [
           {
@@ -589,7 +589,7 @@
       },
       "pricing-the-website-offer": {
         "title": "웹사이트 제안가 구성하기",
-        "description": "도구 요금과 고객 제안 가격을 구분하는 방법.",
+        "description": "도구 구독 요금과 고객에게 제안하는 일회성 웹사이트 제작 비용을 명확히 구분하고, 부담 없이 가치를 전달하는 견적 설명 방법을 다룹니다.",
         "alt": "가격표와 동전, 지역 상점",
         "sections": [
           {

@@ -2,6 +2,12 @@ import Link from "next/link";
 import { PublicShell } from "@/components/marketing/PublicChrome";
 import { PageArt } from "@/components/marketing/PageArt";
 import { PricingPlans } from "@/components/marketing/PricingPlans";
+import {
+  JsonLd,
+  breadcrumbListSchema,
+  organizationSchema,
+  softwareOffersSchema,
+} from "@/components/marketing/SeoPageBlocks";
 import { pageMeta } from "@/lib/page-meta";
 import { brand } from "@/lib/brand";
 import { getCheckoutAvailability, PRICING_FAQ } from "@/lib/pricing";
@@ -9,8 +15,8 @@ import { getCheckoutAvailability, PRICING_FAQ } from "@/lib/pricing";
 export const dynamic = "force-dynamic";
 
 export const metadata = pageMeta(
-  "Pricing",
-  `Simple subscription plans for ${brand.name}: Free ($0), Pro ($19/month or $190/year), and Studio ($39/month or $390/year). Global USD pricing with INR/UPI supported via Dodo Payments.`,
+  "Pricing Plans for Local Lead Generation",
+  `${brand.name} plans: Free ($0), Pro ($19/mo or $190/yr), and Studio ($39/mo or $390/yr) in USD, with INR & UPI checkout via Dodo Payments.`,
   "/pricing",
   { englishOnly: true },
 );
@@ -20,6 +26,37 @@ export default function PricingPage() {
 
   return (
     <PublicShell bgClassName="bg-white">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            organizationSchema(),
+            breadcrumbListSchema([
+              { name: "Home", path: "/" },
+              { name: "Pricing", path: "/pricing" },
+            ]),
+            {
+              "@type": "SoftwareApplication",
+              name: brand.name,
+              url: `${brand.url}/pricing`,
+              inLanguage: "en",
+              applicationCategory: "BusinessApplication",
+              provider: { "@id": `${brand.url}#organization` },
+              offers: softwareOffersSchema(),
+            },
+            {
+              "@type": "FAQPage",
+              inLanguage: "en",
+              mainEntity: PRICING_FAQ.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
+              })),
+            },
+          ],
+        }}
+      />
+      <main>
       <section className="mx-auto max-w-[1150px] px-4 py-14 sm:px-6 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--blue)]">Pricing</p>
@@ -34,6 +71,9 @@ export default function PricingPage() {
         <div className="mx-auto max-w-3xl">
           <PageArt
             src="/brand/page-pricing.webp"
+            width={2000}
+            height={1078}
+            priority
             alt="Clay shop pedestals labelled Free, Pro, and Studio with coins beside a figure launching a price tag"
           />
         </div>
@@ -89,6 +129,7 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+      </main>
     </PublicShell>
   );
 }

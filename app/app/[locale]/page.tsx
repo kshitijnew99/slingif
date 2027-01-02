@@ -3,9 +3,10 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeSeoArticle } from "@/components/marketing/HomeSeoArticle";
 import { brand } from "@/lib/brand";
-import { routing, localizedPath, type Locale } from "@/i18n/routing";
+import { LOCALE_META, routing, localizedPath, type Locale } from "@/i18n/routing";
 import { localizedPageMeta } from "@/lib/page-meta";
 import { PublicShell } from "@/components/marketing/PublicChrome";
+import { JsonLd, organizationSchema, softwareOffersSchema } from "@/components/marketing/SeoPageBlocks";
 import { DashboardPreview } from "@/components/marketing/DashboardPreview";
 import { FeaturesBento } from "@/components/marketing/FeaturesBento";
 import { HeroCloud, SectionCloud } from "@/components/marketing/CloudDecor";
@@ -57,44 +58,46 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ];
 
   const pageUrl = `${brand.url}${localizedPath("/", locale) === "/" ? "" : localizedPath("/", locale)}`;
+  const inLanguage = LOCALE_META[locale].hreflang;
 
   return (
     <PublicShell>
-      <link rel="preload" as="image" href={brand.heroSky} type="image/webp" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "WebSite",
-                name: brand.name,
-                url: pageUrl,
-                inLanguage: locale,
-                description: t("jsonLd.websiteDesc"),
-              },
-              {
-                "@type": "SoftwareApplication",
-                name: brand.name,
-                url: pageUrl,
-                inLanguage: locale,
-                applicationCategory: "BusinessApplication",
-                description: t("jsonLd.softwareDesc"),
-              },
-              {
-                "@type": "FAQPage",
-                inLanguage: locale,
-                mainEntity: faqItems.map((item) => ({
-                  "@type": "Question",
-                  name: item.q,
-                  acceptedAnswer: { "@type": "Answer", text: item.a },
-                })),
-              },
-            ],
-          }).replace(/</g, "\\u003c"),
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            organizationSchema(),
+            {
+              "@type": "WebSite",
+              name: brand.name,
+              url: pageUrl,
+              inLanguage,
+              description: t("jsonLd.websiteDesc"),
+              publisher: { "@id": `${brand.url}#organization` },
+            },
+            {
+              "@type": "SoftwareApplication",
+              name: brand.name,
+              url: pageUrl,
+              inLanguage,
+              applicationCategory: "BusinessApplication",
+              description: t("jsonLd.softwareDesc"),
+              provider: { "@id": `${brand.url}#organization` },
+              offers: softwareOffersSchema(),
+            },
+            {
+              "@type": "FAQPage",
+              inLanguage,
+              mainEntity: faqItems.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
+              })),
+            },
+          ],
         }}
       />
+      <main>
       <section className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]">
         <HeroCloud />
         <div className="relative z-10 mx-auto max-w-[1160px] px-4 py-6 sm:px-6 lg:py-8">
@@ -104,6 +107,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               alt={t("hero.artAlt")}
               width={2080}
               height={1136}
+              fetchPriority="high"
               className="hero-stage-art"
             />
             <div className="hero-stage-copy">
@@ -131,11 +135,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="relative -mt-6 overflow-hidden bg-transparent pt-6 lg:-mt-12 lg:pt-12">
         <img
-          src="/brand/workspace-hills-bg-v2.png"
+          src={brand.workspaceHillsBg}
           alt=""
           aria-hidden="true"
           width={2640}
           height={864}
+          loading="lazy"
+          decoding="async"
           className="workspace-hills-bg pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom"
         />
         <div className="relative z-10 mx-auto max-w-[1160px] px-4 pb-8 pt-6 sm:px-6">
@@ -178,6 +184,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               alt={t("compare.artAlt")}
               width={2080}
               height={1136}
+              loading="lazy"
+              decoding="async"
               className="mx-auto block h-auto w-[88%] max-w-[330px] brightness-[1.08] contrast-[1.04] mix-blend-multiply sm:w-full sm:max-w-[540px] md:max-w-[880px] xl:brightness-100 xl:contrast-100"
             />
             <div className="mt-7 grid gap-8 md:mt-5 md:grid-cols-2 md:gap-10">
@@ -306,6 +314,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
       </section>
+      </main>
     </PublicShell>
   );
 }

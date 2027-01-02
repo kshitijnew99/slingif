@@ -1,8 +1,83 @@
 import Link from "next/link";
 import { brand } from "@/lib/brand";
+import { PLANS } from "@/lib/pricing";
 
 export type SeoFaqItem = { q: string; a: string };
 export type BreadcrumbItem = { name: string; path: string };
+
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
+export function organizationSchema() {
+  return {
+    "@type": "Organization",
+    "@id": `${brand.url}#organization`,
+    name: brand.name,
+    url: brand.url,
+    logo: `${brand.url}${brand.logo}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: brand.contactEmail,
+      contactType: "customer support",
+    },
+  };
+}
+
+export function breadcrumbListSchema(breadcrumbs: readonly BreadcrumbItem[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: b.name,
+      item: `${brand.url}${b.path === "/" ? "" : b.path}`,
+    })),
+  };
+}
+
+export function softwareOffersSchema() {
+  const url = `${brand.url}/pricing`;
+  return PLANS.flatMap((plan) => {
+    if (plan.monthlyUsd === 0) {
+      return [
+        {
+          "@type": "Offer",
+          name: plan.name,
+          price: "0",
+          priceCurrency: "USD",
+          url,
+          description: plan.tagline,
+        },
+      ];
+    }
+    return [
+      {
+        "@type": "Offer",
+        name: `${plan.name} (Monthly)`,
+        price: String(plan.monthlyUsd),
+        priceCurrency: "USD",
+        url,
+        description: `${plan.tagline} Billed monthly.`,
+      },
+      {
+        "@type": "Offer",
+        name: `${plan.name} (Annual)`,
+        price: String(plan.yearlyUsd),
+        priceCurrency: "USD",
+        url,
+        description: `${plan.tagline} Billed annually.`,
+      },
+    ];
+  });
+}
 
 export function SeoStructuredData({
   breadcrumbs,
@@ -12,32 +87,21 @@ export function SeoStructuredData({
   faq: readonly SeoFaqItem[];
 }) {
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: breadcrumbs.map((b, i) => ({
-                "@type": "ListItem",
-                position: i + 1,
-                name: b.name,
-                item: `${brand.url}${b.path === "/" ? "" : b.path}`,
-              })),
-            },
-            {
-              "@type": "FAQPage",
-              inLanguage: "en",
-              mainEntity: faq.map((item) => ({
-                "@type": "Question",
-                name: item.q,
-                acceptedAnswer: { "@type": "Answer", text: item.a },
-              })),
-            },
-          ],
-        }).replace(/</g, "\\u003c"),
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          breadcrumbListSchema(breadcrumbs),
+          {
+            "@type": "FAQPage",
+            inLanguage: "en",
+            mainEntity: faq.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
+        ],
       }}
     />
   );

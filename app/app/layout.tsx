@@ -112,13 +112,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: brand.heroImage, alt: `${brand.name}: ${brand.tagline}` }],
+    images: [{ url: brand.ogImage, width: 1200, height: 630, alt: `${brand.name}: ${brand.tagline}` }],
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [brand.heroImage],
+    images: [brand.ogImage],
   },
 };
 

@@ -112,7 +112,7 @@ export function PricingPlans({
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-display text-xl text-[var(--ink)]">{plan.name}</h3>
+                  <h2 className="font-display text-xl text-[var(--ink)]">{plan.name}</h2>
                   <p className="mt-1 text-sm text-[var(--muted-ink)]">{plan.tagline}</p>
                 </div>
                 {plan.popular ? (

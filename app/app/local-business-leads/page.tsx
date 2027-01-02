@@ -44,6 +44,7 @@ export default function LocalBusinessLeadsPage() {
   return (
     <PublicShell bgClassName="bg-white">
       <SeoStructuredData breadcrumbs={BREADCRUMBS} faq={FAQ} />
+      <main>
       <article className="mx-auto max-w-3xl px-4 py-16 text-base leading-relaxed text-[var(--body)] sm:px-6">
         <SeoBreadcrumbs items={BREADCRUMBS} />
         <h1 className="font-display text-4xl text-[var(--ink)]">Local business leads</h1>
@@ -54,7 +55,7 @@ export default function LocalBusinessLeadsPage() {
           </Link>{" "}
           or rely on broken placeholder links.
         </p>
-        <PageArt src="/brand/page-local-business-leads.webp" alt="Ranked local shops from dentists to cafes beside a map pin and website preview" />
+        <PageArt src="/brand/page-local-business-leads.webp" width={1920} height={1280} priority alt="Ranked local shops from dentists to cafes beside a map pin and website preview" />
 
         <h2 className="mt-10 font-display text-2xl text-[var(--ink)]">Qualifying local businesses without websites</h2>
         <p className="mt-3">
@@ -96,6 +97,7 @@ export default function LocalBusinessLeadsPage() {
           ]}
         />
       </article>
+      </main>
     </PublicShell>
   );
 }

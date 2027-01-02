@@ -22,6 +22,7 @@ export const routing = defineRouting({
   defaultLocale: "en",
   localePrefix: "as-needed",
   localeDetection: false,
+  alternateLinks: false,
 });
 
 export function isAppLocale(value: string | undefined): value is Locale {

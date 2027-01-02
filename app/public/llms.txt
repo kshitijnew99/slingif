@@ -1,0 +1,38 @@
+# Slingif
+
+> Slingif is a web app for freelancers and small studios that sell websites to local businesses. It finds local businesses without websites (or with weak sites) from public Google Maps listings, audits website gaps, ranks prospects 0–100, generates a demo-site prompt and preview, and drafts manual outreach for WhatsApp, email, and Instagram.
+
+## Core Product & Pricing
+- [Home](https://slingif.com/): Overview of the five-step pipeline (Search, Audit, Rank, Build Demo, Draft Outreach) and FAQ.
+- [Pricing](https://slingif.com/pricing): Software subscription plans billed via Dodo Payments (Merchant of Record, USD with INR/UPI support): Free ($0, 4 live searches/mo), Pro ($19/mo or $190/yr, 25 searches/mo, AEO/GEO/SEO checklists), and Studio ($39/mo or $390/yr, 100 searches/mo, up to 50 leads/search, launch video). Separate from the one-time website fee users charge their own clients.
+- [Seeded Demo](https://slingif.com/demo): Sample Bandra dentist run demonstrating lead discovery, gap audit, ranking, demo preview, and outreach drafting.
+- [About](https://slingif.com/about): Who Slingif is built for and how manual, draft-only outreach works.
+- [Contact](https://slingif.com/contact): Support and inquiries (hello@slingif.com).
+
+## Free Tools
+- [Tools Hub](https://slingif.com/tools): Free utilities for local web-design prospecting and pitching.
+- [Businesses Without Websites Near Me](https://slingif.com/tools/businesses-near-me-without-website): Filter seeded Bandra sample listings, inspect website gap audits, 0–100 ranks, and WhatsApp first-message previews.
+- [Website Audit](https://slingif.com/tools/website-audit): Identify website gaps for a local business listing.
+- [Lost Revenue Calculator](https://slingif.com/tools/lost-revenue-calculator): Estimate potential monthly revenue upside from reviews and website presence (labeled as an estimate).
+- [Pitch Generator](https://slingif.com/tools/pitch-generator): Draft a demo-first outreach message for WhatsApp, email, or Instagram.
+
+## Guides & Playbooks
+- [How to Find Businesses Without Websites](https://slingif.com/playbooks/how-to-find-businesses-without-websites): Step-by-step guide to neighbourhood Google Maps filtering, gap auditing, and 0–100 scoring.
+- [How to Get Web Design Clients](https://slingif.com/playbooks/how-to-get-web-design-clients): Demo-first workflow for targeting no-website businesses and sending manual WhatsApp notes.
+- [WhatsApp Pitch Structure](https://slingif.com/playbooks/whatsapp-pitch-structure): Structuring first WhatsApp notes with public review proof, one gap, free demo link, and day-3 follow-up.
+- [Picking a Niche and City](https://slingif.com/playbooks/picking-a-niche-and-city): Choosing high-fit local niches (dentist, salon, clinic, spa, gym, restaurant, cafe, lawyer, doctor, coaching) and locality-scoped searches.
+- [Pricing Your Website Offer](https://slingif.com/playbooks/pricing-the-website-offer): Keeping your one-time client website fee separate from the Slingif tool subscription.
+
+## Landing Pages
+- [Small Business Lead Generation](https://slingif.com/small-business-lead-generation): Lead generation workflow for web design freelancers and agencies.
+- [Local Business Leads](https://slingif.com/local-business-leads): Finding and qualifying local business leads with missing or weak websites.
+- [Restaurants Without Websites](https://slingif.com/without-website/restaurants): Niche guide to finding restaurants without websites and pitching mobile-first menu/booking demos.
+
+## Policies
+- [Refund & Cancellation Policy](https://slingif.com/refund-policy): Cancellation and refund terms for subscriptions billed via Dodo Payments.
+- [Terms of Service](https://slingif.com/terms): Terms governing use of Slingif.
+- [Privacy Policy](https://slingif.com/privacy): Data and privacy practices.
+
+## Notes
+- Languages: Core pages are available in `en` (default), `es`, `ja`, `fr`, `de`, `pt`, `ko`, and `it` under `/{locale}/`. Pages under Pricing, Refund Policy, and select English-only guides are served in English only.
+- Outreach is strictly manual: Slingif drafts messages and opens WhatsApp or mail apps, and never auto-sends messages or hosts client demos.

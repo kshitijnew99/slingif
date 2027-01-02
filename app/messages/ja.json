@@ -16,32 +16,32 @@
       ]
     },
     "about": {
-      "title": "Slingifについて",
-      "description": "Slingifは、Web制作フリーランスがホームページのない地域店舗を見つけ、デモ先出しの提案を用意できるツールです。",
+      "title": "私たちについて｜地域Web営業ツール",
+      "description": "SlingifはWeb制作フリーランスがホームページのない地域店舗を見つけ、課題診断とデモ先出し提案を準備できる営業支援ツールです。",
       "keywords": [
         "Slingifについて",
         "Web制作 見込み客 ツール"
       ]
     },
     "contact": {
-      "title": "お問い合わせ",
-      "description": "製品やアカウントに関するご質問はこちらからお問い合わせください。",
+      "title": "お問い合わせ｜製品・アカウント相談",
+      "description": "Slingifの機能、無料ツール、アカウント管理、請求に関するご質問やご相談は、こちらのお問い合わせ窓口からお気軽にご連絡ください。",
       "keywords": [
         "Slingif お問い合わせ",
         "サポート"
       ]
     },
     "demo": {
-      "title": "デモ",
-      "description": "Bandraの歯科クリニックのサンプルデータで一連の流れを確認できます。",
+      "title": "デモ体験｜Bandra歯科サンプルデータ",
+      "description": "Bandraの歯科クリニックのサンプルデータで、店舗抽出から課題診断・スコア評価・デモ提案文作成までの一連の流れを体験できます。",
       "keywords": [
         "Slingif デモ",
         "営業リスト デモ"
       ]
     },
     "tools": {
-      "title": "無料ツール",
-      "description": "Webサイト診断、機会損失試算ツール、WhatsApp提案文ジェネレーター。",
+      "title": "無料ツール一覧｜Web制作の営業支援",
+      "description": "Webサイト診断、機会損失シミュレーター、WhatsApp提案メッセージ作成など、地域店舗への提案に役立つ無料ツールをまとめて利用できます。",
       "keywords": [
         "無料サイト診断",
         "機会損失計算",
@@ -49,35 +49,35 @@
       ]
     },
     "websiteAudit": {
-      "title": "Webサイト診断",
-      "description": "店舗サイトURLの課題をパイプラインと同じルールで診断します。",
+      "title": "無料Webサイト診断｜店舗URL分析",
+      "description": "地域店舗のサイトURLを入力するだけで、本体と同じ基準で表示速度・モバイル対応・SEO・集客導線の課題を短時間で診断します。",
       "keywords": [
         "Webサイト診断ツール",
         "PageSpeed チェック"
       ]
     },
     "calculator": {
-      "title": "機会損失シミュレーター",
-      "description": "口コミ数とサイトの有無から月間の推定機会損失額を算出します。",
+      "title": "機会損失シミュレーター｜Web集客試算",
+      "description": "Googleの口コミ数や評価、ホームページの有無をもとに、地域店舗が毎月逃している推定機会損失額をわかりやすく算出します。",
       "keywords": [
         "機会損失 シミュレーター",
         "ホームページ有無 試算"
       ]
     },
     "pitchGenerator": {
-      "title": "提案メッセージ作成",
-      "description": "店舗名・評価・口コミ数・課題から初回のWhatsApp提案文を作成します。",
+      "title": "WhatsApp提案メッセージ作成ツール",
+      "description": "店舗名・評価・口コミ数・最大のサイト課題を入力するだけで、返信率を高める自然な初回WhatsApp提案文をすぐに作成できます。",
       "keywords": [
         "WhatsApp 提案文",
         "Web制作 営業文面"
       ]
     },
     "privacy": {
-      "title": "プライバシーポリシー",
+      "title": "プライバシーポリシー｜データ管理方針",
       "description": "Slingifにおけるアカウント情報、公開ビジネスデータ、およびDodo Payments（Merchant of Record）が処理するサブスクリプション決済の取り扱いについて。"
     },
     "terms": {
-      "title": "利用規約",
+      "title": "利用規約｜アカウントと決済のルール",
       "description": "Slingifの利用規約。アカウント管理、公開ビジネス情報の利用、連絡ルール、およびDodo Payments（Merchant of Record）による決済条件を定めています。"
     }
   },
@@ -527,7 +527,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "WhatsApp提案メッセージの構成",
-        "description": "店舗名・口コミ・1つの課題を使った初回文面の作り方。",
+        "description": "店舗名・Google口コミ・1つの具体的な課題・無料デモの案内を組み合わせて、返信されやすい初回WhatsAppメッセージを作る実践ガイドです。",
         "alt": "メッセージバブルと店舗マップのイラスト",
         "sections": [
           {
@@ -558,7 +558,7 @@
       },
       "picking-a-niche-and-city": {
         "title": "業種とエリアの選び方",
-        "description": "検索前に業種と地域を絞るポイント。",
+        "description": "リスト抽出前に成約しやすい業種とエリアを絞り込む基準を解説し、ホームページ制作の有望な見込み客を効率よく見つける方法を紹介します。",
         "alt": "業種ごとにピン留めされた地域マップ",
         "sections": [
           {
@@ -589,7 +589,7 @@
       },
       "pricing-the-website-offer": {
         "title": "制作オファー価格の設定",
-        "description": "ツール料金と顧客向けWeb制作価格の切り分け方。",
+        "description": "ツール利用料と顧客向けWeb制作の単発料金を明確に切り分け、押し売り感なく価値が伝わる見積もり・提案トークをまとめています。",
         "alt": "値札とコイン、地域店舗のイラスト",
         "sections": [
           {

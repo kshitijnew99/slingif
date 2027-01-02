@@ -18,67 +18,67 @@
       ]
     },
     "about": {
-      "title": "Sobre nós",
-      "description": "O Slingif ajuda freelancers a encontrar negócios locais sem site e preparar uma abordagem com demo.",
+      "title": "Sobre nós — Prospecção de sites locais",
+      "description": "O Slingif ajuda freelancers de web design a encontrar negócios locais sem site, auditar falhas e preparar abordagens com demo pronta.",
       "keywords": [
         "sobre Slingif",
         "prospectar clientes web design"
       ]
     },
     "contact": {
-      "title": "Contato",
-      "description": "Fale com o Slingif sobre o produto, sua conta ou dúvidas.",
+      "title": "Contato — Suporte, conta e dúvidas",
+      "description": "Fale com a equipe do Slingif sobre o produto, ferramentas gratuitas, cobrança, dúvidas de conta ou parcerias sempre que precisar.",
       "keywords": [
         "contato Slingif",
         "suporte Slingif"
       ]
     },
     "demo": {
-      "title": "Demo",
-      "description": "Explore o exemplo com dentistas de Bandra.",
+      "title": "Demonstração guiada: dentistas Bandra",
+      "description": "Explore a busca de exemplo com dentistas de Bandra e veja como o Slingif pontua leads locais, identifica falhas e monta sua abordagem.",
       "keywords": [
         "demo Slingif",
         "exemplo prospecção local"
       ]
     },
     "tools": {
-      "title": "Ferramentas gratuitas",
-      "description": "Auditoria de site, calculadora de receita perdida e gerador de mensagem no WhatsApp.",
+      "title": "Ferramentas grátis para captar clientes",
+      "description": "Use a auditoria de site, a calculadora de receita perdida e o gerador de mensagens no WhatsApp para conquistar clientes locais sem custo.",
       "keywords": [
         "auditoria de site grátis",
         "gerador mensagem WhatsApp"
       ]
     },
     "websiteAudit": {
-      "title": "Auditoria de site",
-      "description": "Audite o site de uma empresa com as mesmas regras do pipeline.",
+      "title": "Auditoria de site gratuita para negócios",
+      "description": "Audite o site de uma empresa local com as mesmas regras do pipeline para encontrar falhas de velocidade, mobile e SEO em segundos.",
       "keywords": [
         "auditoria site empresa",
         "checar PageSpeed"
       ]
     },
     "calculator": {
-      "title": "Calculadora de receita perdida",
-      "description": "Estime perdas mensais com base em avaliações e presença de site.",
+      "title": "Calculadora de receita perdida sem site",
+      "description": "Estime a receita mensal perdida por um negócio local com base nas avaliações do Google, nota média e falta de um site profissional.",
       "keywords": [
         "calculadora receita perdida",
         "estimativa sem site"
       ]
     },
     "pitchGenerator": {
-      "title": "Gerador de pitch",
-      "description": "Crie a primeira mensagem no WhatsApp com nome, nota, avaliações e principal lacuna.",
+      "title": "Gerador de pitch no WhatsApp para sites",
+      "description": "Crie a primeira mensagem personalizada no WhatsApp usando nome da empresa, nota, avaliações e a principal lacuna digital do cliente.",
       "keywords": [
         "gerador pitch WhatsApp",
         "modelo abordagem web design"
       ]
     },
     "privacy": {
-      "title": "Privacidade",
+      "title": "Política de privacidade e uso de dados",
       "description": "Como o Slingif trata dados da conta, cadastros públicos de empresas e o faturamento processado pela Dodo Payments como Merchant of Record."
     },
     "terms": {
-      "title": "Termos e condições",
+      "title": "Termos e condições de uso e cobrança",
       "description": "Termos de uso do Slingif: conta, dados públicos de empresas, regras de contato e assinaturas cobradas via Dodo Payments (Merchant of Record)."
     }
   },
@@ -528,7 +528,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "Estrutura da mensagem no WhatsApp",
-        "description": "Como usar nome, avaliações e uma lacuna na primeira abordagem.",
+        "description": "Como escrever uma primeira mensagem curta no WhatsApp usando nome da empresa, avaliações no Google e uma falha específica com demo.",
         "alt": "Celular com mensagens e mapa local",
         "sections": [
           {
@@ -559,7 +559,7 @@
       },
       "picking-a-niche-and-city": {
         "title": "Escolhendo nicho e cidade",
-        "description": "Como definir segmento e bairro antes da busca.",
+        "description": "Como escolher um segmento local lucrativo e um bairro estratégico antes da busca para gerar listas com clientes mais qualificados.",
         "alt": "Mapa local com marcadores de nicho",
         "sections": [
           {
@@ -590,7 +590,7 @@
       },
       "pricing-the-website-offer": {
         "title": "Precificando a sua oferta web",
-        "description": "Como separar o custo da ferramenta do seu serviço.",
+        "description": "Como separar o preço único do seu serviço de criação de site do custo mensal da ferramenta e apresentar sua proposta com clareza.",
         "alt": "Etiqueta de preço ao lado de uma loja",
         "sections": [
           {

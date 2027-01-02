@@ -18,67 +18,67 @@
       ]
     },
     "about": {
-      "title": "Chi siamo",
-      "description": "Slingif aiuta i freelance a trovare attività locali senza sito web e a preparare un pitch con demo.",
+      "title": "Chi siamo — Lead per siti web locali",
+      "description": "Slingif aiuta i freelance web a trovare attività locali senza sito, analizzare le lacune digitali e preparare proposte con demo pronta.",
       "keywords": [
         "chi è Slingif",
         "strumento lead web design"
       ]
     },
     "contact": {
-      "title": "Contatti",
-      "description": "Contatta Slingif per domande sul prodotto o sul tuo account.",
+      "title": "Contatti — Supporto, account e info",
+      "description": "Contatta il team di Slingif per domande sul prodotto, sugli strumenti gratuiti, sulla fatturazione o sulla gestione del tuo account.",
       "keywords": [
         "contatti Slingif",
         "supporto Slingif"
       ]
     },
     "demo": {
-      "title": "Demo",
-      "description": "Esplora l'esempio precaricato sui dentisti di Bandra.",
+      "title": "Demo interattiva: dentisti di Bandra",
+      "description": "Esplora l'esempio precaricato sui dentisti di Bandra e scopri come Slingif valuta i lead locali, analizza i siti e prepara il messaggio.",
       "keywords": [
         "demo Slingif",
         "esempio lead locali"
       ]
     },
     "tools": {
-      "title": "Strumenti gratuiti",
-      "description": "Audit sito web, calcolatore di ricavi persi e generatore di messaggi WhatsApp.",
+      "title": "Strumenti gratuiti per web designer",
+      "description": "Prova gratis l'audit del sito web, il calcolatore di ricavi persi e il generatore di messaggi WhatsApp per acquisire clienti locali.",
       "keywords": [
         "audit sito web gratis",
         "generatore messaggi WhatsApp"
       ]
     },
     "websiteAudit": {
-      "title": "Audit sito web",
-      "description": "Analizza un sito aziendale con le stesse regole della pipeline.",
+      "title": "Audit sito web gratuito per attività",
+      "description": "Analizza un sito aziendale locale con le stesse regole della pipeline per individuare subito errori su mobile, SEO e velocità di pagina.",
       "keywords": [
         "audit sito web",
         "controllo PageSpeed"
       ]
     },
     "calculator": {
-      "title": "Calcolatore ricavi persi",
-      "description": "Stima le rupie mensili perse in base alle recensioni e alla presenza del sito.",
+      "title": "Calcolatore di ricavi persi senza sito",
+      "description": "Stima i ricavi mensili persi da un'attività locale in base alle recensioni Google, al voto medio e all'assenza di un sito efficace.",
       "keywords": [
         "calcolatore ricavi persi",
         "stima senza sito web"
       ]
     },
     "pitchGenerator": {
-      "title": "Generatore di pitch",
-      "description": "Scrivi il primo messaggio WhatsApp partendo da nome, voto, recensioni e lacuna principale.",
+      "title": "Generatore pitch WhatsApp per siti web",
+      "description": "Scrivi in pochi secondi un primo messaggio WhatsApp su misura partendo da nome, voto, recensioni e lacuna principale dell'attività.",
       "keywords": [
         "generatore pitch WhatsApp",
         "modello outreach web design"
       ]
     },
     "privacy": {
-      "title": "Privacy",
+      "title": "Informativa sulla privacy e dati",
       "description": "Come Slingif gestisce i dati dell'account, le schede pubbliche delle attività e la fatturazione elaborata da Dodo Payments (Merchant of Record)."
     },
     "terms": {
-      "title": "Termini e condizioni",
+      "title": "Termini e condizioni d'uso e abbonamenti",
       "description": "Termini di utilizzo di Slingif: account, elenchi pubblici, regole di contatto e abbonamenti fatturati tramite Dodo Payments (Merchant of Record)."
     }
   },
@@ -528,7 +528,7 @@
     "items": {
       "whatsapp-pitch-structure": {
         "title": "Struttura del messaggio WhatsApp",
-        "description": "Come usare nome, recensioni e una lacuna nel primo messaggio.",
+        "description": "Come impostare un primo messaggio WhatsApp breve e chiaro usando nome dell'attività, recensioni Google e una lacuna concreta con demo.",
         "alt": "Telefono con messaggi e mappa",
         "sections": [
           {
@@ -559,7 +559,7 @@
       },
       "picking-a-niche-and-city": {
         "title": "Scegliere nicchia e città",
-        "description": "Come selezionare settore e quartiere prima della ricerca.",
+        "description": "Come scegliere una nicchia locale redditizia e un quartiere mirato prima della ricerca per ottenere contatti con maggiore potenziale.",
         "alt": "Mappa locale con segnalini",
         "sections": [
           {
@@ -590,7 +590,7 @@
       },
       "pricing-the-website-offer": {
         "title": "Impostare la tua offerta web",
-        "description": "Tenere separato il prezzo dello strumento dal servizio al cliente.",
+        "description": "Come tenere distinto il prezzo una tantum del sito web dal costo mensile dello strumento e presentare la tua offerta con chiarezza.",
         "alt": "Cartellino del prezzo accanto a un negozio",
         "sections": [
           {
