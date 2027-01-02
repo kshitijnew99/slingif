@@ -3,7 +3,7 @@ import {
   type LayoutArchetype,
   type SectionSlot,
 } from "./demoArchetypes";
-import { renderDemoSiteHtml } from "./demoHtml";
+import { renderDemoSiteHtml, type RenderDemoOptions } from "./demoHtml";
 import { getDefaultStyleForLead, type DesignStyle } from "./designStyles";
 import { buildNicheCopy } from "./nicheCopy";
 import {
@@ -262,8 +262,9 @@ export function demoSiteHtml(
   l: RankedLead,
   style?: DesignStyle,
   archetype?: LayoutArchetype,
+  opts?: RenderDemoOptions,
 ): string {
   const activeStyle = style ?? getDefaultStyleForLead(l.id, l.category);
   const activeArchetype = archetype ?? getDefaultArchetypeForLead(l.id);
-  return renderDemoSiteHtml(l, activeStyle, activeArchetype);
+  return renderDemoSiteHtml(l, activeStyle, activeArchetype, opts);
 }

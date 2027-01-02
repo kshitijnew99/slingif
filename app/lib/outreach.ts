@@ -5,7 +5,14 @@ export type OutreachOptions = {
   offerPrice?: number | null;
   offerCurrency?: string | null;
   senderName?: string | null;
+  demoUrl?: string | null;
 };
+
+function resolveDemoUrl(raw: string | null | undefined): string {
+  const trimmed = typeof raw === "string" ? raw.trim() : "";
+  if (trimmed && /^https?:\/\/[^\s"'<>]+$/i.test(trimmed)) return trimmed;
+  return "[your-demo-link]";
+}
 
 export function buildOutreach(
   l: RankedLead,
@@ -17,7 +24,7 @@ export function buildOutreach(
   const niche = l.category.toLowerCase();
   const reviews = l.reviewsCount ?? 0;
   const rating = l.rating ?? 4.5;
-  const demoUrl = `[your-demo-link]`;
+  const demoUrl = resolveDemoUrl(options?.demoUrl);
   const fallbackCurrency = normalizeOfferCurrency(options?.offerCurrency, lang);
   const estCurrency = inferLeadCurrency(l, fallbackCurrency);
   const formattedOffer = formatOfferPrice(options?.offerPrice, fallbackCurrency);

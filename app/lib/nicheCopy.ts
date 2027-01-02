@@ -1,5 +1,5 @@
 import { getNicheRecipe, type NicheKey } from "./nicheRecipes";
-import type { RankedLead } from "./types";
+import type { Lead } from "./types";
 
 export type LeadReviewItem = {
   author: string;
@@ -13,7 +13,7 @@ export type LeadMenuGroup = {
   items: string[];
 };
 
-export type LeadContentLike = RankedLead & {
+export type LeadContentLike = Lead & {
   photos?: string[];
   reviews?: LeadReviewItem[];
   hours?: string[];

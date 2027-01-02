@@ -38,7 +38,13 @@ export default function OutreachPage() {
       />
       <PipelineRail current={5} done={done} />
       <div className="dash-card p-4 sm:p-5">
-        <Phase5Outreach selected={selected} onPrev={() => router.push("/app/build")} embedded />
+        <Phase5Outreach
+          selected={selected}
+          demoUrl={selected ? p.meta[selected.id]?.demoUrl || undefined : undefined}
+          onBuildDemo={() => router.push("/app/build")}
+          onPrev={() => router.push("/app/build")}
+          embedded
+        />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">

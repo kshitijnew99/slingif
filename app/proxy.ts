@@ -29,13 +29,13 @@ const NON_LOCALIZED_EXACT = new Set([
   "/500",
 ]);
 
-const NON_LOCALIZED_PREFIXES = ["/api/", "/trpc/", "/__clerk/", "/app/", "/onboarding/", "/sign-in/", "/sign-up/", "/login/", "/signup/"];
+const NON_LOCALIZED_PREFIXES = ["/api/", "/trpc/", "/__clerk/", "/app/", "/d/", "/onboarding/", "/sign-in/", "/sign-up/", "/login/", "/signup/"];
 
-const NOINDEX_EXACT = new Set(["/login", "/signup", "/sign-in", "/sign-up", "/onboarding", "/app", "/verify-error"]);
-const NOINDEX_PREFIXES = ["/app/", "/onboarding/", "/sign-in/", "/sign-up/", "/login/", "/signup/"];
+const NOINDEX_EXACT = new Set(["/login", "/signup", "/sign-in", "/sign-up", "/onboarding", "/app", "/d", "/verify-error"]);
+const NOINDEX_PREFIXES = ["/app/", "/d/", "/onboarding/", "/sign-in/", "/sign-up/", "/login/", "/signup/"];
 
 function shouldLocalize(pathname: string): boolean {
-  if (NON_LOCALIZED_EXACT.has(pathname) || pathname === "/app" || pathname === "/sign-in" || pathname === "/sign-up") {
+  if (NON_LOCALIZED_EXACT.has(pathname) || pathname === "/app" || pathname === "/d" || pathname === "/sign-in" || pathname === "/sign-up") {
     return false;
   }
   return !NON_LOCALIZED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
@@ -71,6 +71,9 @@ const JSON_API_PATHS = new Set([
   "/api/contact",
   "/api/billing/checkout",
   "/api/billing/change-plan",
+  "/api/demos/generate",
+  "/api/demos/build-custom",
+  "/api/demos/publish",
 ]);
 
 // Enforce clickjacking/base/object protections immediately; keep the full
@@ -160,7 +163,7 @@ function secureNextLocaleCookie(headers: Headers): void {
   }
 }
 
-function setSecurityHeaders(headers: Headers, isHttps: boolean, noindex: boolean): void {
+function setSecurityHeaders(headers: Headers, isHttps: boolean, noindex: boolean, isDemoRoute = false): void {
   if (isHttps) {
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     secureNextLocaleCookie(headers);
@@ -170,19 +173,23 @@ function setSecurityHeaders(headers: Headers, isHttps: boolean, noindex: boolean
   }
   headers.set("X-Frame-Options", "DENY");
   headers.set("X-Content-Type-Options", "nosniff");
-  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  headers.set("Content-Security-Policy", ENFORCED_CSP);
-  headers.set("Content-Security-Policy-Report-Only", REPORT_ONLY_CSP);
+  if (!isDemoRoute) {
+    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    if (!headers.has("Content-Security-Policy")) {
+      headers.set("Content-Security-Policy", ENFORCED_CSP);
+      headers.set("Content-Security-Policy-Report-Only", REPORT_ONLY_CSP);
+    }
+  }
 }
 
-function applySecurityHeaders(res: Response, isHttps: boolean, noindex = false): Response {
+function applySecurityHeaders(res: Response, isHttps: boolean, noindex = false, isDemoRoute = false): Response {
   try {
-    setSecurityHeaders(res.headers, isHttps, noindex);
+    setSecurityHeaders(res.headers, isHttps, noindex, isDemoRoute);
     return res;
   } catch {
     const headers = new Headers(res.headers);
-    setSecurityHeaders(headers, isHttps, noindex);
+    setSecurityHeaders(headers, isHttps, noindex, isDemoRoute);
     return new Response(res.body, {
       status: res.status,
       statusText: res.statusText,
@@ -199,26 +206,27 @@ export default async function proxy(req: NextRequest, event: NextFetchEvent) {
   const isHttps = proto === "https";
   const enTarget = stripEnPrefix(req.nextUrl.pathname);
   const noindex = isNoindexPath(req.nextUrl.pathname) || (enTarget !== null && isNoindexPath(enTarget));
+  const isDemoRoute = req.nextUrl.pathname.startsWith("/d/");
 
   if (hostname === "www.slingif.com" || (hostname === "slingif.com" && proto === "http")) {
     const targetPath = enTarget ?? req.nextUrl.pathname;
     const target = new URL(`${targetPath}${req.nextUrl.search}`, PRODUCTION_ORIGIN);
-    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps, noindex);
+    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps, noindex, isDemoRoute);
   }
 
   if (enTarget !== null) {
     const origin = hostname === "slingif.com" ? PRODUCTION_ORIGIN : req.url;
     const target = new URL(`${enTarget}${req.nextUrl.search}`, origin);
-    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps, noindex);
+    return applySecurityHeaders(NextResponse.redirect(target, 301), isHttps, noindex, isDemoRoute);
   }
 
   const blocked = guardApiMutation(req);
   if (blocked) {
-    return applySecurityHeaders(blocked, isHttps, noindex);
+    return applySecurityHeaders(blocked, isHttps, noindex, isDemoRoute);
   }
 
   const res = await handleAuthAndIntl(req, event);
-  return applySecurityHeaders(res ?? NextResponse.next(), isHttps, noindex);
+  return applySecurityHeaders(res ?? NextResponse.next(), isHttps, noindex, isDemoRoute);
 }
 
 export const config = {

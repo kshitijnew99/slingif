@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { PhaseShell } from "./PhaseShell";
 import { IncompleteState } from "./IncompleteState";
-import { MessageCircle, Mail, Camera, Copy, ExternalLink, Sparkles } from "lucide-react";
+import { MessageCircle, Mail, Camera, Copy, ExternalLink, Sparkles, Globe, ArrowRight } from "lucide-react";
 import type { RankedLead, OutreachChannel, OutreachLanguage } from "@/lib/types";
 import { buildOutreach } from "@/lib/outreach";
 import { readPrefs } from "@/lib/session";
@@ -16,10 +16,14 @@ import { toast } from "sonner";
 
 export function Phase5Outreach({
   selected,
+  demoUrl,
+  onBuildDemo,
   onPrev,
   embedded = false,
 }: {
   selected: RankedLead | null;
+  demoUrl?: string;
+  onBuildDemo?: () => void;
   onPrev: () => void;
   embedded?: boolean;
 }) {
@@ -35,11 +39,12 @@ export function Phase5Outreach({
       offerPrice: prefs.offerPrice,
       offerCurrency: prefs.offerCurrency,
       senderName: prefs.name,
+      demoUrl,
     });
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- drafts follow the selected lead, channel, and language
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- drafts follow the selected lead, channel, language, and live demo URL
     setMessage(m.first);
     setFollowUp(m.followUp);
-  }, [selected, channel, lang]);
+  }, [selected, channel, lang, demoUrl]);
 
   function copy(text: string) {
     navigator.clipboard.writeText(text);
@@ -118,18 +123,47 @@ export function Phase5Outreach({
         </div>
       </div>
 
-      <div className="flex gap-2 mb-4">
-        {channels.map(({ id, label, icon: Icon, enabled }) => (
-          <Button
-            key={id}
-            variant={channel === id ? "default" : "outline"}
-            size="sm"
-            disabled={!enabled}
-            onClick={() => setChannel(id)}
-          >
-            <Icon className="h-4 w-4 mr-2" /> {label}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-2">
+          {channels.map(({ id, label, icon: Icon, enabled }) => (
+            <Button
+              key={id}
+              variant={channel === id ? "default" : "outline"}
+              size="sm"
+              disabled={!enabled}
+              onClick={() => setChannel(id)}
+            >
+              <Icon className="h-4 w-4 mr-2" /> {label}
+            </Button>
+          ))}
+        </div>
+        {demoUrl ? (
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
+            <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="max-w-[240px] truncate">Live demo attached</span>
+            <button
+              type="button"
+              onClick={() => copy(demoUrl)}
+              className="underline hover:opacity-80"
+            >
+              Copy URL
+            </button>
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center hover:opacity-80"
+              aria-label="Open published demo"
+            >
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
+        ) : onBuildDemo ? (
+          <Button type="button" variant="outline" size="sm" onClick={onBuildDemo}>
+            Publish live demo link in Build
+            <ArrowRight className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
           </Button>
-        ))}
+        ) : null}
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4">

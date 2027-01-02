@@ -1,4 +1,5 @@
 import type { FooterKind, HeroKind, LayoutArchetype, NavKind, SectionSlot } from "./demoArchetypes";
+import type { DemoCustomCopy, DemoPageId } from "./demoTypes";
 import type { DesignStyle } from "./designStyles";
 import { buildNicheCopy, type LeadContentLike, type NicheCopy } from "./nicheCopy";
 import {
@@ -39,6 +40,11 @@ function isSerifFont(font: string): boolean {
   return /serif|garamond|fraunces|playfair|newsreader|instrument/i.test(font);
 }
 
+export type RenderDemoOptions = {
+  customCopy?: DemoCustomCopy | null;
+  watermarked?: boolean;
+};
+
 type RenderContext = {
   lead: LeadContentLike;
   style: DesignStyle;
@@ -47,6 +53,8 @@ type RenderContext = {
   recipe: NicheRecipe;
   copy: NicheCopy;
   signature: SignatureSpec;
+  watermarked: boolean;
+  offeringsNavLabel: string;
   safeName: string;
   safeCategory: string;
   safeCity: string;
@@ -75,14 +83,58 @@ function buildEmbedMapSrc(lead: LeadContentLike): string {
   return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
 }
 
+function offeringsNavLabel(nicheKey: NicheKey): string {
+  switch (nicheKey) {
+    case "restaurant":
+    case "cafe":
+      return "Menu";
+    case "dentist":
+    case "clinic":
+      return "Treatments";
+    case "gym":
+      return "Programs";
+    case "coaching":
+      return "Courses";
+    case "lawyer":
+      return "Practice Areas";
+    default:
+      return "Services";
+  }
+}
+
 function buildContext(
   lead: LeadContentLike,
   style: DesignStyle,
   archetype: LayoutArchetype,
+  opts?: RenderDemoOptions,
 ): RenderContext {
   const nicheKey = resolveNicheKey(lead.category);
-  const recipe = getNicheRecipe(nicheKey);
-  const copy = buildNicheCopy(lead, nicheKey);
+  const baseRecipe = getNicheRecipe(nicheKey);
+  const baseCopy = buildNicheCopy(lead, nicheKey);
+  const cc = opts?.customCopy ?? null;
+
+  // Clone recipe & copy before applying optional AI overrides so shared constants stay immutable.
+  const recipe: NicheRecipe = cc
+    ? {
+        ...baseRecipe,
+        ctaPrimary: cc.ctaPrimary ?? baseRecipe.ctaPrimary,
+        ctaSecondary: cc.ctaSecondary ?? baseRecipe.ctaSecondary,
+        offeringsSubtitle: cc.offeringsSubtitle ?? baseRecipe.offeringsSubtitle,
+        faqs: cc.faqs && cc.faqs.length > 0 ? cc.faqs : baseRecipe.faqs,
+      }
+    : baseRecipe;
+
+  const copy: NicheCopy = cc
+    ? {
+        ...baseCopy,
+        heroHeadline: cc.heroHeadline ?? baseCopy.heroHeadline,
+        heroSubheadline: cc.heroSubheadline ?? baseCopy.heroSubheadline,
+        storyTitle: cc.storyTitle ?? baseCopy.storyTitle,
+        storyBody: cc.storyBody ?? baseCopy.storyBody,
+        proofBadge: cc.highlightNote ?? baseCopy.proofBadge,
+      }
+    : baseCopy;
+
   const signature = signatureSpec(archetype.id, nicheKey, lead);
   const tags = style.moodTags.map((m) => m.toLowerCase());
   const isEditorial = tags.some((m) => ["editorial", "classic", "authoritative", "artisan", "botanical"].includes(m));
@@ -114,6 +166,8 @@ function buildContext(
     recipe,
     copy,
     signature,
+    watermarked: Boolean(opts?.watermarked),
+    offeringsNavLabel: offeringsNavLabel(nicheKey),
     safeName,
     safeCategory,
     safeCity,
@@ -237,12 +291,37 @@ function renderSignatureModule(ctx: RenderContext): string {
     </div>`;
 }
 
+function getNavPages(ctx: RenderContext): Array<{ id: DemoPageId; label: string; hash: string }> {
+  return [
+    { id: "home", label: "Home", hash: "#/" },
+    { id: "offerings", label: ctx.offeringsNavLabel, hash: "#/services" },
+    { id: "reviews", label: "Reviews", hash: "#/reviews" },
+    { id: "about", label: "About", hash: "#/about" },
+    { id: "contact", label: "Contact", hash: "#/contact" },
+  ];
+}
+
+function renderMobilePageBar(ctx: RenderContext): string {
+  const pages = getNavPages(ctx);
+  return `
+    <nav aria-label="Demo pages" class="md:hidden flex items-center gap-1 overflow-x-auto px-3 py-2" style="background:var(--ds-surface);border-bottom:1px solid var(--ds-border)">
+      ${pages
+        .map(
+          (pg, idx) => `<a href="${pg.hash}" data-nav-page="${pg.id}" aria-current="${idx === 0 ? "page" : "false"}" class="demo-nav-link shrink-0 px-3 py-1 text-xs font-medium transition" style="border-radius:9999px;${idx === 0 ? "background:var(--ds-accent);color:var(--ds-on-accent);" : "color:var(--ds-muted);"}">${escapeHtml(pg.label)}</a>`,
+        )
+        .join("")}
+    </nav>`;
+}
+
 function renderNav(ctx: RenderContext): string {
   const kind: NavKind = ctx.archetype.navKind;
-  const secLinks = ctx.archetype.sectionOrder
-    .slice(0, 3)
-    .map((slot) => `<a href="#sec-${slot}" class="text-xs font-medium hover:opacity-75 transition whitespace-nowrap" style="color:var(--ds-muted)">${escapeHtml(ctx.recipe.sectionTitles[slot])}</a>`)
+  const pages = getNavPages(ctx);
+  const secLinks = pages
+    .map(
+      (pg, idx) => `<a href="${pg.hash}" data-nav-page="${pg.id}" aria-current="${idx === 0 ? "page" : "false"}" class="demo-nav-link text-xs font-medium hover:opacity-80 transition whitespace-nowrap px-2.5 py-1" style="border-radius:9999px;${idx === 0 ? "background:color-mix(in srgb, var(--ds-accent) 12%, transparent);color:var(--ds-accent);" : "color:var(--ds-muted);"}">${escapeHtml(pg.label)}</a>`,
+    )
     .join("");
+  const mobileBar = renderMobilePageBar(ctx);
 
   if (kind === "utility-bar") {
     const utilityRight = ctx.copy.availability.hasHours
@@ -264,6 +343,7 @@ function renderNav(ctx: RenderContext): string {
             <a href="${escapeHtml(ctx.primaryHref)}" class="text-xs font-semibold px-3.5 py-2 transition hover:opacity-90" style="background:var(--ds-accent);color:var(--ds-on-accent);border-radius:${ctx.ctaRadius}">${escapeHtml(ctx.primaryLabel)}</a>
           </div>
         </div>
+        ${mobileBar}
       </header>`;
   }
 
@@ -271,9 +351,9 @@ function renderNav(ctx: RenderContext): string {
     return `
       <header data-nav="centered" style="background:var(--ds-surface);border-bottom:1px solid var(--ds-border)">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 md:grid-cols-3 items-center gap-3">
-          <nav class="hidden md:flex items-center gap-4">${secLinks}</nav>
+          <nav class="hidden md:flex items-center gap-1">${secLinks}</nav>
           <div class="md:text-center min-w-0">
-            <a href="#" class="font-semibold tracking-tight text-base sm:text-lg truncate block" style="font-family:var(--ds-font-display)">${ctx.safeName}</a>
+            <a href="#/" data-nav-page="home" class="font-semibold tracking-tight text-base sm:text-lg truncate block" style="font-family:var(--ds-font-display)">${ctx.safeName}</a>
             <span class="text-[10px] uppercase tracking-[0.2em] block" style="color:var(--ds-muted)">${ctx.safeCityShort}</span>
           </div>
           <div class="flex items-center justify-end gap-2.5">
@@ -281,6 +361,7 @@ function renderNav(ctx: RenderContext): string {
             <a href="${escapeHtml(ctx.primaryHref)}" class="text-xs font-semibold px-3.5 py-2 transition hover:opacity-90" style="background:var(--ds-accent);color:var(--ds-on-accent);border-radius:${ctx.ctaRadius}">${escapeHtml(ctx.primaryLabel)}</a>
           </div>
         </div>
+        ${mobileBar}
       </header>`;
   }
 
@@ -290,13 +371,14 @@ function renderNav(ctx: RenderContext): string {
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-end justify-between gap-4">
           <div class="min-w-0">
             <div class="text-[10px] uppercase tracking-[0.22em]" style="color:var(--ds-accent)">${escapeHtml(ctx.copy.heroEyebrow)}</div>
-            <a href="#" class="font-semibold text-lg sm:text-xl tracking-tight truncate block mt-0.5" style="font-family:var(--ds-font-display)">${ctx.safeName}</a>
+            <a href="#/" data-nav-page="home" class="font-semibold text-lg sm:text-xl tracking-tight truncate block mt-0.5" style="font-family:var(--ds-font-display)">${ctx.safeName}</a>
           </div>
-          <div class="flex items-center gap-4 shrink-0">
-            <nav class="hidden md:flex items-center gap-4">${secLinks}</nav>
+          <div class="flex items-center gap-3 shrink-0">
+            <nav class="hidden md:flex items-center gap-1">${secLinks}</nav>
             <a href="${escapeHtml(ctx.primaryHref)}" class="text-xs font-semibold px-4 py-2 transition hover:opacity-90" style="background:var(--ds-accent);color:var(--ds-on-accent);border-radius:${ctx.ctaRadius}">${escapeHtml(ctx.primaryLabel)}</a>
           </div>
         </div>
+        ${mobileBar}
       </header>`;
   }
 
@@ -304,15 +386,17 @@ function renderNav(ctx: RenderContext): string {
   return `
     <header data-nav="minimal" style="background:var(--ds-bg);border-bottom:1px solid var(--ds-border)">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-        <a href="#" class="flex items-center gap-2 min-w-0">
+        <a href="#/" data-nav-page="home" class="flex items-center gap-2 min-w-0">
           <span class="inline-block w-2 h-2 shrink-0" style="background:var(--ds-accent);border-radius:9999px"></span>
           <span class="font-semibold tracking-tight truncate text-sm sm:text-base">${ctx.safeName}</span>
         </a>
+        <nav class="hidden md:flex items-center gap-1">${secLinks}</nav>
         <div class="flex items-center gap-3 shrink-0">
           ${ctx.safePhone ? `<a href="${escapeHtml(ctx.copy.telHref ?? "#")}" class="hidden sm:inline text-xs font-medium hover:opacity-75" style="color:var(--ds-muted)">${ctx.safePhone}</a>` : ""}
           <a href="${escapeHtml(ctx.primaryHref)}" class="text-xs font-semibold px-3.5 py-1.5 transition hover:opacity-90" style="background:var(--ds-accent);color:var(--ds-on-accent);border-radius:${ctx.ctaRadius}">${escapeHtml(ctx.primaryLabel)}</a>
         </div>
       </div>
+      ${mobileBar}
     </header>`;
 }
 
@@ -908,6 +992,14 @@ function renderSectionSlot(slot: SectionSlot, ctx: RenderContext): string {
 
 function renderFooter(ctx: RenderContext): string {
   const kind: FooterKind = ctx.archetype.footerKind;
+  const pageLinks = getNavPages(ctx);
+  const badgeHtml = ctx.watermarked
+    ? `<div class="max-w-5xl mx-auto px-4 sm:px-6 pb-5 pt-2 flex justify-center sm:justify-end">
+        <a href="https://slingif.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-medium transition hover:opacity-85" style="background:var(--ds-bg);border:1px solid var(--ds-border);color:var(--ds-muted);border-radius:9999px">
+          <span>Demo preview · Built with <strong style="color:var(--ds-ink)">Slingif</strong></span>
+        </a>
+      </div>`
+    : "";
 
   if (kind === "columns") {
     return `
@@ -918,11 +1010,10 @@ function renderFooter(ctx: RenderContext): string {
             <p class="mt-2 leading-relaxed" style="color:var(--ds-muted)">${ctx.safeAddress}</p>
           </div>
           <div class="space-y-1.5">
-            <div class="uppercase tracking-[0.16em] text-[10px]" style="color:var(--ds-muted)">Sections</div>
-            ${ctx.archetype.sectionOrder
-              .slice(0, 4)
+            <div class="uppercase tracking-[0.16em] text-[10px]" style="color:var(--ds-muted)">Pages</div>
+            ${pageLinks
               .map(
-                (slot) => `<a href="#sec-${slot}" class="block hover:opacity-80" style="color:var(--ds-ink)">${escapeHtml(ctx.recipe.sectionTitles[slot])}</a>`,
+                (pg) => `<a href="${pg.hash}" data-nav-page="${pg.id}" class="block hover:opacity-80" style="color:var(--ds-ink)">${escapeHtml(pg.label)}</a>`,
               )
               .join("")}
           </div>
@@ -933,6 +1024,7 @@ function renderFooter(ctx: RenderContext): string {
             <a href="${escapeHtml(ctx.copy.mapsHref)}" target="_blank" rel="noopener noreferrer" class="block" style="color:var(--ds-muted)">Google Maps ↗</a>
           </div>
         </div>
+        ${badgeHtml}
       </footer>`;
   }
 
@@ -942,13 +1034,16 @@ function renderFooter(ctx: RenderContext): string {
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
           <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5" style="border-bottom:1px solid var(--ds-border)">
             <span class="text-xl font-semibold tracking-tight" style="font-family:var(--ds-font-display)">${ctx.safeName}</span>
-            <span class="text-xs uppercase tracking-[0.18em]" style="color:var(--ds-accent)">${ctx.safeCategory} · ${ctx.safeCityShort}</span>
+            <nav class="flex flex-wrap gap-4 text-xs" style="color:var(--ds-muted)">
+              ${pageLinks.map((pg) => `<a href="${pg.hash}" data-nav-page="${pg.id}" class="hover:opacity-80">${escapeHtml(pg.label)}</a>`).join("")}
+            </nav>
           </div>
           <div class="pt-4 flex flex-wrap justify-between gap-3 text-xs" style="color:var(--ds-muted)">
             <span>${ctx.safeAddress}</span>
             <span>${ctx.safePhone ? `Phone: ${ctx.safePhone}` : escapeHtml(ctx.copy.proofBadge)}</span>
           </div>
         </div>
+        ${badgeHtml}
       </footer>`;
   }
 
@@ -957,8 +1052,10 @@ function renderFooter(ctx: RenderContext): string {
     <footer data-footer="compact" style="background:var(--ds-surface);border-top:1px solid var(--ds-border)">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 text-xs flex flex-wrap gap-4 justify-between items-center" style="color:var(--ds-muted)">
         <span>© ${ctx.safeName}</span>
+        <nav class="flex flex-wrap gap-3.5">${pageLinks.map((pg) => `<a href="${pg.hash}" data-nav-page="${pg.id}" class="hover:opacity-80">${escapeHtml(pg.label)}</a>`).join("")}</nav>
         <span>${ctx.safeAddress}</span>
       </div>
+      ${badgeHtml}
     </footer>`;
 }
 
@@ -978,12 +1075,50 @@ function renderMobileStickyBar(ctx: RenderContext): string {
     </div>`;
 }
 
+function renderExploreStrip(ctx: RenderContext): string {
+  const cards: Array<{ page: DemoPageId; title: string; desc: string; hash: string }> = [
+    { page: "offerings", title: ctx.offeringsNavLabel, desc: ctx.recipe.offeringsTitle, hash: "#/services" },
+    { page: "reviews", title: "Reviews", desc: ctx.copy.proofBadge, hash: "#/reviews" },
+    { page: "about", title: "About", desc: ctx.copy.storyTitle, hash: "#/about" },
+    { page: "contact", title: "Contact & Map", desc: ctx.copy.cityShort, hash: "#/contact" },
+  ];
+  return `
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        ${cards
+          .map(
+            (c) => `<a href="${c.hash}" data-nav-page="${c.page}" class="group block p-4 transition hover:-translate-y-0.5" style="background:var(--ds-surface);border:1px solid var(--ds-border);border-radius:var(--ds-radius)">
+              <div class="text-xs font-semibold flex items-center justify-between gap-2" style="color:var(--ds-ink)">
+                <span>${escapeHtml(c.title)}</span>
+                <span style="color:var(--ds-accent)">→</span>
+              </div>
+              <p class="mt-1 text-[11px] truncate" style="color:var(--ds-muted)">${escapeHtml(c.desc)}</p>
+            </a>`,
+          )
+          .join("")}
+      </div>
+    </section>`;
+}
+
+function renderSubPageHeader(ctx: RenderContext, kicker: string, title: string, subtitle: string): string {
+  return `
+    <section style="background:var(--ds-surface);border-bottom:1px solid var(--ds-border)">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <a href="#/" data-nav-page="home" class="inline-flex items-center gap-1 text-xs font-medium hover:opacity-80" style="color:var(--ds-accent)">← Back to Home</a>
+        <div class="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em]" style="color:var(--ds-muted)">${escapeHtml(kicker)}</div>
+        <h1 class="mt-1 text-3xl sm:text-4xl font-semibold tracking-[-0.02em]">${escapeHtml(title)}</h1>
+        <p class="mt-2 text-sm sm:text-base max-w-2xl leading-relaxed" style="color:var(--ds-muted)">${escapeHtml(subtitle)}</p>
+      </div>
+    </section>`;
+}
+
 export function renderDemoSiteHtml(
   lead: LeadContentLike,
   style: DesignStyle,
   archetype: LayoutArchetype,
+  opts?: RenderDemoOptions,
 ): string {
-  const ctx = buildContext(lead, style, archetype);
+  const ctx = buildContext(lead, style, archetype, opts);
   const t = style.tokens;
   const displayFont = style.fonts[0] ?? "Plus Jakarta Sans";
   const bodyFont = style.fonts[1] ?? style.fonts[0] ?? "Inter";
@@ -991,7 +1126,33 @@ export function renderDemoSiteHtml(
   const bodyFallback = isSerifFont(bodyFont) ? "Georgia, serif" : "ui-sans-serif, system-ui, sans-serif";
   const fontsUrl = googleFontsHref([displayFont, bodyFont]);
 
-  const sectionsHtml = archetype.sectionOrder.map((slot) => renderSectionSlot(slot, ctx)).join("\n");
+  const homeSections = archetype.sectionOrder.slice(0, 3).map((slot) => renderSectionSlot(slot, ctx)).join("\n");
+  const pagesHtml = `
+  <div data-page="home" class="demo-page is-active">
+    ${renderHero(ctx)}
+    ${renderExploreStrip(ctx)}
+    ${homeSections}
+  </div>
+  <div data-page="offerings" class="demo-page hidden">
+    ${renderSubPageHeader(ctx, ctx.recipe.label, ctx.recipe.offeringsTitle, ctx.recipe.offeringsSubtitle)}
+    ${renderOfferingsSection(ctx)}
+    ${renderLocationSection(ctx)}
+  </div>
+  <div data-page="reviews" class="demo-page hidden">
+    ${renderSubPageHeader(ctx, "Customer Feedback", ctx.recipe.sectionTitles.reviews, ctx.copy.proofBadge)}
+    ${renderProofSection(ctx)}
+    ${renderReviewsSection(ctx)}
+  </div>
+  <div data-page="about" class="demo-page hidden">
+    ${renderSubPageHeader(ctx, ctx.copy.cityShort, ctx.copy.storyTitle, ctx.copy.heroSubheadline)}
+    ${renderStorySection(ctx)}
+    ${renderGallerySection(ctx)}
+  </div>
+  <div data-page="contact" class="demo-page hidden">
+    ${renderSubPageHeader(ctx, "Visit & Enquiries", ctx.recipe.sectionTitles.location, ctx.lead.address || ctx.copy.cityShort)}
+    ${renderLocationSection(ctx)}
+    ${renderFaqSection(ctx)}
+  </div>`;
 
   const floatingDesktopCta = ctx.copy.whatsappHref
     ? `<a href="${escapeHtml(ctx.copy.whatsappHref)}" aria-label="${escapeHtml(ctx.recipe.ctaPrimary)}" class="hidden sm:flex fixed bottom-6 right-6 z-40 w-14 h-14 items-center justify-center text-xs font-bold shadow-lg transition hover:scale-105" style="background:var(--ds-accent);color:var(--ds-on-accent);border-radius:9999px">WA</a>`
@@ -1093,8 +1254,7 @@ summary::-webkit-details-marker { display: none; }
 <body data-archetype="${escapeHtml(archetype.id)}" data-hero="${escapeHtml(archetype.heroKind)}" data-nav="${escapeHtml(archetype.navKind)}" data-footer="${escapeHtml(archetype.footerKind)}" data-niche="${escapeHtml(ctx.nicheKey)}">
 ${renderNav(ctx)}
 <main id="main-sections">
-${renderHero(ctx)}
-${sectionsHtml}
+${pagesHtml}
 </main>
 ${floatingDesktopCta}
 ${renderMobileStickyBar(ctx)}
@@ -1118,11 +1278,64 @@ ${renderFooter(ctx)}
       else { p.classList.add('hidden'); p.classList.remove('is-active'); }
     });
   }
+  function activatePage(pageId, updateHash) {
+    var allowed = { home: true, offerings: true, reviews: true, about: true, contact: true };
+    var target = allowed[pageId] ? pageId : 'home';
+    document.querySelectorAll('.demo-page').forEach(function(pg) {
+      var match = pg.getAttribute('data-page') === target;
+      if (match) {
+        pg.classList.remove('hidden');
+        pg.classList.add('is-active');
+        pg.querySelectorAll('[data-reveal]').forEach(function(el) { el.classList.add('is-visible'); });
+        pg.querySelectorAll('[data-count-to]').forEach(animateCounter);
+      } else {
+        pg.classList.add('hidden');
+        pg.classList.remove('is-active');
+      }
+    });
+    document.querySelectorAll('.demo-nav-link').forEach(function(link) {
+      var active = link.getAttribute('data-nav-page') === target;
+      link.setAttribute('aria-current', active ? 'page' : 'false');
+      if (link.closest('nav[aria-label="Demo pages"]')) {
+        link.style.background = active ? 'var(--ds-accent)' : 'transparent';
+        link.style.color = active ? 'var(--ds-on-accent)' : 'var(--ds-muted)';
+      } else {
+        link.style.background = active ? 'color-mix(in srgb, var(--ds-accent) 12%, transparent)' : 'transparent';
+        link.style.color = active ? 'var(--ds-accent)' : 'var(--ds-muted)';
+      }
+    });
+    if (updateHash) {
+      var hashMap = { home: '#/', offerings: '#/services', reviews: '#/reviews', about: '#/about', contact: '#/contact' };
+      try { if (location.hash !== hashMap[target]) history.replaceState(null, '', hashMap[target]); } catch (e) {}
+    }
+    try { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  function pageFromHash() {
+    var h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    if (h === 'services' || h === 'menu' || h === 'offerings') return 'offerings';
+    if (h === 'reviews') return 'reviews';
+    if (h === 'about') return 'about';
+    if (h === 'contact') return 'contact';
+    return 'home';
+  }
+  document.querySelectorAll('[data-nav-page]').forEach(function(link) {
+    link.addEventListener('click', function(ev) {
+      ev.preventDefault();
+      activatePage(link.getAttribute('data-nav-page'), true);
+    });
+  });
+  window.addEventListener('hashchange', function() { activatePage(pageFromHash(), false); });
+  if (location.hash) activatePage(pageFromHash(), false);
+
   document.querySelectorAll('[data-tab]').forEach(function(btn) {
     btn.addEventListener('click', function() { activateTab(btn.getAttribute('data-tab')); });
   });
   document.querySelectorAll('[data-jump-tab]').forEach(function(link) {
-    link.addEventListener('click', function() { activateTab(link.getAttribute('data-jump-tab')); });
+    link.addEventListener('click', function(ev) {
+      ev.preventDefault();
+      activatePage('offerings', true);
+      activateTab(link.getAttribute('data-jump-tab'));
+    });
   });
 
   function animateCounter(el) {

@@ -9,6 +9,9 @@ export type PlanLimits = {
   maxLeadsPerRun: number;
   maxSavedLeads: number;
   maxSavedRuns: number;
+  maxPublishedDemos: number;
+  aiCopyGenerationsPerMonth: number;
+  demoWatermark: boolean;
   launchVideo: boolean;
   aeoGeoSeo: boolean;
   supportTier: string;
@@ -37,6 +40,9 @@ export const PLANS: readonly PlanDefinition[] = [
       maxLeadsPerRun: 25,
       maxSavedLeads: 100,
       maxSavedRuns: 4,
+      maxPublishedDemos: 1,
+      aiCopyGenerationsPerMonth: 3,
+      demoWatermark: true,
       launchVideo: false,
       aeoGeoSeo: false,
       supportTier: "Community & FAQ",
@@ -44,7 +50,8 @@ export const PLANS: readonly PlanDefinition[] = [
     highlights: [
       "4 live niche & city searches / month",
       "Up to 25 leads per search (100 total)",
-      "100 saved leads across 4 projects",
+      "1 published multi-page demo link (with badge)",
+      "3 AI demo copy generations / month",
       "70 design styles + 8 layout archetypes",
     ],
   },
@@ -60,6 +67,9 @@ export const PLANS: readonly PlanDefinition[] = [
       maxLeadsPerRun: 25,
       maxSavedLeads: 500,
       maxSavedRuns: 20,
+      maxPublishedDemos: 25,
+      aiCopyGenerationsPerMonth: 50,
+      demoWatermark: false,
       launchVideo: false,
       aeoGeoSeo: true,
       supportTier: "Standard email support",
@@ -67,6 +77,8 @@ export const PLANS: readonly PlanDefinition[] = [
     highlights: [
       "25 live niche & city searches / month",
       "Up to 25 leads per search",
+      "25 live published demo links (no badge)",
+      "50 AI demo copy generations / month",
       "500 saved leads across 20 projects",
       "AEO, GEO & SEO checklists",
       "Standard email support",
@@ -83,12 +95,17 @@ export const PLANS: readonly PlanDefinition[] = [
       maxLeadsPerRun: 50,
       maxSavedLeads: 2500,
       maxSavedRuns: 100,
+      maxPublishedDemos: 100,
+      aiCopyGenerationsPerMonth: 200,
+      demoWatermark: false,
       launchVideo: true,
       aeoGeoSeo: true,
       supportTier: "Priority email support",
     },
     highlights: [
       "Everything in Pro",
+      "100 live published demo links (no badge)",
+      "200 AI demo copy generations / month",
       "Launch video workflow included",
       "100 live searches / month (4× Pro)",
       "Up to 50 leads per search & 2,500 saved leads",
@@ -197,6 +214,9 @@ export const TOOL_PRICING = {
         { label: "Leads per search", free: "25", pro: "25", studio: "50" },
         { label: "Saved leads", free: "100", pro: "500", studio: "2,500" },
         { label: "Saved projects", free: "4", pro: "20", studio: "100" },
+        { label: "Published multi-page demos", free: "1", pro: "25", studio: "100" },
+        { label: "AI copy generations / month", free: "3", pro: "50", studio: "200" },
+        { label: "Remove Slingif demo badge", free: false, pro: true, studio: true },
       ],
     },
     {

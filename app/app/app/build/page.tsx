@@ -68,6 +68,13 @@ export default function BuildPage() {
           onSelectArchetype={(archetypeId) => {
             if (selected) p.setLeadArchetype(selected.id, archetypeId);
           }}
+          initialDemoUrl={selected ? p.meta[selected.id]?.demoUrl || undefined : undefined}
+          onDemoPublished={(url) => {
+            if (selected) p.updateMeta(selected.id, { demoUrl: url, demoBuilt: true });
+          }}
+          onDemoUnpublished={() => {
+            if (selected) p.updateMeta(selected.id, { demoUrl: "" });
+          }}
           onPrev={() => router.push("/app/rank")}
           onNext={() => router.push("/app/outreach")}
           onCopied={() => {
